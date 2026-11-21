@@ -1,0 +1,820 @@
+---
+schema_version: 2
+date: '2026-11-21'
+algorithm: scan-filter-verify-publish
+sources:
+  control:
+  - aws-whats-new
+  - aws-bedrock-history
+  - aws-security-bulletins
+  - aws-eks-lifecycle
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  - gcp-deprecation-policy
+  - openai-api-changelog
+  - anthropic-release-notes
+  - openai-api-deprecations
+  discovery:
+  - github-trending
+  - trendshift
+  qualification:
+  - gcp-release-notes
+  - gke-release-notes
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  - aws-security-bulletins
+  - aws-whats-new
+  - anthropic-release-notes
+  - openai-api-changelog
+  - github-trending
+  - trendshift
+coverage:
+- domain: AWS
+  lane: releases_features
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Annonces AWS générales et historique Bedrock ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-11-07/2026-11-18 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-10-21'
+- domain: AWS
+  lane: security
+  sources:
+  - aws-security-bulletins
+  scope: Bulletins de sécurité AWS (services, SDK, agents, EKS) ; exposition locale inconnue.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-11-07'
+  through: '2026-11-21'
+  result: signal retenu
+  complete: true
+  note: Delta 2026-11-07/2026-11-21 collecté par script ; lecture ciblée via le digest.
+- domain: AWS
+  lane: lifecycle_deprecations
+  sources:
+  - aws-eks-lifecycle
+  - aws-bedrock-history
+  scope: Historique documentaire EKS et Bedrock ; inventaire local des versions inconnu.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-21'
+- domain: AWS
+  lane: availability_quotas_costs
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Régions, quotas et coûts AWS/Bedrock annoncés ; pas d’exposition locale.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-11-07/2026-11-18 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-10-21'
+- domain: GCP
+  lane: releases_features
+  sources:
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Notes de version Google Cloud agrégées, GKE et Vertex AI ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-11-07'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-11-07/2026-11-21 collecté par script ; lecture ciblée via le digest.
+- domain: GCP
+  lane: security
+  sources:
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  scope: Bulletins de sécurité Google Cloud et GKE ; versions locales inconnues.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-10-21'
+- domain: GCP
+  lane: lifecycle_deprecations
+  sources:
+  - gcp-deprecation-policy
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Politique de dépréciation, changements de comportement GKE/Vertex AI et sections Breaking/Deprecated GCP.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-deprecation-policy : lacune 2026-09-12/2026-10-21'
+- domain: GCP
+  lane: availability_quotas_costs
+  sources:
+  - gcp-release-notes
+  - vertex-ai-release-notes
+  scope: Disponibilités régionales, machines et modèles GCP/Vertex AI ; pas d’exposition locale.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-11-07'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-11-07/2026-11-21 collecté par script ; lecture ciblée via le digest.
+- domain: IA
+  lane: releases_features
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Changelogs OpenAI, Anthropic, Bedrock et Vertex AI ; disponibilité fournisseur, usage local inconnu.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-21 ; openai-api-changelog : lacune 2026-09-12/2026-10-21 ; anthropic-release-notes : lacune 2026-09-12/2026-10-21'
+- domain: IA
+  lane: security
+  sources:
+  - aws-security-bulletins
+  - gcp-security-bulletins
+  scope: Bulletins AWS et GCP touchant SDK, serveurs MCP et agents ; exposition locale inconnue.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-10-21'
+- domain: IA
+  lane: lifecycle_deprecations
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-deprecations
+  - anthropic-release-notes
+  scope: Dépréciations de modèles et de versions d’API OpenAI, Anthropic, Bedrock et Vertex AI.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-21 ; openai-api-deprecations : lacune 2026-09-12/2026-10-21 ; anthropic-release-notes : lacune 2026-09-12/2026-10-21'
+- domain: IA
+  lane: availability_quotas_costs
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Canaux d’accès, régions, quotas et coûts des API IA.
+  checked_at: '2026-11-21T10:50:00+01:00'
+  from: '2026-10-22'
+  through: '2026-11-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-21 ; openai-api-changelog : lacune 2026-09-12/2026-10-21 ; anthropic-release-notes : lacune 2026-09-12/2026-10-21'
+source_failures:
+- source_id: github-trending
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: trendshift
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: aws-whats-new
+  period: 2026-11-07/2026-11-18
+  consequence: 'Flux plafonné à 100 éléments : période antérieure à l’élément le plus ancien non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: aws-bedrock-history
+  period: 2026-09-07/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-security-bulletins
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-deprecation-policy
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-changelog
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-deprecations
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: anthropic-release-notes
+  period: 2026-09-12/2026-10-21
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+candidate_yield_note: '16 éléments qualifiés sur 184 retenus par mots-clés, 149 titres seuls et 46 dépôts de découverte (deltas du 22/10 au 21/11 pour les pages, du 07/11 au 21/11 pour les flux) : 11 fiches compactes dont 2 nouveaux projets OSS (un par flux de découverte) et 5 rejets notables. Les flux AWS lifecycle EKS et Vertex AI n’ont produit aucun élément ; la période 2026-11-07/2026-11-18 d’aws-whats-new et les lacunes datées des pages restent non parcourues.'
+candidates:
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-001
+  identity_key: gcp:gke:policy-controller-deprecation
+  name: GKE Policy Controller — dépréciation
+  canonical_url: https://docs.cloud.google.com/release-notes#November_12_2026
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: 'Policy Controller déprécié : activation bloquée dès le 31/01/2027, mises à niveau GKE 1.39+ bloquées, fin de support le 31/12/2027'
+  product_version: Policy Controller (fleet) ; GKE ≤ 1.38
+  environment: exposition inconnue (usage de Policy Controller et des fleets GKE non inventorié)
+  impact_architectural: 4
+  urgence: 3
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 4 : retrait d’un composant de policy-as-code managé qui bloque la trajectoire de version GKE (1.39+) et impose une migration vers un autre moteur d’admission. Urgence 3 : première échéance le 31/01/2027 (activation impossible), fin de support fin 2027. Pertinence 5 : Kubernetes/GKE est une priorité déclarée. Confiance 4 : note de dépréciation officielle datée avec échéances explicites.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/lifecycle_deprecations
+  fact: 'Le 12/11/2026, Google a déprécié Policy Controller : activation impossible dans de nouveaux projets hôtes de fleet à partir du 31/01/2027, mises à niveau vers GKE 1.39+ bloquées pour les clusters qui l’ont installé, fin du support et des correctifs de sécurité le 31/12/2027.'
+  decision: qualify
+  owner: plateforme Kubernetes
+  due_date: '2026-12-05'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#November_12_2026
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-12'
+    effective_at: '2027-01-31'
+    fact: 'Section Policy Controller « Deprecated » : échéances du 31/01/2027 et du 31/12/2027, blocage des mises à niveau 1.39+.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 4
+  pitch_court: 'Google déprécie Policy Controller : GKE 1.39 sera inaccessible aux clusters qui l’utilisent, fin de support au 31/12/2027.'
+  analyse: 'La dépréciation transforme un choix de policy-as-code managé en dette de version, car elle bloque les mises à niveau GKE au-delà de 1.38. Inférence : la migration la plus directe est un Gatekeeper OPA auto-géré (même moteur sous-jacent) ou la ValidatingAdmissionPolicy native de Kubernetes, à arbitrer selon la couverture des contraintes existantes.'
+  utilite: 'L’échéance opérationnelle réelle est la sortie de GKE 1.38 du support, avant le 31/12/2027 ; l’activation dans de nouveaux projets hôtes de fleet sera impossible dès le 31/01/2027. Restent à qualifier : usage de Policy Controller dans les fleets, bibliothèque de contraintes utilisée et dépendance aux tableaux de bord de la console.'
+  success_criterion: Inventaire des fleets et clusters utilisant Policy Controller avec la liste de leurs contraintes ; une cible de remplacement est choisie et datée au 05/12/2026.
+  reperes: OPA Gatekeeper auto-géré ; ValidatingAdmissionPolicy (CEL) native ; Kyverno
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-002
+  identity_key: gcp:gke:alse-spanner-secrets-only
+  name: GKE — chiffrement applicatif limité aux Secrets (état Spanner)
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/docs/release-notes#November_18_2026
+  nature: plateforme
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Activer le chiffrement applicatif des secrets sur un cluster GKE dont l’état est stocké dans Spanner ne chiffre que les Secrets, pas tous les objets de l’API
+  product_version: GKE 1.35, 1.36 et 1.37 (plan de contrôle sur Spanner)
+  environment: exposition inconnue (versions GKE et état du chiffrement applicatif non inventoriés)
+  impact_architectural: 4
+  urgence: 3
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 4 : le niveau de chiffrement réel des objets etcd/Spanner diffère de la configuration attendue et la rotation de clé KMS exige un rechiffrement manuel. Urgence 3 : problème connu sans exploitation, correctif en cours. Pertinence 5 : GKE et KMS dans la stack déclarée. Confiance 4 : note de version GKE officielle avec procédure de vérification.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/security
+  fact: Le 18/11/2026, Google a signalé qu’en GKE 1.35 à 1.37, activer le chiffrement applicatif des secrets sur un cluster dont l’état est stocké dans Spanner aboutit à l’état ENCRYPTED (Secrets seuls) au lieu de ALL_OBJECTS_ENCRYPTION_ENABLED, avec rechiffrement manuel requis après rotation de clé Cloud KMS ; un correctif est en cours.
+  decision: qualify
+  owner: sécurité plateforme
+  due_date: '2026-12-05'
+  evidence:
+  - source_id: gke-release-notes
+    url: https://docs.cloud.google.com/kubernetes-engine/docs/release-notes#November_18_2026
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-18'
+    effective_at: inconnue
+    fact: 'Issue GKE : état ENCRYPTED au lieu de ALL_OBJECTS_ENCRYPTION_ENABLED, clusters déjà en ALL_OBJECTS non affectés, correctif en cours.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 3
+  pitch_court: Sur GKE 1.35–1.37 avec état dans Spanner, activer le chiffrement applicatif ne protège que les Secrets, pas tous les objets de l’API.
+  analyse: 'L’écart entre la configuration attendue et l’état réel (ENCRYPTED contre ALL_OBJECTS_ENCRYPTION_ENABLED) fausse une preuve de conformité sans produire d’erreur. Inférence : après une rotation de clé KMS, des Secrets non rechiffrés manuellement restent liés à l’ancienne version de clé, ce qui complique sa désactivation.'
+  utilite: 'Les clusters déjà en ALL_OBJECTS_ENCRYPTION_ENABLED ne sont pas touchés ; seuls les clusters configurés récemment sur un plan de contrôle Spanner le sont. Google documente une procédure de vérification et annonce un correctif sans date. Restent à qualifier : clusters GKE concernés, stockage de l’état du plan de contrôle et politique de rotation des clés Cloud KMS.'
+  success_criterion: État du chiffrement applicatif relevé pour chaque cluster GKE ; les clusters en ENCRYPTED sont identifiés et une procédure de rechiffrement après rotation de clé est documentée au 05/12/2026.
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-003
+  identity_key: openjdk:cve-2026-114938:base64-avx512-rce
+  name: OpenJDK — CVE-2026-114938 (décodeur Base64 AVX-512)
+  canonical_url: https://docs.cloud.google.com/support/bulletins#gcp-2026-082
+  nature: plateforme
+  novelty: Nouveau hors OSS
+  origin: OpenJDK
+  subject: Écriture hors limites exploitable à distance dans l’intrinsèque Base64 d’OpenJDK 17.0.6+ sur x86-64 AVX-512 VBMI, dont les JVM Elasticsearch et Logstash
+  product_version: OpenJDK 17.0.6+, 21.x, 25.x, 27.x ; corrigé en 17.0.21.1, 21.0.13.1, 25.0.5.1 (mises à jour de novembre 2026)
+  environment: exposition inconnue (JVM auto-gérées, images de conteneurs et types d’instances non inventoriés)
+  impact_architectural: 4
+  urgence: 5
+  pertinence_stack: 5
+  confiance: 5
+  scoring_note: 'Impact 4 : exécution de code à distance dans toute JVM récente sur processeurs AVX-512 VBMI, y compris les services managés et les conteneurs. Urgence 5 : RCE critique, mitigation immédiate recommandée par le fournisseur, correctifs publiés. Pertinence 5 : Elasticsearch, Logstash et Elastic APM sont des priorités déclarées et tournent sur la JVM. Confiance 5 : bulletins GCP et AWS distincts concordants.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/security
+  - AWS/security
+  fact: GCP-2026-082 (mis à jour le 20/11/2026) et le bulletin 2026-189-AWS (18/11/2026) décrivent CVE-2026-114938, une écriture hors limites exploitable à distance dans le décodeur Base64 d’OpenJDK 17.0.6 et ultérieurs sur x86-64 AVX-512 VBMI ; mitigation immédiate par JDK_JAVA_OPTIONS="-XX:+IgnoreUnrecognizedVMOptions -XX:UseAVX=2", correctifs en 17.0.21.1, 21.0.13.1 et 25.0.5.1.
+  decision: qualify
+  owner: plateforme observabilité (ELK) et équipes applicatives JVM
+  due_date: '2026-12-05'
+  evidence:
+  - source_id: gcp-security-bulletins
+    url: https://docs.cloud.google.com/support/bulletins#gcp-2026-082
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-18'
+    effective_at: inconnue
+    fact: 'Bulletin GCP-2026-082 : versions affectées, mitigation JDK_JAVA_OPTIONS, runtimes Cloud Run/App Engine/Buildpacks corrigés au 20/11.'
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-189-aws/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-18'
+    effective_at: inconnue
+    fact: 'Bulletin 2026-189-AWS : correctif dans les mises à jour OpenJDK de novembre 2026, déploiement en cours sur les services AWS.'
+  mandatory: true
+  selection_status: selected
+  selection_reason: candidat obligatoire
+  rank: 1
+  pitch_court: 'RCE critique dans toute JVM OpenJDK 17.0.6+ sur processeurs AVX-512 VBMI : Elasticsearch, Logstash et les agents Java sont directement concernés.'
+  analyse: 'La vulnérabilité dépend du jeu d’instructions du processeur et non du service, donc le même conteneur peut être exposé sur une famille d’instances et sain sur une autre. Inférence : les JDK embarqués (distribution Elasticsearch, images Logstash, agents APM) ne suivent pas forcément les correctifs de l’OS et doivent être vérifiés séparément.'
+  utilite: 'Les runtimes managés GCP (Cloud Run, App Engine, Buildpacks) sont corrigés au 20/11 ; les JVM auto-gérées sur EC2, EKS, GKE ou VM restent à traiter. La mitigation par JDK_JAVA_OPTIONS (UseAVX=2) est immédiate mais réduit les performances des intrinsèques vectoriels et doit être retirée après mise à jour. Restent à qualifier : versions du JDK embarqué dans Elasticsearch/Logstash, familles d’instances (support AVX-512 VBMI) et images de base des services Java.'
+  success_criterion: Inventaire des JVM (Elasticsearch, Logstash, agents APM, services Java) avec version JDK et famille d’instance ; chaque JVM affectée est corrigée ou mitigée par JDK_JAVA_OPTIONS avant le 05/12/2026.
+  reperes: Mise à jour JDK 17.0.21.1 / 21.0.13.1 / 25.0.5.1 ; Mitigation JDK_JAVA_OPTIONS -XX:UseAVX=2 ; Images Elastic corrigées par l’éditeur
+  pitch_detaille: 'Seconde preuve : AWS (2026-189-AWS) confirme la CVE et déploie le correctif sur ses services ; GCP a étendu la liste des produits affectés à Managed Airflow, ce qui montre que des services de données managés embarquent aussi des JVM vulnérables.'
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-004
+  identity_key: nginx:cve-2026-123633-123007:http2-rce
+  name: NGINX — CVE-2026-123633 et CVE-2026-123007 (HTTP/2)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-192-aws/
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: F5 NGINX
+  subject: Vulnérabilités HTTP/2 de NGINX permettant déni de service ou exécution de code à distance sans authentification ; WAF inopérant
+  product_version: NGINX Open Source 1.9.5–1.31.8 ; corrigé en 1.30.7 (stable) et 1.31.9 (mainline)
+  environment: exposition inconnue (contrôleurs d’entrée, reverse proxies et images NGINX auto-gérés non inventoriés)
+  impact_architectural: 4
+  urgence: 5
+  pertinence_stack: 4
+  confiance: 5
+  scoring_note: 'Impact 4 : RCE non authentifiée au niveau du protocole sur un composant d’entrée très répandu, non filtrable par AWS WAF. Urgence 5 : gravité critique, correctifs disponibles, divulgation le 18/11. Pertinence 4 : NGINX est un composant adjacent probable des plateformes Kubernetes (contrôleurs d’entrée) sans inventaire confirmé. Confiance 5 : bulletins AWS et GCP concordants.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  - GCP/security
+  fact: Le 18/11/2026, F5 a divulgué CVE-2026-123633 et CVE-2026-123007 dans le module HTTP/2 de NGINX (DoS ou RCE à distance sans authentification) ; AWS (2026-192-AWS) précise que AWS WAF ne peut pas les bloquer et Google (GCP-2026-089) que ses services managés ne sont pas affectés ; correctif en 1.30.7 et 1.31.9.
+  decision: qualify
+  owner: plateforme Kubernetes et réseau
+  due_date: '2026-12-05'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-192-aws/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-19'
+    effective_at: inconnue
+    fact: 'Bulletin 2026-192-AWS : six CVE, versions correctives 1.30.7/1.31.9, WAF inefficace au niveau HTTP/2.'
+  - source_id: gcp-security-bulletins
+    url: https://docs.cloud.google.com/support/bulletins#gcp-2026-089
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-20'
+    effective_at: inconnue
+    fact: 'Bulletin GCP-2026-089 : plages affectées, services managés Google non affectés, conseils pour NGINX auto-géré.'
+  mandatory: true
+  selection_status: selected
+  selection_reason: candidat obligatoire
+  rank: 2
+  pitch_court: 'Failles HTTP/2 de NGINX exploitables à distance sans authentification et invisibles pour AWS WAF : les points d’entrée auto-gérés sont à corriger.'
+  analyse: 'L’attaque se produit avant la formation d’une requête HTTP complète, ce qui neutralise les défenses applicatives (WAF) et reporte la protection sur la version du binaire ou la désactivation de HTTP/2. Inférence : les contrôleurs d’entrée Kubernetes basés sur NGINX et les sidecars ou reverse proxies embarqués dans des images tierces sont les expositions les plus probables.'
+  utilite: 'Les répartiteurs de charge managés (ALB, Cloud Load Balancing, GFE) ne sont pas affectés selon les fournisseurs ; le risque porte sur NGINX auto-géré. Le correctif est une montée en 1.30.7 ou 1.31.9 ; la désactivation de HTTP/2 côté NGINX est un repli temporaire. Restent à qualifier : présence d’un contrôleur d’entrée NGINX sur EKS/GKE, versions d’images, exposition HTTP/2 publique.'
+  success_criterion: Liste des déploiements NGINX (contrôleurs d’entrée, proxies, images tierces) avec version ; tous ceux exposés en HTTP/2 sont en 1.30.7/1.31.9 ou ont HTTP/2 désactivé au 05/12/2026.
+  reperes: NGINX 1.30.7 / 1.31.9 ; Désactivation temporaire de HTTP/2 ; Terminaison TLS sur ALB ou Cloud Load Balancing
+  pitch_detaille: 'Seconde preuve : Google (GCP-2026-087) signale aussi le Router d’Apigee Edge for Private Cloud dans la plage affectée, non exploitable en configuration supportée faute de HTTP/2 ; les produits qui embarquent NGINX doivent donc être vérifiés un par un.'
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-005
+  identity_key: aws:cloudwatch:eks-addon-custom-otel-filtering
+  name: Add-on CloudWatch Observability EKS 8.0 — télémétrie OTel/Prometheus et filtrage
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-addon-custom-telemetry/
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: L’agent CloudWatch de l’add-on EKS reçoit l’OTLP applicatif, scrape les ServiceMonitor/PodMonitor et filtre la télémétrie à l’échelle du cluster
+  product_version: Add-on EKS et chart Helm CloudWatch Observability ≥ 8.0.0
+  environment: exposition inconnue (clusters EKS et pipeline d’observabilité non inventoriés)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 3 : supprime le collecteur OTel et l’opérateur Prometheus séparés pour la voie CloudWatch et change le modèle de coût par filtrage. Urgence 1 : aucune échéance. Pertinence 5 : EKS, CloudWatch et OpenTelemetry sont dans la stack déclarée. Confiance 4 : deux annonces AWS officielles avec version et tarif.'
+  recency: 48h
+  coverage_lanes:
+  - AWS/releases_features
+  - AWS/availability_quotas_costs
+  fact: Le 20/11/2026, AWS a annoncé que l’add-on CloudWatch Observability EKS 8.0.0 et ultérieur accepte l’OTLP applicatif sur chaque nœud, scrape les objets ServiceMonitor et PodMonitor sans opérateur Prometheus et filtre par namespace, nom de métrique et labels ; ingestion facturée 0,08 USD/Go.
+  decision: monitor
+  owner: plateforme observabilité
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-addon-custom-telemetry/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-20'
+    effective_at: inconnue
+    fact: Télémétrie personnalisée OTLP et ServiceMonitor/PodMonitor, version 8.0.0, tarif 0,08 USD/Go.
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/cloudwatch-eks-otel-addon-filtering/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-20'
+    effective_at: inconnue
+    fact: Listes d’inclusion et d’exclusion par namespace, nom de métrique et labels de pod/nœud.
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-006
+  identity_key: legacy:SIG-2026-08-28-001
+  name: Agent Sandbox sur GKE — disponibilité générale
+  canonical_url: https://github.com/kubernetes-sigs/agent-sandbox
+  nature: plateforme
+  novelty: Mise à jour
+  origin: GCP
+  subject: Agent Sandbox (kubernetes-sigs) passe en GA sur GKE, sur toute version supportée et sans surcoût
+  product_version: Agent Sandbox on GKE GA (12/11/2026), installation open source
+  environment: exposition inconnue (aucune charge d’agent sur GKE déclarée)
+  impact_architectural: 4
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : fournit une primitive Kubernetes supportée pour des agents isolés, stateful et mono-réplique, au lieu de bricolages Deployment/StatefulSet. Urgence 1 : aucune échéance. Pertinence 4 : GKE et IA appliquée déclarés, usage local d’agents inconnu. Confiance 4 : note GKE officielle sur un projet kubernetes-sigs déjà suivi. Changement substantiel : passage de projet suivi à GA supportée par GKE.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/releases_features
+  fact: Le 12/11/2026, Google a annoncé la disponibilité générale d’Agent Sandbox sur GKE, installé depuis le projet open source kubernetes-sigs/agent-sandbox, pour les charges isolées, stateful et mono-réplique comme les agents IA, sur toute version GKE supportée et sans coût supplémentaire.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#November_12_2026
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-12'
+    effective_at: inconnue
+    fact: 'Section GKE : Agent Sandbox on GKE GA, toute version supportée, sans coût additionnel, installation open source.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-007
+  identity_key: anthropic:managed-agents:self-hosted
+  name: Claude Managed Agents auto-hébergé
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: Anthropic
+  subject: Le service Managed Agents complet (agents, sessions, historique) peut tourner sur l’infrastructure du client avec le fournisseur de modèle choisi
+  product_version: Self-hosted Claude Managed Agents (12/11/2026), accès sur demande
+  environment: exposition inconnue (aucun usage de Managed Agents déclaré)
+  impact_architectural: 4
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 4 : déplace le runtime d’agents et l’état des sessions dans le périmètre du client, ce qui change résidence des données, réseau et modèle d’exploitation. Urgence 1 : aucune échéance. Pertinence 4 : IA appliquée aux plateformes déclarée prioritaire. Confiance 3 : note de version officielle, mais accès restreint et modalités de déploiement non publiées.'
+  recency: 30d
+  coverage_lanes:
+  - IA/releases_features
+  fact: 'Le 12/11/2026, Anthropic a lancé Claude Managed Agents auto-hébergé : le client exécute l’ensemble du service sur sa propre infrastructure, y stocke agents, sessions et historique, et envoie les requêtes de modèle au fournisseur de son choix (Anthropic par défaut) ; accès via l’équipe compte.'
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: anthropic-release-notes
+    url: https://platform.claude.com/docs/en/release-notes/overview
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-12'
+    effective_at: inconnue
+    fact: 'Note du 12/11/2026 : service complet auto-hébergé, stockage local, fournisseur de modèle configurable, accès sur demande.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-008
+  identity_key: aws:mcp-gateway-registry:cve-2026-100307-125926
+  name: mcp-gateway-registry — CVE-2026-100307 et CVE-2026-125926
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-179-aws/
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Élévation au rôle d’administrateur et SSRF dans la passerelle-registre MCP open source d’AWS
+  product_version: mcp-gateway-registry 1.0.9–1.24.7 (CVE-2026-100307) ; < 1.35.0 (CVE-2026-125926)
+  environment: exposition inconnue (aucune passerelle MCP déployée déclarée)
+  impact_architectural: 3
+  urgence: 3
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : une passerelle MCP compromise donne le contrôle de tous les outils enregistrés et un pivot SSRF vers le réseau interne. Urgence 3 : correctifs disponibles, exploitation non documentée. Pertinence 3 : pattern de gateway MCP adjacent aux intérêts IA, produit non déclaré. Confiance 4 : deux bulletins AWS précis avec versions.'
+  recency: 7d
+  coverage_lanes:
+  - IA/security
+  - AWS/security
+  fact: Les 11/11/2026, AWS a publié 2026-179-AWS (autorisation manquante sur l’API de gestion externe permettant à un utilisateur authentifié de s’attribuer le rôle d’administrateur du registre, versions 1.0.9 à 1.24.7) et 2026-180-AWS (SSRF dans l’API d’enregistrement des serveurs, avant 1.35.0) pour mcp-gateway-registry.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-179-aws/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-11'
+    effective_at: inconnue
+    fact: 'CVE-2026-100307 : élévation au scope administrateur via import de groupe, versions 1.0.9–1.24.7.'
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-180-aws/
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-11'
+    effective_at: inconnue
+    fact: 'CVE-2026-125926 : SSRF dans l’API d’enregistrement et de mise à jour des serveurs, avant 1.35.0.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  id: candidate-009
+  identity_key: openai:responses:background-window-flex-wind-down
+  name: OpenAI Responses API — fenêtres de complétion en arrière-plan
+  canonical_url: https://developers.openai.com/api/docs/changelog
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: OpenAI
+  subject: Fenêtres de 2 h ou 8 h à −30 % / −40 % sur la Responses API ; les nouveaux modèles ne supportent plus Flex processing
+  product_version: Responses API (bêta publique, 17/11/2026) ; gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna
+  environment: exposition inconnue (usage d’OpenAI et de Flex non inventorié)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : modifie le patron de traitement asynchrone à coût réduit (Flex remplacé par des fenêtres de complétion) pour les pipelines IA non interactifs. Urgence 2 : Flex reste disponible sur les modèles supportés pendant la fin de bêta, sans date publiée. Pertinence 3 : IA appliquée déclarée, fournisseur non confirmé. Confiance 4 : changelog officiel daté.'
+  recency: 7d
+  coverage_lanes:
+  - IA/availability_quotas_costs
+  - IA/lifecycle_deprecations
+  fact: Le 17/11/2026, OpenAI a ajouté à la Responses API (bêta publique) des fenêtres de complétion en arrière-plan de 2 h et 8 h, facturées 30 % et 40 % sous le tarif Standard ; les nouveaux modèles ne prendront pas en charge Flex processing, qui reste disponible sur les modèles existants pendant la fin de la bêta.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: openai-api-changelog
+    url: https://developers.openai.com/api/docs/changelog
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-17'
+    effective_at: inconnue
+    fact: 'Entrée du 17/11/2026 : fenêtres 2 h/8 h, réductions de 30 %/40 %, Flex non supporté par les nouveaux modèles.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 5
+  pitch_court: OpenAI remplace Flex processing par des fenêtres de complétion de 2 h ou 8 h à −30 % / −40 % sur la Responses API.
+  analyse: 'Le traitement IA non interactif à coût réduit passe d’une priorité dégradée (Flex) à un contrat de délai explicite, plus simple à intégrer dans une file asynchrone. Inférence : les pipelines qui dépendent de Flex devront migrer lors du passage aux modèles GPT-6.2, faute de support sur les nouveaux modèles.'
+  utilite: 'Utile pour l’enrichissement, la classification ou l’évaluation en masse où le délai est toléré. Limites : bêta publique, fin de Flex sans date publiée, tool calling réservé à la Responses API. Restent à qualifier : usage réel d’OpenAI, de Flex ou de la Batch API, et tolérance de délai des traitements concernés.'
+  success_criterion: Recensement des usages Flex ou batch OpenAI avec leur tolérance de délai ; décision de migration ou non vers les fenêtres de complétion au 21/12/2026.
+  reperes: OpenAI Batch API ; Inférence batch Amazon Bedrock ; Prédiction batch Vertex AI
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: Apache-2.0
+  signal_level: signal faible
+  id: candidate-010
+  identity_key: oss:tracer-cloud:opensre
+  name: OpenSRE (Tracer-Cloud/opensre)
+  canonical_url: https://github.com/Tracer-Cloud/opensre
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: Tracer Cloud
+  subject: Agent open source auto-hébergé qui analyse un échec CI/CD, en trace la cause et propose un correctif sur la branche de la PR
+  product_version: v0.1.2026.11.21 (21/11/2026), alpha publique
+  environment: aucun déploiement local ; CI GitHub/GitLab déclarée
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 3 : introduit un agent ayant accès aux journaux CI, au code et à l’écriture sur les branches, donc un nouveau composant à privilèges dans la chaîne de livraison. Urgence 1 : découverte. Pertinence 4 : GitHub, GitLab, Kubernetes et ArgoCD figurent parmi les intégrations. Confiance 3 : dépôt et releases lus, statut alpha avec API instables. Signal faible : projet en alpha publique.'
+  recency: discovery
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le dépôt Tracer-Cloud/opensre (Apache-2.0, environ 13 800 étoiles, release v0.1.2026.11.21 du 21/11/2026, statut alpha publique) fournit un agent Python qui lit un run CI en échec, trace la cause et peut pousser un correctif sur la branche de PR ; intégrations GitHub, GitLab, Jenkins, Kubernetes, ArgoCD, Grafana, Datadog et Sentry ; fournisseur LLM au choix, dont Bedrock et Ollama.
+  decision: monitor
+  owner: outillage CI/CD
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: github-trending
+    url: https://github.com/Tracer-Cloud/opensre
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-21'
+    effective_at: inconnue
+    fact: 'Dépôt lu : licence Apache-2.0, alpha publique, modes de déploiement (conteneur, AMI EC2), intégrations et fournisseurs LLM.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 6
+  pitch_court: OpenSRE, agent open source auto-hébergé qui diagnostique les échecs CI/CD et propose un correctif sur la PR.
+  analyse: 'Le pattern « agent de réparation CI » place un composant à privilèges d’écriture dans la chaîne de livraison, ce qui relève de la supply chain autant que de la productivité. Inférence : l’auto-hébergement avec un modèle choisi (Bedrock, Ollama) répond aux contraintes de confidentialité des journaux de build, au prix d’une exploitation propre.'
+  utilite: 'Intégrations GitHub, GitLab, Jenkins, Kubernetes et ArgoCD alignées sur la stack déclarée ; aucune intégration native GitHub Actions ni OpenTelemetry n’est listée. Statut alpha publique et API instables : réservé à l’observation. Restent à qualifier : permissions minimales requises sur les dépôts, journalisation des actions de l’agent et coût des appels LLM.'
+  success_criterion: Revue documentaire des permissions requises et du modèle de déploiement ; décision de suivre ou non au 21/12/2026.
+  reperes: GitLab Duo Agent Platform ; GitHub Copilot coding agent ; AWS DevOps Agent
+- substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: AGPL-3.0
+  signal_level: signal faible
+  id: candidate-011
+  identity_key: oss:rustrak:rustrak
+  name: Rustrak
+  canonical_url: https://github.com/rustrak/rustrak
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: Rustrak
+  subject: Suivi d’erreurs auto-hébergé en Rust compatible avec les SDK Sentry, incluant traces d’agents IA, dans un conteneur unique
+  product_version: v0.30.1 (20/11/2026)
+  environment: aucun déploiement local
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 3
+  scoring_note: 'Impact 3 : remplace un backend Sentry auto-hébergé lourd par un conteneur unique SQLite/PostgreSQL sans changer les SDK. Urgence 1 : découverte. Pertinence 3 : observabilité applicative adjacente à ELK/APM, non déclarée. Confiance 3 : dépôt et releases lus, versions 0.x fréquentes avec avertissements de migration. Signal faible : maturité 0.x.'
+  recency: discovery
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le dépôt rustrak/rustrak (AGPL-3.0, environ 1 300 étoiles, release v0.30.1 du 20/11/2026) fournit un suivi d’erreurs, de performances, de logs et de traces d’agents IA compatible avec le protocole Sentry, déployé en un conteneur avec SQLite ou PostgreSQL, et expose une API REST et un point d’accès MCP.
+  decision: monitor
+  owner: plateforme observabilité
+  due_date: '2026-12-21'
+  evidence:
+  - source_id: trendshift
+    url: https://github.com/rustrak/rustrak
+    primary: true
+    observed_at: '2026-11-21'
+    published_at: '2026-11-20'
+    effective_at: inconnue
+    fact: 'Dépôt lu : licence AGPL-3.0, image Docker unique, SQLite/PostgreSQL, compatibilité SDK Sentry, release v0.30.1.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 7
+  pitch_court: Rustrak, alternative auto-hébergée à Sentry en un conteneur, compatible avec les SDK Sentry et les traces d’agents IA.
+  analyse: 'La compatibilité de protocole permet de changer de backend en modifiant seulement le DSN, ce qui rend la réversibilité forte. Inférence : la licence AGPL-3.0 impose une revue juridique si le service est modifié et exposé à des tiers.'
+  utilite: 'Pertinent pour des environnements où un Sentry auto-hébergé est trop lourd, ou pour isoler la télémétrie d’erreurs par équipe. Limites : versions 0.x fréquentes avec avertissements de migration, pas d’intégration Kubernetes ni OpenTelemetry native listée, recouvrement partiel avec Elastic APM. Restent à qualifier : besoin réel de suivi d’erreurs hors Elastic APM et contraintes de licence.'
+  success_criterion: Comparaison documentée du périmètre Rustrak et Elastic APM pour le suivi d’erreurs ; décision de suivre ou non au 21/12/2026.
+  reperes: Sentry auto-hébergé ; GlitchTip ; Elastic APM (erreurs)
+- id: candidate-012
+  identity_key: linux:cve-2026-99288:tcp-dos
+  name: Noyau Linux — CVE-2026-99288 (TCP DoS)
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-088
+  novelty: Nouveau hors OSS
+  subject: Panique noyau à distance via paquets TCP sur nœuds et plan de contrôle GKE
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Déni de service sans élévation ni évasion ; l’action (inventaire et correctif des images de nœuds) est déjà portée par le signal différé linux:cve-2026-98432, correctifs 1.37/Ubuntu en cours.
+  coverage_lanes:
+  - GCP/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-013
+  identity_key: gcp:gke:agent-gateway-preview
+  name: Agent Gateway pour GKE (Preview)
+  canonical_url: https://docs.cloud.google.com/release-notes#November_12_2026
+  novelty: Nouveau hors OSS
+  subject: Passerelle centralisée du trafic des agents sur GKE 1.37.2+, canal Rapid
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Preview limitée au canal Rapid ; même famille que les signaux agent-gateway différés, sans évolution de statut GA ni recommandation nouvelle.
+  coverage_lanes:
+  - GCP/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-014
+  identity_key: anthropic:opus-4-8:fast-mode-removal
+  name: Claude Opus 4.8 — retrait du fast mode
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  novelty: Nouveau hors OSS
+  subject: 'Requêtes speed: fast sur claude-opus-4-8 en erreur à partir du 30/11/2026'
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Échéance proche mais changement local à un paramètre d’un modèle, sans contrat d’architecture modifié ni usage déclaré.
+  coverage_lanes:
+  - IA/lifecycle_deprecations
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-015
+  identity_key: aws:route53:az-affinity-routing
+  name: Route 53 — routage par affinité de zone
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-affinity-routing/
+  novelty: Nouveau hors OSS
+  subject: Résolution DNS privilégiant les ressources de la même AZ que le client
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Optimisation de latence et de coût inter-AZ sans lien établi avec la stack déclarée ; à reconsidérer si une topologie EKS multi-AZ est documentée.
+  coverage_lanes:
+  - AWS/availability_quotas_costs
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-016
+  identity_key: oss:elementalsouls:claude-bughunter
+  name: Claude-BugHunter
+  canonical_url: https://github.com/elementalsouls/Claude-BugHunter
+  novelty: Nouveau projet OSS
+  subject: Paquet de skills Claude Code pour la chasse aux bugs et le red team
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Outillage offensif hors périmètre plateforme ; aucune conséquence d’architecture identifiable.
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+selection:
+  selected_ids:
+  - candidate-003
+  - candidate-004
+  - candidate-002
+  - candidate-001
+  - candidate-009
+  - candidate-010
+  - candidate-011
+  eligible_count: 11
+  selected_count: 7
+  mandatory_count: 2
+  oss_required: 3
+  oss_selected: 2
+  oss_exception: 2 nouveau(x) projet(s) OSS éligible(s) pour 3 requis ; aucun candidat obligatoire, urgent ou de dépréciation n’a été évincé.
+  minimum_exception: 

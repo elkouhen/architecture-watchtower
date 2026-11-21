@@ -2577,7 +2577,7 @@ signals:
   - 5
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes
   - 2026-11-21
@@ -2586,10 +2586,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-11-21
+      change: 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 5 : évasion de conteneur (root sur le nœud) depuis un processus non privilégié, donc rupture de l’isolation multi-tenant Kubernetes. Urgence 4 : correctifs disponibles mais pas pour 1.37 ni Ubuntu, exploitation active non documentée, gravité Medium côté GKE. Pertinence 5 : Kubernetes est une priorité déclarée sur AWS et GCP. Confiance 4 : deux bulletins fournisseurs distincts (GKE 04/11, AWS 31/10).'
-  -
-  -
+  - 2026-11-21
+  - 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-07-002
   - aws:eks:network-policy-agent-cve-2026-122266
   - https://aws.amazon.com/security/security-bulletins/rss/2026-170-aws/
@@ -2603,7 +2604,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes
   - 2026-11-21
@@ -2612,10 +2613,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-11-21
+      change: 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : la segmentation réseau entre pods, contrôle de sécurité de plateforme, peut être contournée. Urgence 4 : correctif disponible, mise à jour d’add-on à engager rapidement si les NetworkPolicy portent une isolation. Pertinence 4 : EKS sur AWS, distribution locale non confirmée. Confiance 4 : bulletin AWS précis avec versions.'
-  -
-  -
+  - 2026-11-21
+  - 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-07-003
   - pki:cve-2026-111943:emudhra-subca-compromise
   - https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-071
@@ -2629,7 +2631,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes et sécurité
   - 2026-11-21
@@ -2638,10 +2640,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-11-21
+      change: 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : la confiance TLS externe des nœuds, des webhooks sans caBundle et des conteneurs applicatifs est touchée, sans rupture du mTLS interne. Urgence 4 : MitM actif possible tant que la CA reste approuvée. Pertinence 4 : Kubernetes et pipelines d’images sur AWS/GCP. Confiance 4 : bulletins GKE (23/10, mis à jour le 27/10) et AWS (25/10) distincts.'
-  -
-  -
+  - 2026-11-21
+  - 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-07-004
   - gcp:gke:in-place-node-upgrade-default
   - https://docs.cloud.google.com/kubernetes-engine/docs/release-notes#October_16_2026
@@ -2655,7 +2658,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes
   - 2026-11-21
@@ -2664,10 +2667,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-11-21
+      change: 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 3 : le mode d’exploitation des mises à niveau change (VM conservée, capacité préservée) sans contrat d’API modifié. Urgence 3 : comportement appliqué à toutes les versions, retrait uniquement via le support. Pertinence 4 : GKE est un environnement cible. Confiance 4 : note de version primaire datée.'
-  -
-  -
+  - 2026-11-21
+  - 'Report automatique à l’échéance du 2026-11-21 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-07-005
   - oss:google:skills
   - https://github.com/google/skills
@@ -2744,5 +2748,187 @@ signals:
   -
   -
   - 'Impact 3 : contrôle préventif des actions d’agents de code (hooks, DLP, audit local). Urgence 1 : découverte. Pertinence 3 : gouvernance de l’IA appliquée adjacente. Confiance 2 : dépôt lu, traction faible (356 étoiles) et badges de conformité auto-déclarés non vérifiés.'
+  -
+  -
+- - SIG-2026-11-21-001
+  - openjdk:cve-2026-114938:base64-avx512-rce
+  - https://docs.cloud.google.com/support/bulletins#gcp-2026-082
+  - Écriture hors limites exploitable à distance dans l’intrinsèque Base64 d’OpenJDK 17.0.6+ sur x86-64 AVX-512 VBMI, dont les JVM Elasticsearch et Logstash
+  - OpenJDK 17.0.6+, 21.x, 25.x, 27.x ; corrigé en 17.0.21.1, 21.0.13.1, 25.0.5.1 (mises à jour de novembre 2026)
+  - exposition inconnue (JVM auto-gérées, images de conteneurs et types d’instances non inventoriés)
+  - 2026-11-21
+  - 2026-11-21
+  - 4
+  - 5
+  - 5
+  - 5
+  - high
+  - new
+  - qualify
+  - plateforme observabilité (ELK) et équipes applicatives JVM
+  - 2026-12-05
+  - nouveau_hors_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : exécution de code à distance dans toute JVM récente sur processeurs AVX-512 VBMI, y compris les services managés et les conteneurs. Urgence 5 : RCE critique, mitigation immédiate recommandée par le fournisseur, correctifs publiés. Pertinence 5 : Elasticsearch, Logstash et Elastic APM sont des priorités déclarées et tournent sur la JVM. Confiance 5 : bulletins GCP et AWS distincts concordants.'
+  -
+  -
+- - SIG-2026-11-21-002
+  - nginx:cve-2026-123633-123007:http2-rce
+  - https://aws.amazon.com/security/security-bulletins/rss/2026-192-aws/
+  - Vulnérabilités HTTP/2 de NGINX permettant déni de service ou exécution de code à distance sans authentification ; WAF inopérant
+  - NGINX Open Source 1.9.5–1.31.8 ; corrigé en 1.30.7 (stable) et 1.31.9 (mainline)
+  - exposition inconnue (contrôleurs d’entrée, reverse proxies et images NGINX auto-gérés non inventoriés)
+  - 2026-11-21
+  - 2026-11-21
+  - 4
+  - 5
+  - 4
+  - 5
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes et réseau
+  - 2026-12-05
+  - nouveau_hors_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : RCE non authentifiée au niveau du protocole sur un composant d’entrée très répandu, non filtrable par AWS WAF. Urgence 5 : gravité critique, correctifs disponibles, divulgation le 18/11. Pertinence 4 : NGINX est un composant adjacent probable des plateformes Kubernetes (contrôleurs d’entrée) sans inventaire confirmé. Confiance 5 : bulletins AWS et GCP concordants.'
+  -
+  -
+- - SIG-2026-11-21-003
+  - gcp:gke:alse-spanner-secrets-only
+  - https://docs.cloud.google.com/kubernetes-engine/docs/release-notes#November_18_2026
+  - Activer le chiffrement applicatif des secrets sur un cluster GKE dont l’état est stocké dans Spanner ne chiffre que les Secrets, pas tous les objets de l’API
+  - GKE 1.35, 1.36 et 1.37 (plan de contrôle sur Spanner)
+  - exposition inconnue (versions GKE et état du chiffrement applicatif non inventoriés)
+  - 2026-11-21
+  - 2026-11-21
+  - 4
+  - 3
+  - 5
+  - 4
+  - high
+  - new
+  - qualify
+  - sécurité plateforme
+  - 2026-12-05
+  - nouveau_hors_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : le niveau de chiffrement réel des objets etcd/Spanner diffère de la configuration attendue et la rotation de clé KMS exige un rechiffrement manuel. Urgence 3 : problème connu sans exploitation, correctif en cours. Pertinence 5 : GKE et KMS dans la stack déclarée. Confiance 4 : note de version GKE officielle avec procédure de vérification.'
+  -
+  -
+- - SIG-2026-11-21-004
+  - gcp:gke:policy-controller-deprecation
+  - https://docs.cloud.google.com/release-notes#November_12_2026
+  - 'Policy Controller déprécié : activation bloquée dès le 31/01/2027, mises à niveau GKE 1.39+ bloquées, fin de support le 31/12/2027'
+  - Policy Controller (fleet) ; GKE ≤ 1.38
+  - exposition inconnue (usage de Policy Controller et des fleets GKE non inventorié)
+  - 2026-11-21
+  - 2026-11-21
+  - 4
+  - 3
+  - 5
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes
+  - 2026-12-05
+  - nouveau_hors_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : retrait d’un composant de policy-as-code managé qui bloque la trajectoire de version GKE (1.39+) et impose une migration vers un autre moteur d’admission. Urgence 3 : première échéance le 31/01/2027 (activation impossible), fin de support fin 2027. Pertinence 5 : Kubernetes/GKE est une priorité déclarée. Confiance 4 : note de dépréciation officielle datée avec échéances explicites.'
+  -
+  -
+- - SIG-2026-11-21-005
+  - openai:responses:background-window-flex-wind-down
+  - https://developers.openai.com/api/docs/changelog
+  - Fenêtres de 2 h ou 8 h à −30 % / −40 % sur la Responses API ; les nouveaux modèles ne supportent plus Flex processing
+  - Responses API (bêta publique, 17/11/2026) ; gpt-6.2-astra, gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna
+  - exposition inconnue (usage d’OpenAI et de Flex non inventorié)
+  - 2026-11-21
+  - 2026-11-21
+  - 3
+  - 2
+  - 3
+  - 4
+  - high
+  - new
+  - monitor
+  - architecture IA
+  - 2026-12-21
+  - nouveau_hors_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : modifie le patron de traitement asynchrone à coût réduit (Flex remplacé par des fenêtres de complétion) pour les pipelines IA non interactifs. Urgence 2 : Flex reste disponible sur les modèles supportés pendant la fin de bêta, sans date publiée. Pertinence 3 : IA appliquée déclarée, fournisseur non confirmé. Confiance 4 : changelog officiel daté.'
+  -
+  -
+- - SIG-2026-11-21-006
+  - oss:tracer-cloud:opensre
+  - https://github.com/Tracer-Cloud/opensre
+  - Agent open source auto-hébergé qui analyse un échec CI/CD, en trace la cause et propose un correctif sur la branche de la PR
+  - v0.1.2026.11.21 (21/11/2026), alpha publique
+  - aucun déploiement local ; CI GitHub/GitLab déclarée
+  - 2026-11-21
+  - 2026-11-21
+  - 3
+  - 1
+  - 4
+  - 3
+  - medium
+  - new
+  - monitor
+  - outillage CI/CD
+  - 2026-12-21
+  - nouveau_projet_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : introduit un agent ayant accès aux journaux CI, au code et à l’écriture sur les branches, donc un nouveau composant à privilèges dans la chaîne de livraison. Urgence 1 : découverte. Pertinence 4 : GitHub, GitLab, Kubernetes et ArgoCD figurent parmi les intégrations. Confiance 3 : dépôt et releases lus, statut alpha avec API instables. Signal faible : projet en alpha publique.'
+  -
+  -
+- - SIG-2026-11-21-007
+  - oss:rustrak:rustrak
+  - https://github.com/rustrak/rustrak
+  - Suivi d’erreurs auto-hébergé en Rust compatible avec les SDK Sentry, incluant traces d’agents IA, dans un conteneur unique
+  - v0.30.1 (20/11/2026)
+  - aucun déploiement local
+  - 2026-11-21
+  - 2026-11-21
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - plateforme observabilité
+  - 2026-12-21
+  - nouveau_projet_oss
+  - - dist/2026-11-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : remplace un backend Sentry auto-hébergé lourd par un conteneur unique SQLite/PostgreSQL sans changer les SDK. Urgence 1 : découverte. Pertinence 3 : observabilité applicative adjacente à ELK/APM, non déclarée. Confiance 3 : dépôt et releases lus, versions 0.x fréquentes avec avertissements de migration. Signal faible : maturité 0.x.'
   -
   -
