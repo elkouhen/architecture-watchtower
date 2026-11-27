@@ -1,0 +1,809 @@
+---
+schema_version: 2
+date: '2026-11-27'
+algorithm: scan-filter-verify-publish
+sources:
+  control:
+  - aws-whats-new
+  - aws-bedrock-history
+  - aws-security-bulletins
+  - aws-eks-lifecycle
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  - gcp-deprecation-policy
+  - openai-api-changelog
+  - anthropic-release-notes
+  - openai-api-deprecations
+  discovery:
+  - github-trending
+  - trendshift
+  qualification:
+  - aws-whats-new
+  - aws-security-bulletins
+  - aws-bedrock-history
+  - gcp-release-notes
+  - gcp-security-bulletins
+  - gke-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  - github-trending
+  - trendshift
+coverage:
+- domain: AWS
+  lane: releases_features
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Annonces AWS générales et historique Bedrock ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27'
+- domain: AWS
+  lane: security
+  sources:
+  - aws-security-bulletins
+  scope: Bulletins de sécurité AWS (services, SDK, agents, EKS) ; exposition locale inconnue.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-11-21'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: true
+  note: Delta 2026-11-21/2026-11-27 collecté par script ; lecture ciblée via le digest.
+- domain: AWS
+  lane: lifecycle_deprecations
+  sources:
+  - aws-eks-lifecycle
+  - aws-bedrock-history
+  scope: Historique documentaire EKS et Bedrock ; inventaire local des versions inconnu.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27'
+- domain: AWS
+  lane: availability_quotas_costs
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Régions, quotas et coûts AWS/Bedrock annoncés ; pas d’exposition locale.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27'
+- domain: GCP
+  lane: releases_features
+  sources:
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Notes de version Google Cloud agrégées, GKE et Vertex AI ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-11-21'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-11-21/2026-11-27 collecté par script ; lecture ciblée via le digest.
+- domain: GCP
+  lane: security
+  sources:
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  scope: Bulletins de sécurité Google Cloud et GKE ; versions locales inconnues.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-10-27'
+- domain: GCP
+  lane: lifecycle_deprecations
+  sources:
+  - gcp-deprecation-policy
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Politique de dépréciation, changements de comportement GKE/Vertex AI et sections Breaking/Deprecated GCP.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: false
+  note: 'gcp-deprecation-policy : lacune 2026-09-12/2026-10-27'
+- domain: GCP
+  lane: availability_quotas_costs
+  sources:
+  - gcp-release-notes
+  - vertex-ai-release-notes
+  scope: Disponibilités régionales, machines et modèles GCP/Vertex AI ; pas d’exposition locale.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-11-21'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-11-21/2026-11-27 collecté par script ; lecture ciblée via le digest.
+- domain: IA
+  lane: releases_features
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Changelogs OpenAI, Anthropic, Bedrock et Vertex AI ; disponibilité fournisseur, usage local inconnu.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27 ; openai-api-changelog : lacune 2026-09-12/2026-10-27 ; anthropic-release-notes : lacune 2026-09-12/2026-10-27'
+- domain: IA
+  lane: security
+  sources:
+  - aws-security-bulletins
+  - gcp-security-bulletins
+  scope: Bulletins AWS et GCP touchant SDK, serveurs MCP et agents ; exposition locale inconnue.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: signal retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-10-27'
+- domain: IA
+  lane: lifecycle_deprecations
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-deprecations
+  - anthropic-release-notes
+  scope: Dépréciations de modèles et de versions d’API OpenAI, Anthropic, Bedrock et Vertex AI.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27 ; openai-api-deprecations : lacune 2026-09-12/2026-10-27 ; anthropic-release-notes : lacune 2026-09-12/2026-10-27'
+- domain: IA
+  lane: availability_quotas_costs
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Canaux d’accès, régions, quotas et coûts des API IA.
+  checked_at: '2026-11-27T18:36:34+01:00'
+  from: '2026-10-28'
+  through: '2026-11-27'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-10-27 ; openai-api-changelog : lacune 2026-09-12/2026-10-27 ; anthropic-release-notes : lacune 2026-09-12/2026-10-27'
+source_failures:
+- source_id: aws-bedrock-history
+  period: 2026-09-07/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-security-bulletins
+  period: 2026-09-12/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-deprecation-policy
+  period: 2026-09-12/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-changelog
+  period: 2026-09-12/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-deprecations
+  period: 2026-09-12/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: anthropic-release-notes
+  period: 2026-09-12/2026-10-27
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+candidate_yield_note: '11 éléments qualifiés sur 69 retenus par mots-clés, 42 titres seuls, 67 blocs de page et 46 dépôts de découverte (flux du 21/11 au 27/11, pages du 28/10 au 27/11) : 11 fiches compactes dont 2 nouveaux projets OSS (un par flux de découverte) et 6 rejets notables. Les flux aws-eks-lifecycle, gke-security-bulletins et vertex-ai-release-notes n’ont produit aucun élément ; la voie GCP n’a livré qu’une dépréciation retenue, les autres deltas GCP relevant de correctifs hors stack (PHP, VMware) ou de previews privées. Les lacunes datées des pages restent non parcourues.'
+candidates:
+- id: candidate-001
+  identity_key: aws:elb:envoy-ga
+  name: ELB for Envoy — disponibilité générale
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Nouveau type de répartiteur ELB exécutant des proxies Envoy managés, compatible avec les configurations, extensions et plans de contrôle Envoy existants et avec Envoy Gateway (Gateway API)
+  product_version: ELB for Envoy (GA, 14 régions dont Irlande, Francfort, Stockholm et Espagne)
+  environment: exposition inconnue (usage d’Envoy, d’Envoy Gateway ou d’un contrôleur d’entrée sur EKS non inventorié)
+  impact_architectural: 4
+  urgence: 2
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 4 : déplace le plan de données d’entrée Kubernetes (proxies Envoy) vers un service managé isolé sur Nitro tout en conservant les ressources Gateway API, ce qui change la répartition des responsabilités de patching et de capacité. Urgence 2 : aucune échéance, mais pertinent face aux CVE récentes des proxies auto-gérés. Pertinence 5 : Kubernetes et Gateway API sont des priorités déclarées. Confiance 4 : annonce GA officielle détaillée (régions, intégrations, provider Envoy Gateway), sans retour d’exploitation.'
+  recency: 48h
+  coverage_lanes:
+  - AWS/releases_features
+  - AWS/availability_quotas_costs
+  fact: Le 25/11/2026, AWS a rendu généralement disponible ELB for Envoy, un type de répartiteur ELB qui exécute des proxies Envoy open source sur des instances EC2 dédiées isolées par Nitro, applique automatiquement les correctifs Envoy et OS, accepte les configurations, extensions (Wasm, Lua, ext_proc) et plans de contrôle existants, et fournit un provider d’infrastructure distant pour Envoy Gateway sans réécriture des ressources Gateway API ; 14 régions au lancement.
+  decision: qualify
+  owner: plateforme Kubernetes et réseau
+  due_date: '2026-12-11'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-25'
+    effective_at: '2026-11-25'
+    fact: 'Annonce GA : isolation Nitro, patching automatique des CVE, provider Envoy Gateway, extensions Wasm/Lua/ext_proc, 14 régions.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 3
+  pitch_court: AWS rend GA un ELB exécutant Envoy en managé, qui reprend configurations, extensions et ressources Gateway API existantes et délègue patching et capacité.
+  analyse: 'Le service sépare pour la première fois le plan de données Envoy du cluster Kubernetes tout en gardant Envoy Gateway comme plan de contrôle, ce qui retire du cluster la charge de patching des proxies d’entrée. Inférence : le coût du verrouillage reste limité tant que la configuration reste exprimée en Gateway API et que les extensions sont portables (Wasm, ext_proc), mais l’isolation Nitro et le patching automatique n’ont pas d’équivalent auto-géré direct.'
+  utilite: 'Pour une plateforme EKS qui opère déjà Envoy Gateway ou un contrôleur d’entrée Envoy, le provider d’infrastructure distant permet un essai sans réécrire les routes ; les CVE récentes des proxies d’entrée auto-gérés (NGINX HTTP/2) montrent la valeur d’un patching délégué. Limites : 14 régions au lancement, tarification spécifique à comparer à ALB et aux nœuds dédiés, maturité d’exploitation à observer. Restent à qualifier : contrôleur d’entrée utilisé sur EKS, usage de Gateway API, extensions Envoy personnalisées et régions cibles.'
+  success_criterion: Contrôleur d’entrée et ressources Gateway API recensés par cluster EKS ; une décision documentée (adopter, essayer sur un cluster hors production ou écarter) avec comparaison de coût à ALB est prise au 11/12/2026.
+  reperes: Envoy Gateway auto-géré sur EKS ; AWS Load Balancer Controller (ALB) ; GKE Gateway controller
+  pitch_detaille: 'Seconde lecture : le service n’est pas un nouveau contrôleur Kubernetes mais un fournisseur d’infrastructure pour Envoy Gateway, ce qui confirme Gateway API comme contrat stable entre plan de contrôle et plan de données managé.'
+- id: candidate-002
+  identity_key: aws:waf:ai-endpoint-discovery-protection
+  name: AWS WAF AI Security et API Portal — découverte et protection des endpoints LLM, MCP et A2A
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Inventaire automatique à l’échelle de l’Organization des API et endpoints IA (LLM, MCP, A2A) derrière API Gateway, ALB et CloudFront, et groupe de règles WAF AI Security avec inspection par Bedrock Guardrails
+  product_version: API Gateway API Portal (32 régions) ; AWS WAF AI Security managed rule group (GA, 7 régions dont Londres et Stockholm)
+  environment: exposition inconnue (serveurs MCP/A2A exposés et usage de WAF non inventoriés)
+  impact_architectural: 4
+  urgence: 2
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : introduit un point de contrôle managé (inventaire des shadow APIs et filtrage protocolaire MCP/A2A) dans la chaîne d’exposition des agents, avec une dépendance à Bedrock Guardrails pour l’inspection de contenu. Urgence 2 : aucune échéance ; utile face aux serveurs MCP exposés. Pertinence 4 : IA appliquée et gouvernance des middlewares d’agents sont des priorités déclarées ; AWS dans la stack. Confiance 4 : deux annonces officielles concordantes, sans retour d’exploitation ; régions AI Security limitées (pas Francfort ni Irlande).'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  - AWS/releases_features
+  - IA/security
+  fact: Le 23/11/2026, AWS a lancé API Gateway API Portal, qui inventorie depuis les journaux et configurations AWS les API et endpoints IA (LLM, MCP, A2A) derrière API Gateway, ALB et CloudFront d’une Organization, et le groupe de règles AWS WAF AI Security, qui bloque les messages MCP/A2A malformés et peut appeler Bedrock Guardrails pour détecter injection de prompt, jailbreak et fuite de données sensibles, avec facturation additionnelle.
+  decision: qualify
+  owner: sécurité plateforme
+  due_date: '2026-12-11'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-23'
+    effective_at: '2026-11-23'
+    fact: 'Annonce GA AI Security : reconnaissance protocolaire MCP/A2A, inspection via InvokeGuardrailsCheck, frais WAF et Bedrock séparés, 7 régions.'
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-announces-api-portal/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-23'
+    effective_at: '2026-11-23'
+    fact: 'Annonce API Portal : inventaire sans agent à l’échelle de l’Organization, classement shadow/managed, évaluation de posture (authentification, throttling, WAF).'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 4
+  pitch_court: AWS inventorie automatiquement les endpoints LLM, MCP et A2A d’une Organization et les protège par un groupe de règles WAF dédié adossé à Bedrock Guardrails.
+  analyse: 'API Portal traite un serveur MCP public non déclaré comme une shadow API, ce qui fait entrer les endpoints d’agents dans la gouvernance API classique (propriétaire, authentification, throttling). Inférence : l’inspection de contenu repose sur un appel Bedrock Guardrails par requête, donc elle ajoute latence et coût variable et doit être réservée aux endpoints exposés à des entrées non fiables.'
+  utilite: 'La découverte ne demande ni agent ni transfert de journaux et couvre API Gateway, ALB et CloudFront, mais pas les endpoints exposés directement par un NLB ou un Ingress hors de ces services. AI Security n’est disponible que dans sept régions, sans Francfort ni Irlande. Restent à qualifier : endpoints LLM/MCP/A2A exposés, présence de WAF sur les distributions et répartiteurs concernés, régions et budget d’inspection.'
+  success_criterion: API Portal activé en lecture sur l’Organization ou décision motivée de ne pas le faire ; la liste des endpoints LLM/MCP/A2A exposés avec leur protection est établie au 11/12/2026.
+  reperes: Agent gateway auto-géré (agentgateway, kgateway) ; Règles WAF personnalisées sans inspection de contenu ; Bedrock Guardrails appelé dans l’application
+- id: candidate-003
+  identity_key: aws:ecs-mcp-server:cve-2026-135614
+  name: Amazon ECS MCP Server — CVE-2026-135614 (contournement de la rédaction)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-200-aws/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: false
+  license: Apache-2.0
+  signal_level: normal
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: L’outil de diagnostic du serveur MCP ECS renvoyait les variables d’environnement et références de secrets des task definitions sans la rédaction attendue, exploitable par injection de prompt
+  product_version: awslabs.ecs-mcp-server < 0.1.36 ; corrigé en 0.1.36
+  environment: exposition inconnue (usage de serveurs MCP AWS par des agents ou assistants non inventorié)
+  impact_architectural: 3
+  urgence: 4
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : fuite de secrets d’exécution via un serveur MCP utilisant les identifiants de l’opérateur, qui illustre le risque de la combinaison agent + outils privilégiés + entrée non fiable. Urgence 4 : correctif disponible, exploitation par injection de prompt plausible, réglage par défaut affecté. Pertinence 4 : MCP et agents appliqués aux plateformes sont des priorités déclarées ; AWS dans la stack. Confiance 4 : bulletin AWS officiel avec versions précises.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  - IA/security
+  fact: Le bulletin 2026-200-AWS (24/11/2026) décrit CVE-2026-135614 dans awslabs.ecs-mcp-server avant 0.1.36 ; avec le réglage par défaut, l’outil de diagnostic renvoyait les valeurs des variables d’environnement et les références de secrets des task definitions ECS sans rédaction, ce qu’un acteur capable d’influencer l’entrée de l’agent, par exemple par injection de prompt, pouvait obtenir.
+  decision: qualify
+  owner: sécurité plateforme et outillage IA
+  due_date: '2026-12-11'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-200-aws/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-24'
+    effective_at: inconnue
+    fact: 'Bulletin 2026-200-AWS : versions < 0.1.36 affectées, réglage par défaut concerné, vecteur par injection de prompt.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 1
+  pitch_court: 'Le serveur MCP ECS d’AWS renvoyait sans rédaction variables d’environnement et références de secrets : une fuite exploitable par injection de prompt via un outil MCP doté des identifiants de l’opérateur.'
+  analyse: 'Le défaut ne vient pas du protocole MCP mais d’une rédaction qui ne s’appliquait pas avec le réglage par défaut ; l’agent héritant des identifiants de l’opérateur, toute donnée renvoyée par un outil devient exfiltrable par une entrée non fiable. Inférence : les autres serveurs MCP awslabs installés localement par les développeurs suivent le même modèle de confiance et méritent le même inventaire.'
+  utilite: 'Le correctif est une simple montée en 0.1.36, mais ces serveurs sont souvent installés via uvx ou pip sur les postes et dans les assistants de code, hors de toute gestion de parc. Le risque concret porte sur les secrets en clair dans les variables d’environnement des task definitions ; les références Secrets Manager ou SSM ne révèlent qu’un nom. Restent à qualifier : usage d’awslabs.ecs-mcp-server et d’autres serveurs MCP AWS, rôles IAM utilisés par les agents et présence de secrets en clair dans les task definitions.'
+  success_criterion: Inventaire des serveurs MCP AWS utilisés (postes, assistants, CI) avec version ; toute instance d’ecs-mcp-server est en 0.1.36 ou plus, et les secrets en clair dans les task definitions ECS sont identifiés au 11/12/2026.
+  reperes: Montée en version 0.1.36 ; Rôle IAM en lecture seule dédié à l’agent ; Secrets via Secrets Manager plutôt que variables en clair
+  pitch_detaille: 'Conséquence transverse : avec WAF AI Security annoncé la même semaine, AWS outille la protection des endpoints MCP exposés, mais les serveurs MCP locaux exécutés avec les identifiants de l’opérateur restent hors de ce périmètre et relèvent du moindre privilège IAM.'
+- id: candidate-004
+  identity_key: aws:iam:trusted-identity-propagation-federation
+  name: AWS IAM — propagation d’identité de confiance pour la fédération et Roles Anywhere
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: La propagation d’identité de confiance (TIP) s’étend à la fédération SAML/OIDC et à IAM Roles Anywhere, avec claims d’exécution (nom de workflow CI/CD, score de risque) dans la session et JWT signé par AWS pour les services externes
+  product_version: IAM TIP (fédération, Roles Anywhere, outbound identity federation) ; toutes régions commerciales, GovCloud et European Sovereign Cloud
+  environment: exposition inconnue (fédération OIDC GitHub Actions/GitLab CI vers AWS non inventoriée)
+  impact_architectural: 4
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : l’identité d’origine (humain ou workload) devient utilisable dans les conditions IAM et visible dans CloudTrail au-delà d’Identity Center, sans modifier les trust policies, ce qui change la granularité possible du contrôle d’accès des pipelines. Urgence 1 : capacité optionnelle sans échéance. Pertinence 4 : CI/CD GitHub Actions et GitLab fédérés vers AWS sont dans la stack déclarée. Confiance 4 : annonce officielle détaillée, comportement exact des claims à vérifier dans la documentation.'
+  recency: 48h
+  coverage_lanes:
+  - AWS/releases_features
+  fact: Le 25/11/2026, AWS a étendu la propagation d’identité de confiance (TIP) à la fédération IAM SAML/OIDC et à IAM Roles Anywhere, permettant de mapper l’identité et des claims d’exécution optionnels (score de risque, nom de workflow CI/CD) dans la session de rôle pour les conditions IAM et CloudTrail, et a ajouté l’émission par IAM outbound identity federation d’un JWT signé par AWS portant cette identité.
+  decision: monitor
+  owner: sécurité plateforme (IAM)
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-25'
+    effective_at: '2026-11-25'
+    fact: 'Annonce TIP : fédération SAML/OIDC, Roles Anywhere (X.509), claims d’exécution, JWT signé par AWS, disponibilité toutes régions commerciales.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-005
+  identity_key: aws:bedrock:trusted-access-programs-review
+  name: Amazon Bedrock — programmes d’accès de confiance et revue humaine des contenus retenus
+  canonical_url: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Les programmes d’accès de confiance des fournisseurs de modèles modifient les modèles accessibles et la rétention/revue des requêtes, avec inscription pilotable par IAM et SCP au niveau projet, compte ou organisation
+  product_version: Amazon Bedrock (documentation du 23/11/2026 ; EFS/EDC pour les modèles Anthropic en public preview le 25/11/2026)
+  environment: exposition inconnue (usage de Bedrock et modèles appelés non inventoriés)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : la rétention et la revue humaine des entrées/sorties dépendent désormais du modèle et du programme d’inscription, ce qui modifie la classification des données envoyées et impose un contrôle d’inscription par IAM/SCP. Urgence 2 : pas d’échéance, mais l’inscription au niveau organisation peut changer le régime de données sans modification applicative. Pertinence 4 : gouvernance de l’IA appliquée déclarée prioritaire ; AWS dans la stack. Confiance 4 : historique documentaire Bedrock officiel, pages détaillées non relues.'
+  recency: 7d
+  coverage_lanes:
+  - IA/releases_features
+  - AWS/releases_features
+  fact: Le 23/11/2026, la documentation Amazon Bedrock a ajouté les programmes d’accès de confiance (offres de fournisseurs qui changent les modèles accessibles ou le traitement des requêtes, avec inscription projet/compte/organisation contrôlable par IAM et SCP) et une page sur la revue automatisée et humaine des entrées et sorties retenues pour les modèles dont le fournisseur l’exige ; le 25/11, EFS et EDC pour les modèles Anthropic sont passés en public preview avec stockage des contenus retenus dans un bucket S3 du client.
+  decision: monitor
+  owner: gouvernance IA et sécurité des données
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: aws-bedrock-history
+    url: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-23'
+    effective_at: inconnue
+    fact: 'Historique Bedrock : nouvelles pages Trusted access programs et Automated review and human review ; mise à jour EFS/EDC du 25/11.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-006
+  identity_key: gcp:bigquery:storage-api-v1beta1-shutdown
+  name: BigQuery Storage API v1beta1 — arrêt le 31/08/2027
+  canonical_url: https://docs.cloud.google.com/release-notes#November_25_2026
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Dépréciation de l’API BigQuery Storage v1beta1, accès restreint depuis le 20/11/2026 aux projets utilisateurs entre mars et août 2026, arrêt le 31/08/2027 avec erreur NOT_FOUND
+  product_version: BigQuery Storage API v1beta1 ; cible v1 (rétrocompatible) ; connecteurs JDBC/ODBC, Trino, Beam, Spark à mettre à jour
+  environment: exposition inconnue (usage de BigQuery et des connecteurs de lecture non inventorié)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 3
+  confiance: 5
+  scoring_note: 'Impact 3 : rupture d’endpoint pour les connecteurs et pilotes anciens (JDBC/ODBC, Trino, Beam, Spark), migration v1 rétrocompatible. Urgence 2 : arrêt dans neuf mois, mais restriction d’accès déjà effective pour les nouveaux projets. Pertinence 3 : GCP dans la stack, BigQuery non déclaré explicitement. Confiance 5 : note de dépréciation officielle avec dates et liste de connecteurs.'
+  recency: 48h
+  coverage_lanes:
+  - GCP/lifecycle_deprecations
+  fact: Le 25/11/2026, Google a déprécié l’API BigQuery Storage v1beta1 ; depuis le 20/11/2026 son accès est restreint aux projets l’ayant utilisée entre le 01/03 et le 31/08/2026, et elle sera arrêtée le 31/08/2027 avec des erreurs NOT_FOUND, la migration vers la v1 rétrocompatible passant par la mise à jour des pilotes JDBC/ODBC et des connecteurs Trino, Beam et Spark.
+  decision: monitor
+  owner: équipes données GCP
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#November_25_2026
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-25'
+    effective_at: '2027-08-31'
+    fact: 'Section BigQuery « Deprecated » : jalons du 20/11/2026 et du 31/08/2027, liste des connecteurs à mettre à jour.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 5
+  pitch_court: Google arrête l’API BigQuery Storage v1beta1 le 31/08/2027 ; l’accès est déjà restreint aux projets qui l’utilisaient avant septembre.
+  analyse: 'La rupture touche surtout des composants indirects (pilotes JDBC/ODBC, connecteurs Trino, Beam, Spark) qui choisissent l’API à la place des équipes. Inférence : la restriction du 20/11/2026 empêche déjà de nouveaux projets d’utiliser un connecteur ancien, ce qui peut faire échouer un nouveau pipeline avant l’arrêt définitif.'
+  utilite: 'La v1 est rétrocompatible, donc la migration se réduit le plus souvent à une mise à jour des bibliothèques clientes et des connecteurs ; le risque est l’inventaire des versions embarquées dans les images et les jobs. Restent à qualifier : usage de BigQuery, connecteurs et pilotes de lecture utilisés et leurs versions.'
+  success_criterion: Connecteurs et bibliothèques BigQuery recensés avec version ; ceux qui appellent encore v1beta1 sont identifiés et planifiés pour mise à jour au 27/12/2026.
+  reperes: BigQuery Storage API v1 ; Export vers Cloud Storage ; Lecture via l’API REST tabledata
+- id: candidate-007
+  identity_key: openai:gpt-6-2:responses-migration
+  name: OpenAI GPT-6.2 — changements de comportement de la Responses API
+  canonical_url: https://developers.openai.com/api/docs/changelog
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: modèle
+  novelty: Nouveau hors OSS
+  origin: OpenAI
+  subject: GPT-6.2 Astra et Sol modifient la conservation du raisonnement lors de l’édition du préfixe d’une conversation et le traitement du champ instructions de la Responses API ; l’appel d’outils exige la Responses API
+  product_version: gpt-6.2-astra, gpt-6.2-sol (17/11/2026) ; Responses API et Chat Completions
+  environment: exposition inconnue (usage des API OpenAI non inventorié)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : changement de contrat implicite pour les intégrations qui réécrivent l’historique (compaction, routage, passerelles d’inférence) et pour l’appel d’outils réservé à la Responses API. Urgence 2 : pas d’échéance, effet au changement de modèle. Pertinence 3 : passerelles et routage d’inférence sont des sujets d’intérêt, usage OpenAI non confirmé. Confiance 4 : changelog officiel renvoyant à un guide de migration non relu.'
+  recency: 30d
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le 17/11/2026, OpenAI a publié GPT-6.2 Astra et GPT-6.2 Sol sur la Responses API et Chat Completions, avec appel d’outils réservé à la Responses API et un changement de la conservation du raisonnement lorsque le préfixe d’une conversation est modifié ainsi que du traitement du champ instructions, documentés dans un guide de migration.
+  decision: monitor
+  owner: plateforme IA (passerelles et intégrations LLM)
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: openai-api-changelog
+    url: https://developers.openai.com/api/docs/changelog
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-17'
+    effective_at: '2026-11-17'
+    fact: 'Entrée du 17/11 : modèles GPT-6.2 Astra/Sol, appel d’outils via Responses API seulement, changements de comportement renvoyant au guide de migration.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-008
+  identity_key: aws:opensearch:cve-2026-135414-snapshot-ssrf
+  name: Amazon OpenSearch Service — CVE-2026-135414 (SSRF via dépôt de snapshots)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Un utilisateur disposant des droits de gestion de snapshots pouvait faire émettre par les nœuds gérés du domaine des requêtes vers des destinations réseau arbitraires
+  product_version: Amazon OpenSearch Service, service software antérieur à R20260720
+  environment: exposition inconnue (domaines OpenSearch Service et versions du service software non inventoriés)
+  impact_architectural: 3
+  urgence: 3
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : SSRF depuis des nœuds opérés par AWS, qui contourne la segmentation réseau attendue d’un service managé ; nécessite des droits snapshot. Urgence 3 : correctif disponible mais appliqué uniquement par mise à jour du service software par le client. Pertinence 3 : moteur de recherche/logs adjacent à ELK, priorité déclarée. Confiance 4 : bulletin AWS officiel avec version corrective.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  fact: Le bulletin 2026-201-AWS (24/11/2026) décrit CVE-2026-135414, une SSRF dans l’enregistrement des dépôts de snapshots d’Amazon OpenSearch Service permettant à un utilisateur doté des droits de gestion de snapshots de faire envoyer par les nœuds gérés des requêtes vers des destinations choisies ; AWS recommande de passer les domaines en service software R20260720 ou ultérieur.
+  decision: qualify
+  owner: plateforme observabilité (ELK/OpenSearch)
+  due_date: '2026-12-11'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-24'
+    effective_at: inconnue
+    fact: 'Bulletin 2026-201-AWS : versions antérieures à R20260720 affectées, mise à jour du domaine recommandée.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 2
+  pitch_court: 'SSRF dans Amazon OpenSearch Service : un détenteur des droits snapshot pouvait faire émettre des requêtes par les nœuds gérés ; la correction exige une mise à jour du service software.'
+  analyse: 'Le vecteur passe par une permission d’administration courante (enregistrement de dépôt de snapshots) et non par une faille réseau, donc la portée dépend directement de la granularité des politiques d’accès au domaine. Inférence : le correctif datant de la version R20260720, les domaines dont les mises à jour du service software sont différées restent exposés plusieurs mois après sa disponibilité.'
+  utilite: 'AWS ne force pas la mise à jour : la version du service software de chaque domaine doit être vérifiée et la fenêtre de mise à jour planifiée. Pour une plateforme de logs de type ELK sur OpenSearch Service, c’est aussi l’occasion de restreindre es:RegisterRepository et les rôles snapshot aux seuls comptes d’automatisation. Restent à qualifier : existence de domaines OpenSearch Service, version de service software et titulaires des droits de gestion des snapshots.'
+  success_criterion: Liste des domaines OpenSearch Service avec version du service software ; tous sont en R20260720 ou ultérieur et les droits d’enregistrement de dépôts de snapshots sont limités aux rôles d’automatisation au 11/12/2026.
+  reperes: Mise à jour service software R20260720 ; Restriction IAM de l’enregistrement des dépôts de snapshots ; Elasticsearch auto-géré sur EKS
+- id: candidate-009
+  identity_key: aws:lambda:durable-microvm-orchestration
+  name: Lambda durable functions — orchestration de MicroVMs (developer preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: signal faible
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Extension des Lambda durable functions pilotant des Lambda MicroVMs (isolation VM) pour exécuter du code non fiable ou généré par des agents, avec checkpoint, reprise et sessions partagées
+  product_version: Extension MicroVM du Durable Execution SDK TypeScript et Python (developer preview, non destinée à la production)
+  environment: aucun déploiement ; exposition inconnue
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 3
+  scoring_note: 'Impact 3 : pattern serverless de bac à sable pour l’exécution de code généré par agent, alternative aux sandboxes Kubernetes. Urgence 1 : developer preview. Pertinence 3 : IA appliquée aux plateformes déclarée, Lambda adjacent. Confiance 3 : annonce officielle, API susceptible de changer. Signal faible : preview explicitement exclue de la production.'
+  recency: 48h
+  coverage_lanes:
+  - AWS/releases_features
+  - IA/releases_features
+  fact: Le 25/11/2026, AWS a ouvert en developer preview une extension des Lambda durable functions qui orchestre des Lambda MicroVMs (isolation au niveau VM, reprise d’état) pour exécuter des tâches non fiables ou générées par des agents, avec checkpoint, reprises automatiques et sessions partageant fichiers et mémoire ; AWS déconseille l’usage en production.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/lambda-durable-microvm/
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-25'
+    effective_at: '2026-11-25'
+    fact: 'Annonce developer preview : opérations durables sur MicroVMs, sessions, SDK TypeScript/Python, mise en garde production.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-010
+  identity_key: oss:opensetlabs:openset-llm
+  name: openset-llm
+  canonical_url: https://github.com/opensetlabs/openset-llm
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: MIT
+  signal_level: signal faible
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: Open Set Labs
+  subject: Moteur d’inférence CPU (noyaux AVX-512/AVX2 sur un fork de llama.cpp) servant un modèle ternaire de 27B en 8 Go de RAM derrière une API compatible OpenAI
+  product_version: v0.3.3 (27/11/2026) ; dépôt créé le 13/11/2026
+  environment: aucun déploiement local
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 2
+  scoring_note: 'Impact 3 : rendrait possible une inférence 27B sur nœuds CPU ordinaires (EKS/GKE) derrière une API compatible OpenAI, sans GPU. Urgence 1 : découverte. Pertinence 3 : inférence cloud-native et passerelles IA sont des sujets d’intérêt. Confiance 2 : chiffres de performance publiés par l’éditeur seul, projet de deux semaines avec releases quotidiennes, un seul modèle supporté. Signal faible : benchmarks non reproduits.'
+  recency: discovery
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le dépôt opensetlabs/openset-llm (MIT, créé le 13/11/2026, environ 2 100 étoiles, release v0.3.3 du 27/11/2026) fournit un moteur d’inférence CPU fondé sur un fork de llama.cpp qui sert Qwen3.8-27B en version ternaire (5,95 Go) dans 8 Go de RAM sur x86-64 AVX-512 ou AVX2, via une API compatible OpenAI ; l’éditeur annonce 17 à 20 tokens/s sur 8 vCPU.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: trendshift
+    url: https://github.com/opensetlabs/openset-llm
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-11-27'
+    effective_at: inconnue
+    fact: 'Dépôt lu : licence MIT, création 13/11/2026, releases v0.3.1 à v0.3.3 le 27/11, prérequis CPU et mémoire, API compatible OpenAI, section de reproduction des mesures.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 7
+  pitch_court: openset-llm sert un modèle 27B ternaire sur CPU dans 8 Go de RAM via une API compatible OpenAI ; les performances annoncées restent à reproduire.
+  analyse: 'Le projet combine un modèle quantifié en ternaire et des noyaux AVX-512 dédiés pour faire tenir un 27B dans la mémoire d’un nœud ordinaire. Inférence : si les mesures se confirment, un service d’inférence interne de taille moyenne deviendrait possible sur des nœuds CPU Kubernetes, mais la qualité dépend du modèle ternaire et non du moteur.'
+  utilite: 'Projet de deux semaines, un seul modèle supporté, releases plusieurs fois par jour et chiffres publiés par l’éditeur seul : c’est un signal à suivre, pas un composant à déployer. La dépendance à AVX-512 rend les performances liées à la famille d’instances. Restent à qualifier : reproduction indépendante des mesures, élargissement à d’autres modèles et stabilité de l’API.'
+  success_criterion: Critère de réexamen au 27/12/2026 — une mesure indépendante ou un second modèle supporté est publié, et le projet expose un mode serveur multi-requêtes documenté.
+  reperes: llama.cpp ; vLLM sur GPU ; Ollama
+- id: candidate-011
+  identity_key: oss:hkuds:cli-anything
+  name: CLI-Anything
+  canonical_url: https://github.com/HKUDS/CLI-Anything
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: Apache-2.0
+  signal_level: normal
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: HKUDS
+  subject: Générateur et registre (CLI-Hub) de CLI à sortie JSON qui exposent des logiciels existants aux agents de code comme alternative ou complément aux serveurs MCP
+  product_version: v0.4.0 (25/06/2026) ; activité continue (dernier push 20/11/2026)
+  environment: aucun déploiement local
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 3
+  scoring_note: 'Impact 3 : pattern d’intégration agent par CLI déterministe et skills plutôt que par serveur MCP, qui change la surface d’outillage à gouverner. Urgence 1 : découverte. Pertinence 3 : patterns et middlewares d’agents déclarés, sans usage local. Confiance 3 : dépôt, licence, rapport technique et tests publiés ; qualité des harnais communautaires hétérogène.'
+  recency: discovery
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le dépôt HKUDS/CLI-Anything (Apache-2.0, environ 66 900 étoiles, release v0.4.0 du 25/06/2026, dernier push le 20/11/2026) génère des CLI Python à sortie JSON et des fichiers SKILL.md pour rendre des logiciels existants pilotables par des agents de code, avec un registre communautaire CLI-Hub installable par pip.
+  decision: monitor
+  owner: outillage IA
+  due_date: '2026-12-27'
+  evidence:
+  - source_id: github-trending
+    url: https://github.com/HKUDS/CLI-Anything
+    primary: true
+    observed_at: '2026-11-27'
+    published_at: '2026-06-25'
+    effective_at: inconnue
+    fact: 'Dépôt lu : licence Apache-2.0, release v0.4.0, registre CLI-Hub, skills unifiés, rapport technique arXiv.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 6
+  pitch_court: CLI-Anything génère des CLI à sortie JSON et des skills pour rendre des logiciels existants pilotables par des agents, une alternative concrète aux serveurs MCP.
+  analyse: 'Le projet illustre un pattern qui gagne du terrain : exposer un outil aux agents via une CLI déterministe documentée par un SKILL.md plutôt que via un serveur MCP permanent. Inférence : ce choix simplifie le déploiement mais déplace la gouvernance vers les permissions du shell de l’agent et la provenance des paquets installés depuis un registre communautaire.'
+  utilite: 'Pour une plateforme, l’intérêt est la méthode (CLI stable, sortie JSON, tests E2E) plus que le catalogue, centré sur des applications de bureau. Les harnais communautaires sont de qualité hétérogène et l’installation par pip depuis CLI-Hub pose une question de chaîne d’approvisionnement. Restent à qualifier : intérêt d’un pattern CLI + skill pour les outils internes (Terraform, kubectl, Vault) face aux serveurs MCP existants.'
+  success_criterion: Critère de réexamen au 27/12/2026 — le projet publie une release postérieure à v0.4.0 ou documente une politique de vérification des harnais du registre.
+  reperes: Serveurs MCP ; Agent Skills (SKILL.md) avec CLI existantes ; OpenAPI exposé via une passerelle d’agents
+- id: candidate-012
+  identity_key: gcp:dataproc:spark-on-gke-v2-preview
+  name: Managed Service for Apache Spark sur GKE v2 (Private Preview)
+  canonical_url: https://docs.cloud.google.com/release-notes#November_27_2026
+  novelty: Nouveau hors OSS
+  subject: Exécution de Spark managé sur des clusters GKE Standard
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Private Preview sur liste blanche, sans contrat ni disponibilité exploitable ; à reconsidérer en Preview publique ou GA.
+  coverage_lanes:
+  - GCP/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-013
+  identity_key: gcp:vmware:vmsa-2026-0011
+  name: GCP-2026-091 — VMware vCenter/ESXi (VMSA-2026-0011)
+  canonical_url: https://docs.cloud.google.com/support/bulletins#gcp-2026-091
+  novelty: Nouveau hors OSS
+  subject: Vulnérabilités critiques VMware touchant Google Cloud VMware Engine
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Hors stack déclarée (aucun usage VMware Engine) ; correctif fournisseur sans conséquence d’architecture pour Kubernetes ou les services managés suivis.
+  coverage_lanes:
+  - GCP/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-014
+  identity_key: php:session-handler-critical-2026-11
+  name: PHP — vulnérabilité critique du gestionnaire de sessions (App Engine, Cloud Run)
+  canonical_url: https://docs.cloud.google.com/support/bulletins
+  novelty: Nouveau hors OSS
+  subject: Runtimes PHP 8.2 à 8.5 corrigés sur App Engine, Cloud Run et Cloud Run functions
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Correctif de runtime hors stack déclarée (aucun usage PHP connu), appliqué automatiquement sur les runtimes managés avec mise à jour de l’image de base.
+  coverage_lanes:
+  - GCP/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-015
+  identity_key: anthropic:opus-4-8:fast-mode-removal
+  name: Claude Opus 4.8 — retrait du fast mode
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  novelty: Nouveau hors OSS
+  subject: Retrait du fast mode d’Opus 4.8 le 30/11/2026
+  substantive_change: false
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Déjà rejeté au radar du 21/11 sans évolution depuis ; paramètre local d’un modèle sans usage déclaré.
+  coverage_lanes:
+  - IA/lifecycle_deprecations
+  mandatory: false
+  selection_status: rejected
+  selection_reason: changement non substantiel
+- id: candidate-016
+  identity_key: apigee:edge-microgateway:3-3-13-bind-address
+  name: Edge Microgateway 3.3.13 — adresse d’écoute par défaut modifiée
+  canonical_url: https://docs.cloud.google.com/release-notes#November_23_2026
+  novelty: Nouveau hors OSS
+  subject: Changement incompatible de l’adresse d’écoute par défaut d’Edge Microgateway
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  rejection_note: Produit Apigee Edge hors stack déclarée ; changement local de configuration sans contrat de plateforme modifié.
+  coverage_lanes:
+  - GCP/lifecycle_deprecations
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-017
+  identity_key: anthropic:managed-agents:self-hosted
+  name: Claude Managed Agents auto-hébergé
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  novelty: Nouveau hors OSS
+  subject: Service Managed Agents exécuté sur l’infrastructure du client
+  substantive_change: false
+  architectural_effect: true
+  primary_evidence: true
+  rejection_note: Déjà examiné au radar du 21/11 ; aucune évolution de statut ou d’accès (toujours sur demande auprès de l’équipe commerciale).
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: changement non substantiel
+selection:
+  selected_ids:
+  - candidate-003
+  - candidate-008
+  - candidate-001
+  - candidate-002
+  - candidate-006
+  - candidate-011
+  - candidate-010
+  eligible_count: 11
+  selected_count: 7
+  mandatory_count: 0
+  oss_required: 3
+  oss_selected: 2
+  oss_exception: 2 nouveau(x) projet(s) OSS éligible(s) pour 3 requis ; aucun candidat obligatoire, urgent ou de dépréciation n’a été évincé.
+  minimum_exception: 

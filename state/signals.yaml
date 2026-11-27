@@ -2932,3 +2932,185 @@ signals:
   - 'Impact 3 : remplace un backend Sentry auto-hébergé lourd par un conteneur unique SQLite/PostgreSQL sans changer les SDK. Urgence 1 : découverte. Pertinence 3 : observabilité applicative adjacente à ELK/APM, non déclarée. Confiance 3 : dépôt et releases lus, versions 0.x fréquentes avec avertissements de migration. Signal faible : maturité 0.x.'
   -
   -
+- - SIG-2026-11-27-001
+  - aws:ecs-mcp-server:cve-2026-135614
+  - https://aws.amazon.com/security/security-bulletins/rss/2026-200-aws/
+  - L’outil de diagnostic du serveur MCP ECS renvoyait les variables d’environnement et références de secrets des task definitions sans la rédaction attendue, exploitable par injection de prompt
+  - awslabs.ecs-mcp-server < 0.1.36 ; corrigé en 0.1.36
+  - exposition inconnue (usage de serveurs MCP AWS par des agents ou assistants non inventorié)
+  - 2026-11-27
+  - 2026-11-27
+  - 3
+  - 4
+  - 4
+  - 4
+  - high
+  - new
+  - qualify
+  - sécurité plateforme et outillage IA
+  - 2026-12-11
+  - nouveau_hors_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : fuite de secrets d’exécution via un serveur MCP utilisant les identifiants de l’opérateur, qui illustre le risque de la combinaison agent + outils privilégiés + entrée non fiable. Urgence 4 : correctif disponible, exploitation par injection de prompt plausible, réglage par défaut affecté. Pertinence 4 : MCP et agents appliqués aux plateformes sont des priorités déclarées ; AWS dans la stack. Confiance 4 : bulletin AWS officiel avec versions précises.'
+  -
+  -
+- - SIG-2026-11-27-002
+  - aws:opensearch:cve-2026-135414-snapshot-ssrf
+  - https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/
+  - Un utilisateur disposant des droits de gestion de snapshots pouvait faire émettre par les nœuds gérés du domaine des requêtes vers des destinations réseau arbitraires
+  - Amazon OpenSearch Service, service software antérieur à R20260720
+  - exposition inconnue (domaines OpenSearch Service et versions du service software non inventoriés)
+  - 2026-11-27
+  - 2026-11-27
+  - 3
+  - 3
+  - 3
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme observabilité (ELK/OpenSearch)
+  - 2026-12-11
+  - nouveau_hors_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : SSRF depuis des nœuds opérés par AWS, qui contourne la segmentation réseau attendue d’un service managé ; nécessite des droits snapshot. Urgence 3 : correctif disponible mais appliqué uniquement par mise à jour du service software par le client. Pertinence 3 : moteur de recherche/logs adjacent à ELK, priorité déclarée. Confiance 4 : bulletin AWS officiel avec version corrective.'
+  -
+  -
+- - SIG-2026-11-27-003
+  - aws:elb:envoy-ga
+  - https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available
+  - Nouveau type de répartiteur ELB exécutant des proxies Envoy managés, compatible avec les configurations, extensions et plans de contrôle Envoy existants et avec Envoy Gateway (Gateway API)
+  - ELB for Envoy (GA, 14 régions dont Irlande, Francfort, Stockholm et Espagne)
+  - exposition inconnue (usage d’Envoy, d’Envoy Gateway ou d’un contrôleur d’entrée sur EKS non inventorié)
+  - 2026-11-27
+  - 2026-11-27
+  - 4
+  - 2
+  - 5
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes et réseau
+  - 2026-12-11
+  - nouveau_hors_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : déplace le plan de données d’entrée Kubernetes (proxies Envoy) vers un service managé isolé sur Nitro tout en conservant les ressources Gateway API, ce qui change la répartition des responsabilités de patching et de capacité. Urgence 2 : aucune échéance, mais pertinent face aux CVE récentes des proxies auto-gérés. Pertinence 5 : Kubernetes et Gateway API sont des priorités déclarées. Confiance 4 : annonce GA officielle détaillée (régions, intégrations, provider Envoy Gateway), sans retour d’exploitation.'
+  -
+  -
+- - SIG-2026-11-27-004
+  - aws:waf:ai-endpoint-discovery-protection
+  - https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/
+  - Inventaire automatique à l’échelle de l’Organization des API et endpoints IA (LLM, MCP, A2A) derrière API Gateway, ALB et CloudFront, et groupe de règles WAF AI Security avec inspection par Bedrock Guardrails
+  - API Gateway API Portal (32 régions) ; AWS WAF AI Security managed rule group (GA, 7 régions dont Londres et Stockholm)
+  - exposition inconnue (serveurs MCP/A2A exposés et usage de WAF non inventoriés)
+  - 2026-11-27
+  - 2026-11-27
+  - 4
+  - 2
+  - 4
+  - 4
+  - high
+  - new
+  - qualify
+  - sécurité plateforme
+  - 2026-12-11
+  - nouveau_hors_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : introduit un point de contrôle managé (inventaire des shadow APIs et filtrage protocolaire MCP/A2A) dans la chaîne d’exposition des agents, avec une dépendance à Bedrock Guardrails pour l’inspection de contenu. Urgence 2 : aucune échéance ; utile face aux serveurs MCP exposés. Pertinence 4 : IA appliquée et gouvernance des middlewares d’agents sont des priorités déclarées ; AWS dans la stack. Confiance 4 : deux annonces officielles concordantes, sans retour d’exploitation ; régions AI Security limitées (pas Francfort ni Irlande).'
+  -
+  -
+- - SIG-2026-11-27-005
+  - gcp:bigquery:storage-api-v1beta1-shutdown
+  - https://docs.cloud.google.com/release-notes#November_25_2026
+  - Dépréciation de l’API BigQuery Storage v1beta1, accès restreint depuis le 20/11/2026 aux projets utilisateurs entre mars et août 2026, arrêt le 31/08/2027 avec erreur NOT_FOUND
+  - BigQuery Storage API v1beta1 ; cible v1 (rétrocompatible) ; connecteurs JDBC/ODBC, Trino, Beam, Spark à mettre à jour
+  - exposition inconnue (usage de BigQuery et des connecteurs de lecture non inventorié)
+  - 2026-11-27
+  - 2026-11-27
+  - 3
+  - 2
+  - 3
+  - 5
+  - high
+  - new
+  - monitor
+  - équipes données GCP
+  - 2026-12-27
+  - nouveau_hors_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : rupture d’endpoint pour les connecteurs et pilotes anciens (JDBC/ODBC, Trino, Beam, Spark), migration v1 rétrocompatible. Urgence 2 : arrêt dans neuf mois, mais restriction d’accès déjà effective pour les nouveaux projets. Pertinence 3 : GCP dans la stack, BigQuery non déclaré explicitement. Confiance 5 : note de dépréciation officielle avec dates et liste de connecteurs.'
+  -
+  -
+- - SIG-2026-11-27-006
+  - oss:hkuds:cli-anything
+  - https://github.com/HKUDS/CLI-Anything
+  - Générateur et registre (CLI-Hub) de CLI à sortie JSON qui exposent des logiciels existants aux agents de code comme alternative ou complément aux serveurs MCP
+  - v0.4.0 (25/06/2026) ; activité continue (dernier push 20/11/2026)
+  - aucun déploiement local
+  - 2026-11-27
+  - 2026-11-27
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - outillage IA
+  - 2026-12-27
+  - nouveau_projet_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : pattern d’intégration agent par CLI déterministe et skills plutôt que par serveur MCP, qui change la surface d’outillage à gouverner. Urgence 1 : découverte. Pertinence 3 : patterns et middlewares d’agents déclarés, sans usage local. Confiance 3 : dépôt, licence, rapport technique et tests publiés ; qualité des harnais communautaires hétérogène.'
+  -
+  -
+- - SIG-2026-11-27-007
+  - oss:opensetlabs:openset-llm
+  - https://github.com/opensetlabs/openset-llm
+  - Moteur d’inférence CPU (noyaux AVX-512/AVX2 sur un fork de llama.cpp) servant un modèle ternaire de 27B en 8 Go de RAM derrière une API compatible OpenAI
+  - v0.3.3 (27/11/2026) ; dépôt créé le 13/11/2026
+  - aucun déploiement local
+  - 2026-11-27
+  - 2026-11-27
+  - 3
+  - 1
+  - 3
+  - 2
+  - low
+  - new
+  - monitor
+  - architecture IA
+  - 2026-12-27
+  - nouveau_projet_oss
+  - - dist/2026-11-27/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : rendrait possible une inférence 27B sur nœuds CPU ordinaires (EKS/GKE) derrière une API compatible OpenAI, sans GPU. Urgence 1 : découverte. Pertinence 3 : inférence cloud-native et passerelles IA sont des sujets d’intérêt. Confiance 2 : chiffres de performance publiés par l’éditeur seul, projet de deux semaines avec releases quotidiennes, un seul modèle supporté. Signal faible : benchmarks non reproduits.'
+  -
+  -
