@@ -2763,7 +2763,7 @@ signals:
   - 5
   - 5
   - high
-  - new
+  - deferred
   - qualify
   - plateforme observabilité (ELK) et équipes applicatives JVM
   - 2026-12-05
@@ -2772,10 +2772,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-05
+      change: 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : exécution de code à distance dans toute JVM récente sur processeurs AVX-512 VBMI, y compris les services managés et les conteneurs. Urgence 5 : RCE critique, mitigation immédiate recommandée par le fournisseur, correctifs publiés. Pertinence 5 : Elasticsearch, Logstash et Elastic APM sont des priorités déclarées et tournent sur la JVM. Confiance 5 : bulletins GCP et AWS distincts concordants.'
-  -
-  -
+  - 2026-12-05
+  - 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-21-002
   - nginx:cve-2026-123633-123007:http2-rce
   - https://aws.amazon.com/security/security-bulletins/rss/2026-192-aws/
@@ -2789,7 +2790,7 @@ signals:
   - 4
   - 5
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes et réseau
   - 2026-12-05
@@ -2798,10 +2799,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-05
+      change: 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : RCE non authentifiée au niveau du protocole sur un composant d’entrée très répandu, non filtrable par AWS WAF. Urgence 5 : gravité critique, correctifs disponibles, divulgation le 18/11. Pertinence 4 : NGINX est un composant adjacent probable des plateformes Kubernetes (contrôleurs d’entrée) sans inventaire confirmé. Confiance 5 : bulletins AWS et GCP concordants.'
-  -
-  -
+  - 2026-12-05
+  - 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-21-003
   - gcp:gke:alse-spanner-secrets-only
   - https://docs.cloud.google.com/kubernetes-engine/docs/release-notes#November_18_2026
@@ -2815,7 +2817,7 @@ signals:
   - 5
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - sécurité plateforme
   - 2026-12-05
@@ -2824,10 +2826,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-05
+      change: 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : le niveau de chiffrement réel des objets etcd/Spanner diffère de la configuration attendue et la rotation de clé KMS exige un rechiffrement manuel. Urgence 3 : problème connu sans exploitation, correctif en cours. Pertinence 5 : GKE et KMS dans la stack déclarée. Confiance 4 : note de version GKE officielle avec procédure de vérification.'
-  -
-  -
+  - 2026-12-05
+  - 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-21-004
   - gcp:gke:policy-controller-deprecation
   - https://docs.cloud.google.com/release-notes#November_12_2026
@@ -2841,7 +2844,7 @@ signals:
   - 5
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes
   - 2026-12-05
@@ -2850,10 +2853,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-05
+      change: 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : retrait d’un composant de policy-as-code managé qui bloque la trajectoire de version GKE (1.39+) et impose une migration vers un autre moteur d’admission. Urgence 3 : première échéance le 31/01/2027 (activation impossible), fin de support fin 2027. Pertinence 5 : Kubernetes/GKE est une priorité déclarée. Confiance 4 : note de dépréciation officielle datée avec échéances explicites.'
-  -
-  -
+  - 2026-12-05
+  - 'Report automatique à l’échéance du 2026-12-05 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-21-005
   - openai:responses:background-window-flex-wind-down
   - https://developers.openai.com/api/docs/changelog
@@ -3112,5 +3116,187 @@ signals:
   -
   -
   - 'Impact 3 : rendrait possible une inférence 27B sur nœuds CPU ordinaires (EKS/GKE) derrière une API compatible OpenAI, sans GPU. Urgence 1 : découverte. Pertinence 3 : inférence cloud-native et passerelles IA sont des sujets d’intérêt. Confiance 2 : chiffres de performance publiés par l’éditeur seul, projet de deux semaines avec releases quotidiennes, un seul modèle supporté. Signal faible : benchmarks non reproduits.'
+  -
+  -
+- - SIG-2026-12-05-001
+  - aws:iam:agent-workload-identity-spiffe
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/
+  - Identité vérifiable propre à chaque agent ou workload, conforme SPIFFE, émise après attestation par EKS Pod Identity ou AgentCore, distincte du rôle IAM et référencée dans les politiques et CloudTrail
+  - IAM agent and workload identity (Preview) ; EKS Pod Identity (Preview), toutes régions commerciales sauf Bahreïn et EAU
+  - exposition inconnue (usage d’EKS Pod Identity, d’IRSA ou de SPIRE non inventorié)
+  - 2026-12-05
+  - 2026-12-05
+  - 5
+  - 2
+  - 5
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes et sécurité IAM
+  - 2026-12-19
+  - nouveau_hors_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 5 : sépare l’identité d’un workload de son rôle IAM et fournit des SVID JWT et X.509 à renouvellement automatique, ce qui modifie le contrat d’identité de plateforme (mTLS entre workloads, accès aux API tierces sans secret stocké, audit par identité). Urgence 2 : Preview sans échéance. Pertinence 5 : EKS, Kubernetes et sécurité de plateforme sont des priorités déclarées. Confiance 4 : deux annonces officielles concordantes (IAM et EKS), sans retour d’exploitation.'
+  -
+  -
+- - SIG-2026-12-05-002
+  - aws:lsp-codewhisperer:mcp-consent-cves-2026-12
+  - https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/
+  - Contournement du consentement aux serveurs MCP, défaut de l’outil de revue de code et sortie de l’espace de travail par liens symboliques dans le runtime des plugins IDE Amazon Q Developer
+  - Language Servers for AWS < 1.81.0 (npm @aws/lsp-codewhisperer < 0.0.130) ; corrigé en 1.81.0
+  - exposition inconnue (usage des plugins Amazon Q Developer sur les postes non inventorié)
+  - 2026-12-05
+  - 2026-12-05
+  - 3
+  - 4
+  - 3
+  - 4
+  - high
+  - new
+  - qualify
+  - sécurité des postes développeurs et outillage IA
+  - 2026-12-19
+  - nouveau_hors_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : un contournement du consentement MCP permet à un assistant de code de lancer un serveur MCP ou une commande sans validation, sur un poste détenant des identifiants cloud. Urgence 4 : correctif disponible, aucun contournement, installations hors ligne ou épinglées non mises à jour automatiquement. Pertinence 3 : outillage IA des développeurs adjacent aux priorités, usage d’Amazon Q non déclaré. Confiance 4 : bulletin AWS officiel avec versions précises.'
+  -
+  -
+- - SIG-2026-12-05-003
+  - anthropic:claude-sonnet-4-5:retirement
+  - https://platform.claude.com/docs/en/release-notes/overview
+  - Les identifiants claude-sonnet-4-5-20250929 et claude-sonnet-4-5 renvoient une erreur sur la Claude API depuis le 30/11/2026 ; les dates des autres plateformes diffèrent
+  - claude-sonnet-4-5-20250929, alias claude-sonnet-4-5 ; remplaçant recommandé Claude Sonnet 5.5
+  - exposition inconnue (identifiants de modèles utilisés par les applications et pipelines non inventoriés)
+  - 2026-12-05
+  - 2026-12-05
+  - 3
+  - 4
+  - inconnu
+  - 5
+  - high
+  - new
+  - qualify
+  - architecture IA
+  - 2026-12-19
+  - nouveau_hors_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : toute intégration épinglée sur cet identifiant échoue, ce qui impose migration et requalification des prompts. Urgence 4 : retrait effectif depuis le 30/11/2026 sur la Claude API, dates distinctes sur Bedrock et Google Cloud. Pertinence inconnue : aucun inventaire des modèles utilisés. Confiance 5 : note de version officielle explicite et page de dépréciations.'
+  -
+  -
+- - SIG-2026-12-05-004
+  - gcp:resource-manager-mcp:iam-policy-tools
+  - https://docs.cloud.google.com/release-notes#December_02_2026
+  - Outils get/set IAM policy exposés aux agents IA sur projets, dossiers et organisations via des endpoints MCP managés
+  - Resource Manager remote MCP server, outils get_*_iam_policy et set_*_iam_policy (Preview)
+  - exposition inconnue (usage des serveurs MCP Google Cloud par des agents non inventorié)
+  - 2026-12-05
+  - 2026-12-05
+  - 4
+  - 2
+  - 4
+  - 4
+  - high
+  - new
+  - qualify
+  - sécurité plateforme GCP
+  - 2026-12-19
+  - nouveau_hors_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : un agent peut désormais modifier des politiques IAM jusqu’au niveau organisation par un endpoint MCP managé, ce qui fait de la permission resourcemanager.*.setIamPolicy du principal de l’agent un point critique de la sécurité de plateforme. Urgence 2 : Preview sans échéance. Pertinence 4 : IA appliquée aux plateformes et sécurité GCP sont des priorités déclarées. Confiance 4 : note de version officielle.'
+  -
+  -
+- - SIG-2026-12-05-005
+  - aws:continuum:software-supply-chain-blocking
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/
+  - Contrôle avant installation des paquets open source et des serveurs MCP sur postes, pipelines et agents de code, fondé sur un moteur comportemental, et images d’exécution durcies
+  - Continuum for software supply chain, blocage en Preview publique (us-east-1, us-west-2, eu-central-1) ; images d’exécution en gated preview
+  - exposition inconnue (registres, proxys de paquets et pipelines GitHub Actions/GitLab CI non inventoriés)
+  - 2026-12-05
+  - 2026-12-05
+  - 4
+  - 2
+  - 4
+  - 3
+  - medium
+  - new
+  - monitor
+  - sécurité de la chaîne d’approvisionnement
+  - 2027-01-04
+  - nouveau_hors_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : ajoute un point de décision avant installation commun aux postes, aux pipelines CI et aux agents de code, y compris pour les serveurs MCP. Urgence 2 : Preview sans échéance, menace des paquets malveillants persistante. Pertinence 4 : supply chain et CI/CD (GitHub Actions, GitLab) sont dans la stack. Confiance 3 : annonce officielle, modes d’intégration et efficacité de détection non documentés dans l’annonce.'
+  -
+  -
+- - SIG-2026-12-05-006
+  - oss:infisical:infisical
+  - https://github.com/Infisical/infisical
+  - Plateforme open source de secrets, certificats, KMS et accès privilégié, avec un Agent Vault qui injecte les identifiants réels à la frontière réseau pour les agents de code et un serveur MCP administrable
+  - v0.167.23 (04/12/2026)
+  - aucun déploiement local
+  - 2026-12-05
+  - 2026-12-05
+  - 4
+  - 1
+  - 4
+  - 4
+  - high
+  - new
+  - monitor
+  - sécurité plateforme
+  - 2027-01-04
+  - nouveau_projet_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : alternative open source à Vault couvrant secrets, PKI et PAM, déployable par Helm et opérateur Kubernetes, avec un proxy d’identifiants pour agents qui évite de remettre les secrets à l’agent. Urgence 1 : découverte. Pertinence 4 : l’écosystème HashiCorp (Vault) et Kubernetes sont des priorités déclarées. Confiance 4 : dépôt actif (releases quotidiennes, plus de 34 000 commits), licence lue. Nouveau projet au sens de la veille : première découverte, projet établi.'
+  -
+  -
+- - SIG-2026-12-05-007
+  - oss:openai:mcpfs
+  - https://github.com/openai/mcpfs
+  - Exposition d’un ou plusieurs serveurs MCP comme système de fichiers en lecture seule (FUSE local ou virtio-fs vers une VM invitée) où ressources et skills sont des fichiers et chaque outil un script Bash
+  - dépôt openai/mcpfs, un commit, aucune release (démonstration développeur)
+  - aucun déploiement local
+  - 2026-12-05
+  - 2026-12-05
+  - 3
+  - 1
+  - 3
+  - 2
+  - low
+  - new
+  - monitor
+  - architecture IA
+  - 2027-01-04
+  - nouveau_projet_oss
+  - - dist/2026-12-05/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : propose un modèle d’intégration agent-outils par le système de fichiers, compatible avec les sandboxes VM (virtio-fs) où les identifiants MCP restent côté hôte. Urgence 1 : découverte. Pertinence 3 : middlewares d’agents et sandboxing sont des sujets d’intérêt. Confiance 2 : dépôt lu, mais un seul commit, aucune release et statut « developer demo, not production ready ». Signal faible.'
   -
   -

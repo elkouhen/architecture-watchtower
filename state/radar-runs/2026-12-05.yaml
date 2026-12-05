@@ -1,0 +1,808 @@
+---
+schema_version: 2
+date: '2026-12-05'
+algorithm: scan-filter-verify-publish
+sources:
+  control:
+  - aws-whats-new
+  - aws-bedrock-history
+  - aws-security-bulletins
+  - aws-eks-lifecycle
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  - gcp-deprecation-policy
+  - openai-api-changelog
+  - anthropic-release-notes
+  - openai-api-deprecations
+  discovery:
+  - github-trending
+  - trendshift
+  qualification: []
+coverage:
+- domain: AWS
+  lane: releases_features
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Annonces AWS générales et historique Bedrock ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-11-27/2026-11-28 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-11-04'
+- domain: AWS
+  lane: security
+  sources:
+  - aws-security-bulletins
+  scope: Bulletins de sécurité AWS (services, SDK, agents, EKS) ; exposition locale inconnue.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-27'
+  through: '2026-12-05'
+  result: signal retenu
+  complete: true
+  note: Delta 2026-11-27/2026-12-05 collecté par script ; lecture ciblée via le digest.
+- domain: AWS
+  lane: lifecycle_deprecations
+  sources:
+  - aws-eks-lifecycle
+  - aws-bedrock-history
+  scope: Historique documentaire EKS et Bedrock ; inventaire local des versions inconnu.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-04'
+- domain: AWS
+  lane: availability_quotas_costs
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Régions, quotas et coûts AWS/Bedrock annoncés ; pas d’exposition locale.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-11-27/2026-11-28 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-11-04'
+- domain: GCP
+  lane: releases_features
+  sources:
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Notes de version Google Cloud agrégées, GKE et Vertex AI ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-27'
+  through: '2026-12-05'
+  result: signal retenu
+  complete: true
+  note: Delta 2026-11-27/2026-12-05 collecté par script ; lecture ciblée via le digest.
+- domain: GCP
+  lane: security
+  sources:
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  scope: Bulletins de sécurité Google Cloud et GKE ; versions locales inconnues.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-11-04'
+- domain: GCP
+  lane: lifecycle_deprecations
+  sources:
+  - gcp-deprecation-policy
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Politique de dépréciation, changements de comportement GKE/Vertex AI et sections Breaking/Deprecated GCP.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-deprecation-policy : lacune 2026-09-12/2026-11-04'
+- domain: GCP
+  lane: availability_quotas_costs
+  sources:
+  - gcp-release-notes
+  - vertex-ai-release-notes
+  scope: Disponibilités régionales, machines et modèles GCP/Vertex AI ; pas d’exposition locale.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-27'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-11-27/2026-12-05 collecté par script ; lecture ciblée via le digest.
+- domain: IA
+  lane: releases_features
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Changelogs OpenAI, Anthropic, Bedrock et Vertex AI ; disponibilité fournisseur, usage local inconnu.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-04 ; openai-api-changelog : lacune 2026-09-12/2026-11-04 ; anthropic-release-notes : lacune 2026-09-12/2026-11-04'
+- domain: IA
+  lane: security
+  sources:
+  - aws-security-bulletins
+  - gcp-security-bulletins
+  scope: Bulletins AWS et GCP touchant SDK, serveurs MCP et agents ; exposition locale inconnue.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-11-04'
+- domain: IA
+  lane: lifecycle_deprecations
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-deprecations
+  - anthropic-release-notes
+  scope: Dépréciations de modèles et de versions d’API OpenAI, Anthropic, Bedrock et Vertex AI.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-04 ; openai-api-deprecations : lacune 2026-09-12/2026-11-04 ; anthropic-release-notes : lacune 2026-09-12/2026-11-04'
+- domain: IA
+  lane: availability_quotas_costs
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Canaux d’accès, régions, quotas et coûts des API IA.
+  checked_at: '2026-12-05T21:00:38+01:00'
+  from: '2026-11-05'
+  through: '2026-12-05'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-04 ; openai-api-changelog : lacune 2026-09-12/2026-11-04 ; anthropic-release-notes : lacune 2026-09-12/2026-11-04'
+source_failures:
+- source_id: aws-whats-new
+  period: 2026-11-27/2026-11-28
+  consequence: 'Flux plafonné à 100 éléments : période antérieure à l’élément le plus ancien non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: aws-bedrock-history
+  period: 2026-09-07/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-security-bulletins
+  period: 2026-09-12/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-deprecation-policy
+  period: 2026-09-12/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-changelog
+  period: 2026-09-12/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-deprecations
+  period: 2026-09-12/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: anthropic-release-notes
+  period: 2026-09-12/2026-11-04
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+candidate_yield_note: 11 fiches compactes et 6 rejets notables sur 98 éléments retenus par mots-clés, 60 titres seuls, 58 blocs de page et 39 dépôts de découverte (flux du 27/11 au 05/12, pages du 05/11 au 05/12). La semaine de re:Invent concentre l’essentiel du rendement côté AWS (identité des agents, passerelle d’inférence, chaîne d’approvisionnement, profilage) ; GCP livre une évolution GKE, un outil MCP IAM et une correction de sécurité Agent Studio ; IA livre un provider Terraform et un retrait de modèle. Deux dépôts de découverte retenus (un par flux). Les flux aws-eks-lifecycle, gke-security-bulletins et vertex-ai-release-notes n’ont produit aucun élément ; la voie AWS lifecycle n’a livré aucun changement retenu ; les lacunes datées des pages restent non parcourues.
+candidates:
+- id: candidate-001
+  identity_key: aws:iam:agent-workload-identity-spiffe
+  name: AWS IAM et EKS Pod Identity — identité d’agent et de workload SPIFFE (Preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Identité vérifiable propre à chaque agent ou workload, conforme SPIFFE, émise après attestation par EKS Pod Identity ou AgentCore, distincte du rôle IAM et référencée dans les politiques et CloudTrail
+  product_version: IAM agent and workload identity (Preview) ; EKS Pod Identity (Preview), toutes régions commerciales sauf Bahreïn et EAU
+  environment: exposition inconnue (usage d’EKS Pod Identity, d’IRSA ou de SPIRE non inventorié)
+  impact_architectural: 5
+  urgence: 2
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 5 : sépare l’identité d’un workload de son rôle IAM et fournit des SVID JWT et X.509 à renouvellement automatique, ce qui modifie le contrat d’identité de plateforme (mTLS entre workloads, accès aux API tierces sans secret stocké, audit par identité). Urgence 2 : Preview sans échéance. Pertinence 5 : EKS, Kubernetes et sécurité de plateforme sont des priorités déclarées. Confiance 4 : deux annonces officielles concordantes (IAM et EKS), sans retour d’exploitation.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/releases_features
+  - AWS/availability_quotas_costs
+  fact: Le 01/12/2026, AWS a lancé en Preview l’identité d’agent et de workload d’IAM, conforme SPIFFE, émise seulement après attestation du workload par le service qui l’exécute (EKS Pod Identity, AgentCore Runtime ou Gateway), avec des JWT et certificats X.509 de courte durée renouvelés automatiquement, référençables dans les politiques IAM et CloudTrail, sans surcoût sur EKS.
+  decision: qualify
+  owner: plateforme Kubernetes et sécurité IAM
+  due_date: '2026-12-19'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-01'
+    effective_at: '2026-12-01'
+    fact: 'Annonce IAM : identité SPIFFE distincte du rôle, attestation par le service hôte, JWT et X.509 courts, CloudTrail, EKS et AgentCore, toutes régions commerciales.'
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/12/eks-supports-iam-for-agents-preview/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-01'
+    effective_at: '2026-12-01'
+    fact: 'Annonce EKS : activation dans EKS Pod Identity, identité émise après vérification du pod, mTLS et accès tiers sans secret, sans surcoût, sauf Bahreïn et EAU.'
+  mandatory: true
+  selection_status: selected
+  selection_reason: candidat obligatoire
+  rank: 1
+  pitch_court: AWS donne à chaque pod EKS et à chaque agent une identité SPIFFE vérifiable, distincte de son rôle IAM, avec JWT et X.509 courts renouvelés automatiquement.
+  analyse: 'Jusqu’ici, l’identité d’un pod sur AWS se confondait avec le rôle IAM qu’il assume ; séparer identité et permissions permet d’auditer et d’autoriser un workload précis même lorsque plusieurs partagent un rôle. Inférence : les SVID X.509 émis par AWS peuvent couvrir le mTLS entre services et l’accès aux API tierces sans secret stocké, ce qui recoupe le périmètre de SPIRE, d’un service mesh ou d’une PKI Vault.'
+  utilite: 'Pour une plateforme EKS, c’est la première brique managée qui relie attestation du pod, identité de workload standard et politiques IAM, sans surcoût. Limites : Preview, comportement de renouvellement, interopérabilité avec les trust domains SPIFFE existants et support hors EKS/AgentCore à vérifier ; un contrôle de production critique ne doit pas reposer seul sur cette Preview. Restent à qualifier : usage actuel de Pod Identity ou d’IRSA, présence de SPIRE, d’Istio ou de Vault PKI pour le mTLS, et besoins d’authentification vers des API tierces.'
+  success_criterion: Mode d’identité des pods (Pod Identity, IRSA, SPIRE, mesh) recensé par cluster EKS et décision documentée (essai hors production, attente de GA ou rejet) avec le composant mTLS qu’elle remplacerait éventuellement, au 19/12/2026.
+  reperes: SPIRE auto-géré ; EKS Pod Identity et IRSA sans identité de workload ; PKI Vault ou certificats du service mesh
+  pitch_detaille: 'Conséquence transverse : la même semaine, IAM Credential Broker et AgentCore Gateway s’appuient sur cette identité pour délivrer des identifiants externes aux agents ; l’identité de workload devient le pivot commun aux pods applicatifs et aux agents IA.'
+- id: candidate-002
+  identity_key: aws:bedrock:gateway-smart-routing
+  name: Amazon Bedrock Gateway et smart routing (gated preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Passerelle d’inférence managée multi-fournisseurs (identité par appelant, plafonds de dépense, repli, journalisation S3 et OpenTelemetry) et routage automatique vers le modèle le moins cher suffisant, avec mode shadow
+  product_version: Bedrock Gateway et smart routing (gated preview, clients sélectionnés)
+  environment: exposition inconnue (usage de Bedrock et d’une passerelle LLM non inventorié)
+  impact_architectural: 4
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 4 : place dans le service managé les fonctions d’une passerelle LLM (authentification IdP, quotas en dollars, repli, routage, journal des coûts) jusqu’ici construites avec LiteLLM, Envoy AI Gateway ou agentgateway. Urgence 1 : preview fermée. Pertinence 4 : passerelles d’inférence et gouvernance IA sont des priorités déclarées. Confiance 3 : annonce officielle ; gain de 40 à 50 % annoncé par l’éditeur seul, accès sur liste.'
+  recency: 7d
+  coverage_lanes:
+  - IA/releases_features
+  - IA/availability_quotas_costs
+  - AWS/availability_quotas_costs
+  fact: Le 01/12/2026, AWS a ouvert en gated preview Bedrock Gateway, qui authentifie chaque appel via IAM ou un IdP (Okta, Entra ID), restreint les modèles par utilisateur et groupe, applique des plafonds de dépense journaliers à mensuels, gère des modèles de repli, route vers Bedrock ou des fournisseurs externes avec les identifiants du client et journalise appelant, modèle et coût dans S3, ainsi que smart routing, testable en mode shadow sur le trafic réel.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-01'
+    effective_at: '2026-12-01'
+    fact: 'Annonce : contrôle d’accès par IdP, plafonds en dollars, repli, fournisseurs externes, journal S3, CloudWatch/OpenTelemetry/CloudTrail, routage avec mode shadow, preview sur inscription.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-003
+  identity_key: aws:lsp-codewhisperer:mcp-consent-cves-2026-12
+  name: Language Servers for AWS — cinq CVE (consentement MCP, exécution de commande, limites d’espace de travail)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Contournement du consentement aux serveurs MCP, défaut de l’outil de revue de code et sortie de l’espace de travail par liens symboliques dans le runtime des plugins IDE Amazon Q Developer
+  product_version: Language Servers for AWS < 1.81.0 (npm @aws/lsp-codewhisperer < 0.0.130) ; corrigé en 1.81.0
+  environment: exposition inconnue (usage des plugins Amazon Q Developer sur les postes non inventorié)
+  impact_architectural: 3
+  urgence: 4
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : un contournement du consentement MCP permet à un assistant de code de lancer un serveur MCP ou une commande sans validation, sur un poste détenant des identifiants cloud. Urgence 4 : correctif disponible, aucun contournement, installations hors ligne ou épinglées non mises à jour automatiquement. Pertinence 3 : outillage IA des développeurs adjacent aux priorités, usage d’Amazon Q non déclaré. Confiance 4 : bulletin AWS officiel avec versions précises.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  - IA/security
+  fact: Le bulletin 2026-206-AWS (01/12/2026) décrit cinq CVE (CVE-2026-137931 à 137935) dans Language Servers for AWS, le runtime des plugins IDE Amazon Q Developer — deux sur la vérification du consentement aux serveurs MCP, une sur l’outil de revue de code, deux sur les contrôles de limite d’espace de travail via liens symboliques — toutes corrigées en 1.81.0 (npm @aws/lsp-codewhisperer 0.0.130), sans contournement ; les installations sans réseau ou à runtime épinglé peuvent ne pas se mettre à jour seules.
+  decision: qualify
+  owner: sécurité des postes développeurs et outillage IA
+  due_date: '2026-12-19'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-01'
+    effective_at: '2026-12-01'
+    fact: 'Bulletin 2026-206-AWS : cinq CVE, correctif 1.81.0 / 0.0.130, aucune solution de contournement, mise à jour automatique non garantie hors ligne.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 2
+  pitch_court: 'Le runtime des plugins IDE Amazon Q Developer laissait contourner le consentement aux serveurs MCP et sortir de l’espace de travail : cinq CVE corrigées en 1.81.0, sans contournement.'
+  analyse: 'Le consentement à l’ajout d’un serveur MCP est le seul garde-fou entre un dépôt piégé et l’exécution de commandes avec les identifiants cloud du développeur ; son contournement transforme l’assistant de code en vecteur d’exécution. Inférence : la mise à jour automatique ne couvre pas les postes hors ligne ou épinglés, donc la vérification doit passer par l’inventaire des postes plutôt que par la confiance dans l’auto-update.'
+  utilite: 'Le correctif est simple (version 1.81.0 / npm 0.0.130 et redémarrage de l’IDE), mais ces runtimes sont téléchargés par les plugins et échappent souvent à la gestion de parc. Le risque concret porte sur les postes qui ouvrent des dépôts non fiables avec des profils AWS actifs. Restent à qualifier : postes utilisant Amazon Q Developer, version du runtime, présence d’installations hors ligne ou épinglées et identifiants accessibles depuis l’IDE.'
+  success_criterion: Postes équipés d’Amazon Q Developer recensés avec la version de Language Servers for AWS ; toutes les installations sont en 1.81.0 ou plus, ou une exception documentée existe, au 19/12/2026.
+  reperes: Mise à jour forcée par gestion de parc ; Profils AWS à courte durée via IAM Identity Center ; Liste blanche des serveurs MCP autorisés
+- id: candidate-004
+  identity_key: anthropic:terraform-provider:beta
+  name: Provider Terraform anthropics/anthropic (beta)
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: Anthropic
+  subject: Gestion en code des ressources de la Claude Platform (workspaces, comptes de service, émetteurs et règles de Workload Identity Federation) et des Claude Managed Agents (agents, environnements, vaults, skills), y compris sur AWS et Google Cloud
+  product_version: provider Terraform anthropics/anthropic (beta, 03/12/2026)
+  environment: exposition inconnue (usage de la Claude Platform non inventorié)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : fait entrer la configuration d’une plateforme d’agents (identité fédérée, comptes de service, agents, skills) dans le cycle IaC revu et versionné. Urgence 1 : beta sans échéance. Pertinence 4 : Terraform et IA appliquée sont des priorités déclarées. Confiance 4 : note de version officielle précisant le périmètre par plateforme.'
+  recency: 7d
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le 03/12/2026, Anthropic a publié en beta le provider Terraform anthropics/anthropic, qui gère workspaces, comptes de service, émetteurs et règles de Workload Identity Federation ainsi qu’agents, environnements, vaults et skills des Claude Managed Agents, avec un périmètre réduit sur Claude Platform on AWS, Claude sur Google Cloud et Claude Managed Agents sur Bedrock.
+  decision: monitor
+  owner: plateforme IaC et architecture IA
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: anthropic-release-notes
+    url: https://platform.claude.com/docs/en/release-notes/overview
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-03'
+    effective_at: '2026-12-03'
+    fact: 'Note du 03/12/2026 : provider beta, ressources d’organisation et Managed Agents, périmètre par plateforme, source anthropics/anthropic.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-005
+  identity_key: gcp:gke:resource-reservation-density-defaulting
+  name: GKE — réservations de ressources des nœuds tenant compte de la densité de pods
+  canonical_url: https://docs.cloud.google.com/release-notes#December_02_2026
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Nouvel algorithme par défaut des réservations kubelet/système qui libère 10 à 15 % de mémoire allouable après montée de version des nœuds
+  product_version: GKE 1.36.6-gke.1146000+ et 1.37.2-gke.1325000+
+  environment: exposition inconnue (versions et tailles de nœuds GKE non inventoriées)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : modifie la mémoire allouable des nœuds, donc le bin-packing, le dimensionnement des pools et les seuils d’éviction après une simple montée de version. Urgence 2 : appliqué au fil des mises à niveau, sans échéance. Pertinence 4 : Kubernetes est une priorité déclarée et GCP dans la stack. Confiance 4 : note de version officielle avec versions précises ; gain réel dépendant de la densité.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/releases_features
+  - GCP/availability_quotas_costs
+  fact: Le 02/12/2026, Google a indiqué qu’à partir de GKE 1.36.6-gke.1146000 et 1.37.2-gke.1325000, les nœuds utilisent un algorithme de réservation de ressources qui tient compte de la densité de pods, rendant 10 à 15 % de mémoire supplémentaire disponible pour les workloads après mise à niveau des nœuds.
+  decision: monitor
+  owner: plateforme Kubernetes
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_02_2026
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-02'
+    effective_at: '2026-12-02'
+    fact: 'Section GKE du 02/12/2026 : versions seuils, réservations fondées sur la densité de pods, 10 à 15 % de mémoire en plus.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-006
+  identity_key: gcp:resource-manager-mcp:iam-policy-tools
+  name: Serveur MCP distant Resource Manager — outils de lecture et d’écriture des politiques IAM (Preview)
+  canonical_url: https://docs.cloud.google.com/release-notes#December_02_2026
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Outils get/set IAM policy exposés aux agents IA sur projets, dossiers et organisations via des endpoints MCP managés
+  product_version: Resource Manager remote MCP server, outils get_*_iam_policy et set_*_iam_policy (Preview)
+  environment: exposition inconnue (usage des serveurs MCP Google Cloud par des agents non inventorié)
+  impact_architectural: 4
+  urgence: 2
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : un agent peut désormais modifier des politiques IAM jusqu’au niveau organisation par un endpoint MCP managé, ce qui fait de la permission resourcemanager.*.setIamPolicy du principal de l’agent un point critique de la sécurité de plateforme. Urgence 2 : Preview sans échéance. Pertinence 4 : IA appliquée aux plateformes et sécurité GCP sont des priorités déclarées. Confiance 4 : note de version officielle.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/releases_features
+  - GCP/security
+  - IA/security
+  fact: Le 02/12/2026, Google a mis en Preview les outils get_*_iam_policy et set_*_iam_policy et les endpoints /mcp/projects, /mcp/folders et /mcp/organizations du serveur MCP distant de Resource Manager, qui permettent à des agents IA de lire et de modifier les politiques IAM des projets, dossiers et organisations Google Cloud.
+  decision: qualify
+  owner: sécurité plateforme GCP
+  due_date: '2026-12-19'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_02_2026
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-02'
+    effective_at: '2026-12-02'
+    fact: 'Section Resource Manager du 02/12/2026 : outils IAM get/set et endpoints MCP par niveau de hiérarchie, en Preview.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 4
+  pitch_court: Google permet aux agents IA de lire et de modifier les politiques IAM jusqu’au niveau organisation via le serveur MCP managé de Resource Manager, en Preview.
+  analyse: 'L’outil set_*_iam_policy rend un agent capable d’élever ses propres droits ou ceux d’un tiers si son principal détient setIamPolicy ; la frontière de sécurité n’est plus l’outil MCP mais le rôle accordé au compte de service de l’agent. Inférence : séparer les endpoints par niveau (/mcp/projects, /mcp/folders, /mcp/organizations) facilite une restriction par périmètre, à condition de ne publier aux agents que l’endpoint nécessaire.'
+  utilite: 'Utile pour automatiser des revues ou corrections IAM assistées, mais à réserver à des agents sous approbation humaine, avec des principaux dédiés et des journaux d’audit IAM surveillés. La Preview ne doit pas porter un contrôle de production. Restent à qualifier : usage des serveurs MCP Google Cloud par des agents ou assistants, principaux utilisés, présence de rôles comportant setIamPolicy et contraintes d’organisation applicables.'
+  success_criterion: Liste des principaux d’agents ayant accès aux serveurs MCP Google Cloud établie, aucun ne détenant setIamPolicy hors besoin documenté, et règle d’alerte sur les modifications IAM effectuées par ces principaux définie au 19/12/2026.
+  reperes: Terraform avec revue de plan pour les changements IAM ; Policy Intelligence (recommandations IAM) ; Agent sans outil d’écriture IAM
+- id: candidate-007
+  identity_key: anthropic:claude-sonnet-4-5:retirement
+  name: Claude Sonnet 4.5 — retrait sur la Claude API
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: modèle
+  novelty: Nouveau hors OSS
+  origin: Anthropic
+  subject: Les identifiants claude-sonnet-4-5-20250929 et claude-sonnet-4-5 renvoient une erreur sur la Claude API depuis le 30/11/2026 ; les dates des autres plateformes diffèrent
+  product_version: claude-sonnet-4-5-20250929, alias claude-sonnet-4-5 ; remplaçant recommandé Claude Sonnet 5.5
+  environment: exposition inconnue (identifiants de modèles utilisés par les applications et pipelines non inventoriés)
+  impact_architectural: 3
+  urgence: 4
+  pertinence_stack: inconnu
+  confiance: 5
+  scoring_note: 'Impact 3 : toute intégration épinglée sur cet identifiant échoue, ce qui impose migration et requalification des prompts. Urgence 4 : retrait effectif depuis le 30/11/2026 sur la Claude API, dates distinctes sur Bedrock et Google Cloud. Pertinence inconnue : aucun inventaire des modèles utilisés. Confiance 5 : note de version officielle explicite et page de dépréciations.'
+  recency: 7d
+  coverage_lanes:
+  - IA/lifecycle_deprecations
+  fact: Le 30/11/2026, Anthropic a retiré Claude Sonnet 4.5 (claude-sonnet-4-5-20250929 et claude-sonnet-4-5) de la Claude API, où toute requête renvoie désormais une erreur ; Anthropic recommande Claude Sonnet 5.5 et renvoie à la page des dépréciations pour les dates propres aux autres plateformes.
+  decision: qualify
+  owner: architecture IA
+  due_date: '2026-12-19'
+  evidence:
+  - source_id: anthropic-release-notes
+    url: https://platform.claude.com/docs/en/release-notes/overview
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-11-30'
+    effective_at: '2026-11-30'
+    fact: 'Note du 30/11/2026 : retrait de Claude Sonnet 4.5 sur la Claude API, erreurs systématiques, migration vers Sonnet 5.5.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 3
+  pitch_court: Claude Sonnet 4.5 est retiré de la Claude API depuis le 30/11/2026 ; toute intégration épinglée sur cet identifiant échoue.
+  analyse: 'Le retrait touche l’identifiant daté et l’alias, donc même les intégrations qui croyaient suivre une version stable échouent. Inférence : les dates distinctes sur Bedrock et Google Cloud peuvent masquer le problème tant qu’une application passe par ces canaux, puis le faire réapparaître plus tard.'
+  utilite: 'La migration vers Sonnet 5.5 exige une requalification des prompts, des coûts et des sorties structurées, pas un simple changement d’identifiant. Restent à qualifier : inventaire des identifiants de modèles dans le code, la configuration et les pipelines, canal d’accès utilisé (Claude API, Bedrock, Google Cloud) et dates de retrait propres à chaque canal.'
+  success_criterion: Aucun appel à claude-sonnet-4-5 sur la Claude API dans les journaux ou la configuration, et dates de retrait Bedrock et Google Cloud relevées pour les usages restants, au 19/12/2026.
+  reperes: Claude Sonnet 5.5 ; Alias de modèle centralisé dans une passerelle LLM ; Bascule temporaire vers Bedrock ou Google Cloud selon leurs dates
+- id: candidate-008
+  identity_key: aws:continuum:software-supply-chain-blocking
+  name: AWS Continuum for software supply chain — blocage des paquets et serveurs MCP malveillants (Preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Contrôle avant installation des paquets open source et des serveurs MCP sur postes, pipelines et agents de code, fondé sur un moteur comportemental, et images d’exécution durcies
+  product_version: Continuum for software supply chain, blocage en Preview publique (us-east-1, us-west-2, eu-central-1) ; images d’exécution en gated preview
+  environment: exposition inconnue (registres, proxys de paquets et pipelines GitHub Actions/GitLab CI non inventoriés)
+  impact_architectural: 4
+  urgence: 2
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 4 : ajoute un point de décision avant installation commun aux postes, aux pipelines CI et aux agents de code, y compris pour les serveurs MCP. Urgence 2 : Preview sans échéance, menace des paquets malveillants persistante. Pertinence 4 : supply chain et CI/CD (GitHub Actions, GitLab) sont dans la stack. Confiance 3 : annonce officielle, modes d’intégration et efficacité de détection non documentés dans l’annonce.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  - AWS/availability_quotas_costs
+  fact: Le 01/12/2026, AWS a ouvert en Preview publique le blocage de Continuum for software supply chain, qui vérifie paquets open source et serveurs MCP avant installation sur postes, pipelines et agents de code et bloque ceux identifiés comme malveillants, facturé par évaluation dans trois régions dont Francfort, ainsi que des images d’exécution durcies Python, Node.js, Java et Go en gated preview.
+  decision: monitor
+  owner: sécurité de la chaîne d’approvisionnement
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-01'
+    effective_at: '2026-12-01'
+    fact: 'Annonce : blocage avant installation de paquets et serveurs MCP, moteur comportemental, trois régions, facturation par évaluation, images durcies en gated preview.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 5
+  pitch_court: AWS ouvre en Preview un contrôle avant installation qui bloque paquets open source et serveurs MCP malveillants sur postes, pipelines CI et agents de code.
+  analyse: 'Le service traite le serveur MCP comme un artefact de chaîne d’approvisionnement au même titre qu’un paquet npm ou PyPI, ce qui comble un angle mort des outils SCA classiques. Inférence : son efficacité dépend du point d’insertion (proxy de registre, hook d’installation, intégration à l’agent), que l’annonce ne détaille pas.'
+  utilite: 'Pertinent pour des pipelines GitHub Actions et GitLab CI et des agents de code qui installent des dépendances sans revue. Limites : Preview, trois régions dont Francfort, facturation par évaluation, modes d’intégration et taux de faux positifs à documenter ; un contrôle Preview ne doit pas être la seule barrière. Restent à qualifier : proxy ou registre de paquets en place, points d’installation des agents de code et budget par évaluation.'
+  success_criterion: Critère de réexamen au 04/01/2027 — modes d’intégration (proxy, CLI, CI) et tarification documentés, et comparaison écrite avec le proxy de registre ou l’outil SCA en place.
+  reperes: Proxy de registre (Artifactory, Nexus, CodeArtifact) avec politique ; OpenSSF Malicious Packages via outil SCA ; Liste blanche de serveurs MCP
+- id: candidate-009
+  identity_key: aws:cloudwatch:profiles-otel
+  name: Amazon CloudWatch profiles — profilage continu OpenTelemetry (Preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-profiles-preview/
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: false
+  new_project: false
+  license: 
+  signal_level: normal
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Ingestion de profils CPU et mémoire émis par tout profileur compatible OpenTelemetry, flame graphs, filtres par attributs OTel et comparaison de périodes
+  product_version: CloudWatch profiles (Preview publique, gratuite pendant la preview)
+  environment: exposition inconnue (instrumentation OpenTelemetry des applications non inventoriée)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : ajoute le quatrième signal OpenTelemetry (profils) à CloudWatch, ce qui déplace la frontière entre CloudWatch et ELK/Elastic APM pour l’analyse de performance. Urgence 1 : Preview gratuite. Pertinence 4 : CloudWatch, ELK et Elastic APM sont dans la stack. Confiance 4 : annonce officielle précisant la compatibilité OTel et les régions.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/releases_features
+  - AWS/availability_quotas_costs
+  fact: Le 29/11/2026, AWS a ouvert en Preview publique CloudWatch profiles, un profilage natif OpenTelemetry qui accepte tout profileur compatible OTel, affiche les fonctions les plus coûteuses en CPU et mémoire en flame graph, filtre par attributs OTel et compare deux périodes pour détecter une régression, sans frais pendant la preview et dans toutes les régions commerciales sauf Tel-Aviv, Bahreïn et EAU.
+  decision: monitor
+  owner: observabilité
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-profiles-preview/
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-11-29'
+    effective_at: '2026-11-29'
+    fact: 'Annonce : profilage OpenTelemetry, flame graphs, filtres par attributs, comparaison de périodes, gratuité en preview, régions.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-010
+  identity_key: oss:openai:mcpfs
+  name: mcpfs
+  canonical_url: https://github.com/openai/mcpfs
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: Apache-2.0
+  signal_level: signal faible
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: OpenAI
+  subject: Exposition d’un ou plusieurs serveurs MCP comme système de fichiers en lecture seule (FUSE local ou virtio-fs vers une VM invitée) où ressources et skills sont des fichiers et chaque outil un script Bash
+  product_version: dépôt openai/mcpfs, un commit, aucune release (démonstration développeur)
+  environment: aucun déploiement local
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 2
+  scoring_note: 'Impact 3 : propose un modèle d’intégration agent-outils par le système de fichiers, compatible avec les sandboxes VM (virtio-fs) où les identifiants MCP restent côté hôte. Urgence 1 : découverte. Pertinence 3 : middlewares d’agents et sandboxing sont des sujets d’intérêt. Confiance 2 : dépôt lu, mais un seul commit, aucune release et statut « developer demo, not production ready ». Signal faible.'
+  recency: discovery
+  coverage_lanes:
+  - IA/releases_features
+  fact: Le dépôt openai/mcpfs (Apache-2.0, environ 1 300 étoiles, un seul commit, aucune release) expose des serveurs MCP comme système de fichiers en lecture seule, monté localement via FUSE ou servi à une VM Linux via vhost-user virtio-fs, où ressources et skills sont des fichiers et chaque outil un script Bash généré ; le README le présente comme une démonstration non prête pour la production.
+  decision: monitor
+  owner: architecture IA
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: trendshift
+    url: https://github.com/openai/mcpfs
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: inconnue
+    effective_at: inconnue
+    fact: 'Dépôt lu : licence Apache-2.0, workspace Rust de cinq crates, backends FUSE et virtio-fs, jeton bearer par variable d’environnement, délai de 5 s par outil, avertissement « not production ready ».'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 7
+  pitch_court: OpenAI publie mcpfs, une démonstration qui monte des serveurs MCP comme système de fichiers en lecture seule, outils compris sous forme de scripts Bash.
+  analyse: 'Le projet traduit MCP dans l’interface la plus universelle des agents, le shell et le système de fichiers, ce qui rend les outils MCP utilisables par n’importe quel agent capable de lancer cat, grep ou un script. Inférence : le backend virtio-fs permet de garder les identifiants MCP côté hôte et d’exposer les outils à une VM sandbox, mais tout processus de la VM peut alors agir avec ces identifiants.'
+  utilite: 'C’est un signal de conception, pas un composant : un commit, aucune release, Linux uniquement et un avertissement explicite « not production ready ». L’intérêt pour une plateforme est le pattern d’intégration agent-outils par fichiers dans une sandbox VM. Restent à qualifier : évolution du dépôt, adoption du pattern par d’autres harnais et modèle d’autorisation par outil.'
+  success_criterion: Critère de réexamen au 04/01/2027 — le dépôt publie une release ou documente un modèle d’autorisation par outil, ou le pattern est repris par un autre harnais d’agents.
+  reperes: Client MCP natif du harnais ; Agent Skills (SKILL.md) avec CLI ; Passerelle MCP (agentgateway)
+- id: candidate-011
+  identity_key: oss:infisical:infisical
+  name: Infisical
+  canonical_url: https://github.com/Infisical/infisical
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  open_source: true
+  new_project: true
+  license: MIT (hors répertoires ee sous licence commerciale)
+  signal_level: normal
+  nature: plateforme
+  novelty: Nouveau projet OSS
+  origin: Infisical
+  subject: Plateforme open source de secrets, certificats, KMS et accès privilégié, avec un Agent Vault qui injecte les identifiants réels à la frontière réseau pour les agents de code et un serveur MCP administrable
+  product_version: v0.167.23 (04/12/2026)
+  environment: aucun déploiement local
+  impact_architectural: 4
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : alternative open source à Vault couvrant secrets, PKI et PAM, déployable par Helm et opérateur Kubernetes, avec un proxy d’identifiants pour agents qui évite de remettre les secrets à l’agent. Urgence 1 : découverte. Pertinence 4 : l’écosystème HashiCorp (Vault) et Kubernetes sont des priorités déclarées. Confiance 4 : dépôt actif (releases quotidiennes, plus de 34 000 commits), licence lue. Nouveau projet au sens de la veille : première découverte, projet établi.'
+  recency: discovery
+  coverage_lanes:
+  - IA/security
+  fact: Le dépôt Infisical/infisical (MIT hors répertoires ee, environ 31 800 étoiles, release v0.167.23 du 04/12/2026, plusieurs releases par jour) fournit une plateforme de secrets, certificats, KMS et accès privilégié déployable par Docker Compose, Helm, opérateur Kubernetes ou CloudFormation, avec un Agent Vault où les agents passent par un proxy qui attache l’identifiant réel à la frontière réseau, et un serveur MCP dont l’accès est activable et révocable par organisation.
+  decision: monitor
+  owner: sécurité plateforme
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: github-trending
+    url: https://github.com/Infisical/infisical
+    primary: true
+    observed_at: '2026-12-05'
+    published_at: '2026-12-04'
+    effective_at: inconnue
+    fact: 'Dépôt et releases lus : licence MIT/ee, Helm et opérateur Kubernetes, Agent Vault, outils MCP ajoutés en v0.167.18 à v0.167.22.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 6
+  pitch_court: Infisical, plateforme open source de secrets, PKI et accès privilégié, ajoute un Agent Vault qui injecte les identifiants à la frontière réseau et un serveur MCP administrable.
+  analyse: 'L’Agent Vault applique aux agents de code le pattern du proxy d’identifiants : l’agent ne détient jamais le secret, le proxy l’attache à la requête sortante et journalise la session. Inférence : face à Vault, Infisical se positionne sur la simplicité d’exploitation et l’outillage agents, mais le partage MIT/ee impose de vérifier quelles fonctions relèvent de la licence commerciale.'
+  utilite: 'Pour une stack qui suit l’écosystème HashiCorp, c’est un repère de comparaison à Vault (secrets, PKI, opérateur Kubernetes, Helm) plutôt qu’une recommandation de migration. Le rythme de plusieurs releases par jour impose une politique de mise à jour stricte en auto-hébergement. Restent à qualifier : fonctions sous licence ee, compatibilité avec les intégrations Vault existantes et besoins d’accès aux secrets pour des agents.'
+  success_criterion: Critère de réexamen au 04/01/2027 — périmètre MIT et ee de l’Agent Vault et de l’opérateur Kubernetes documenté et comparé aux fonctions Vault utilisées.
+  reperes: HashiCorp Vault ; External Secrets Operator avec AWS Secrets Manager ou GCP Secret Manager ; IAM Credential Broker (AWS)
+  pitch_detaille: 'Conséquence transverse : AWS (IAM Credential Broker, AgentCore Gateway) et Infisical (Agent Vault) convergent la même semaine vers le proxy d’identifiants pour agents ; ce pattern devient un critère de choix des gestionnaires de secrets.'
+- id: candidate-012
+  identity_key: gcp:agent-studio:api-proxy-ssrf
+  name: Gemini Enterprise Agent Platform — SSRF et confused deputy dans le /api-proxy d’Agent Studio
+  canonical_url: https://docs.cloud.google.com/release-notes#November_30_2026
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Correction d’un SSRF et d’un confused deputy dans l’endpoint /api-proxy généré pour les applications App Builder créées avant le 02/09/2026
+  rejection_note: Produit (App Builder d’Agent Studio) hors stack déclarée ; correctif côté fournisseur sans changement de contrat d’architecture pour Kubernetes ou les services suivis.
+  coverage_lanes:
+  - GCP/security
+  - IA/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-013
+  identity_key: linux:cve-2026-99288:tcp-dos
+  name: Noyau Linux — CVE-2026-99288 (TCP DoS), mise à jour des correctifs GKE Ubuntu
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-088
+  substantive_change: false
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Ajout des versions corrigées GKE sur Ubuntu le 30/11/2026
+  rejection_note: Déjà rejeté au radar du 21/11 ; l’ajout de versions corrigées Ubuntu ne change ni le risque (DoS sans évasion) ni la recommandation portée par le signal différé linux:cve-2026-98432.
+  coverage_lanes:
+  - GCP/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: changement non substantiel
+- id: candidate-014
+  identity_key: aws:strands-box:cve-2026-141517
+  name: Strands Box — CVE-2026-141517 (macOS)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-207-aws/
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Sortie de sandbox locale sur macOS par équivalence de chemins, versions < 0.2.0
+  rejection_note: Défaut limité à l’exécution locale sur macOS d’un sandbox récent sans usage déclaré ; aucun effet sur l’exécution managée dans AgentCore runtime (microVM).
+  coverage_lanes:
+  - AWS/security
+  - IA/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-015
+  identity_key: aws:bedrock:claude-managed-agents-preview
+  name: Claude Managed Agents for Amazon Bedrock (Preview)
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Harnais d’agents Claude opéré et facturé par AWS, contrôlé par IAM
+  rejection_note: Nouveau canal de distribution d’un service déjà suivi (signal anthropic:managed-agents) sans contrat d’architecture nouveau démontré ; la gestion en code est couverte par le provider Terraform retenu.
+  coverage_lanes:
+  - IA/availability_quotas_costs
+  - AWS/availability_quotas_costs
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-016
+  identity_key: openai:gpt-6-2:responses-migration
+  name: OpenAI GPT-6.2 — changements de comportement de la Responses API
+  canonical_url: https://developers.openai.com/api/docs/changelog
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Préservation du raisonnement lors de l’édition du préfixe et traitement du champ instructions modifiés par GPT-6.2
+  rejection_note: Changement propre aux nouveaux modèles, sans retrait d’un modèle existant ni usage OpenAI déclaré ; la fin de Flex est déjà suivie par le signal openai:responses:background-window-flex-wind-down.
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-017
+  identity_key: gcp:vmware:vmsa-2026-0011
+  name: GCP-2026-091 — VMware vCenter/ESXi (VMSA-2026-0011)
+  canonical_url: https://docs.cloud.google.com/support/bulletins#gcp-2026-091
+  substantive_change: false
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Vulnérabilités critiques VMware touchant Google Cloud VMware Engine
+  rejection_note: Déjà rejeté au radar du 27/11 ; hors stack déclarée.
+  coverage_lanes:
+  - GCP/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: changement non substantiel
+selection:
+  selected_ids:
+  - candidate-001
+  - candidate-003
+  - candidate-007
+  - candidate-006
+  - candidate-008
+  - candidate-011
+  - candidate-010
+  eligible_count: 11
+  selected_count: 7
+  mandatory_count: 1
+  oss_required: 3
+  oss_selected: 2
+  oss_exception: 2 nouveau(x) projet(s) OSS éligible(s) pour 3 requis ; aucun candidat obligatoire, urgent ou de dépréciation n’a été évincé.
+  minimum_exception: 

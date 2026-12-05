@@ -2,6 +2,10 @@
 
 Le [classement mensuel](../classement-mensuel.md) est exécuté une fois par mois après clôture de la période ; les fichiers produits suivent le format `classement-mensuel-AAAA-MM.md`.
 
+## 5 décembre 2026
+
+- [Radar architecture](../dist/2026-12-05/radar-architecture.md)
+
 ## 27 novembre 2026
 
 - [Radar architecture](../dist/2026-11-27/radar-architecture.md)
