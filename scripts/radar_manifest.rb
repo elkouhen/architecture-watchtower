@@ -6,6 +6,7 @@ require "pathname"
 require "time"
 require "yaml"
 require_relative "contract_sections"
+require_relative "prepare_radar_context"
 require_relative "radar_selection"
 require_relative "radar_source_registry"
 
@@ -16,7 +17,6 @@ module WatchtowerRadarManifest
 
   SCHEMA_VERSION = 2
   ALGORITHM = "scan-filter-verify-publish"
-  DISCOVERY_SOURCE_IDS = %w[github-trending trendshift].freeze
   QUALIFICATION_PROMPT_SECTIONS = ["But et périmètre", "Qualification"].freeze
   WRITING_PROMPT_SECTIONS = ["Rédaction"].freeze
   QUALIFICATION_CONTRACT_SECTIONS = ["Repères des notes"].freeze
@@ -101,7 +101,7 @@ module WatchtowerRadarManifest
       "algorithm" => ALGORITHM,
       "sources" => {
         "control" => control_ids(sources_data),
-        "discovery" => DISCOVERY_SOURCE_IDS.select { |id| by_id[id] && by_id[id]["status"] == "ok" },
+        "discovery" => WatchtowerRadarContext.discovery_ids(sources_data).select { |id| by_id[id] && by_id[id]["status"] == "ok" },
         "qualification" => []
       },
       "coverage" => coverage,
@@ -172,6 +172,7 @@ module WatchtowerRadarManifest
                                                   .flat_map { |entry| Array(entry["sources"]) }.uniq
     incomplete_sources = Array(manifest["coverage"]).reject { |entry| entry["complete"] == true && entry["result"] != "échec" }
                                                     .flat_map { |entry| Array(entry["sources"]) }.uniq
+    discovery_ids = Array(manifest.dig("sources", "discovery"))
     collection.each do |result|
       attributes = { "last_attempt" => date.iso8601 }
       case [result["status"], result["kind"]]
@@ -184,8 +185,11 @@ module WatchtowerRadarManifest
                             "notes" => "Page capturée et voies déclarées complètes le #{date.iso8601} (#{result['chars']} caractères).")
         else
           attributes["notes"] = "Page capturée le #{date.iso8601} (#{result['chars']} caractères) ; couverture déclarée incomplète ou page de découverte."
-          attributes.merge!("last_success" => date.iso8601, "status" => "ok") if DISCOVERY_SOURCE_IDS.include?(result["source_id"])
+          attributes.merge!("last_success" => date.iso8601, "status" => "ok") if discovery_ids.include?(result["source_id"])
         end
+      when %w[ok data]
+        attributes.merge!("last_success" => date.iso8601, "status" => "ok",
+                          "notes" => "Données de découverte collectées le #{date.iso8601} (#{result['bytes']} octets).")
       else
         errors = Array(result["attempts"]).map { |attempt| "#{attempt['url']} : #{attempt['error']}" }.join(" ; ")
         attributes.merge!("status" => "failed", "notes" => "Collecte en échec le #{date.iso8601} : #{errors}")

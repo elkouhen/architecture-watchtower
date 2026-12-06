@@ -34,7 +34,7 @@ Le produit doit permettre de répondre rapidement à quatre questions :
 - Séparer découverte, preuve, analyse, inférence et décision.
 - Couvrir en priorité Kubernetes, ELK/Elastic APM/Logstash, OpenTelemetry, Cloud AWS/GCP, CI/CD, IA appliquée et tous les projets HashiCorp.
 - Garantir à chaque radar une preuve de contrôle des domaines AWS, GCP et IA, y compris lorsqu’aucun sujet n’est retenu.
-- Réserver au moins 33 % de la sélection aux nouveaux projets open source qualifiés, sans masquer les alertes ou évolutions prioritaires.
+- Réserver au moins 50 % de la sélection aux nouveaux projets open source qualifiés, sans masquer les alertes ou évolutions prioritaires.
 - Maintenir une compréhension exploitable : rôle dans le système, déploiement, exploitation, sécurité, limites et alternatives.
 - Conserver un historique local permettant de suivre les décisions et changements de statut.
 
@@ -79,7 +79,7 @@ Chaque fiche doit contenir :
 
 Les indicateurs de tendance doivent rester séparés de la maturité, de la sécurité, de la qualité technique et de l’adoption. Une valeur d’étoiles ou de rang ne constitue jamais, seule, une preuve de recommandation.
 
-Au moins 33 % des sujets retenus doivent être de nouveaux projets open source, avec arrondi à l’entier supérieur. Cette cible ne bloque jamais une vulnérabilité, un incident, une dépréciation, un changement incompatible ou une évolution AWS/GCP/IA à fort impact. Les mises à jour de produits connus ne sont pas plafonnées et une exception au quota doit être motivée.
+Au moins 50 % des sujets retenus doivent être de nouveaux projets open source, avec arrondi à l’entier supérieur. Cette cible ne bloque jamais une vulnérabilité, un incident, une dépréciation, un changement incompatible ou une évolution AWS/GCP/IA à fort impact. Les mises à jour de produits connus ne sont pas plafonnées et une exception au quota doit être motivée.
 
 ### FR-02 — Carte de service
 
@@ -200,7 +200,7 @@ Valider puis committer localement
 - 0 référence cassée vers un fichier supprimé.
 - 100 % des signaux retenus avec owner, décision et date de réexamen.
 - 100 % des radars avec preuve de contrôle AWS, GCP et IA.
-- Au moins 33 % de nouveaux projets open source dans les radars, sauf exception prioritaire motivée.
+- Au moins 50 % de nouveaux projets open source dans les radars, sauf exception prioritaire motivée.
 - Diminution progressive des signaux ouverts sans évolution.
 - Au moins une décision d’architecture ou de suivi explicite pour les sujets à fort impact.
 

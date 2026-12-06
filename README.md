@@ -58,7 +58,7 @@ Veille locale en français pour l’architecture Cloud/DevOps, l’observabilit�
 - La déduplication du radar porte sur les trois derniers mois.
 - L’exposition réelle reste `à qualifier` tant que l’inventaire n’est pas établi.
 - La preuve de publication est un commit Git local.
-- Chaque nouveau radar prouve la couverture AWS/GCP/IA et vise 33 % de nouveaux projets open source, sauf exception prioritaire motivée.
+- Chaque nouveau radar prouve la couverture AWS/GCP/IA et vise 50 % de nouveaux projets open source, sauf exception prioritaire motivée.
 - Le validateur bloque les doublons, les échéances actives dépassées et les index locaux incohérents.
 - Le classement mensuel récapitule une seule fois par mois toutes les technologies observées, sans planifier de POC ou de laboratoire.
 

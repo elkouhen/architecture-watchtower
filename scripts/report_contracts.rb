@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "radar_selection"
+
 CARD_SECTIONS = ["Type, lien et pitch rapide", "Résumé décisionnel", "Position dans le système", "Modèle mental", "Architecture de déploiement", "Données et cycle de vie", "Exploitation", "Sécurité et responsabilités", "Choix et alternatives", "Quand l’utiliser / l’éviter", "Évolutions depuis la dernière carte", "Incertitudes et sources"].freeze
 MONTHLY_SECTIONS = ["Période et méthode", "Classement complet", "Tendances du mois", "Lecture architecturale", "Par thème", "Mouvements du mois", "Sujets non classés", "Sources et limites"].freeze
 WEIGHTS = { "nouveaute_interet" => 30, "impact_architectural" => 25, "pertinence_stack" => 20, "confiance" => 15, "maturite_exploitation" => 10 }.freeze
@@ -145,7 +147,7 @@ def validate_radar_contract(text, label, date)
   error("#{label}: fiches différentes de la vue d’ensemble") unless table_urls == topic_urls
   error("#{label}: plus de trois pitchs détaillés") if text.scan(/^### Pitch détaillé/).length > 3
   oss = rows.count { |row| row[1].to_s.include?("Nouveau projet OSS") }
-  error("#{label}: quota OSS sans exception motivée") if oss < (rows.length * 0.33).ceil && !sections["sujets écartés"].to_s.match?(/Exception quota OSS\s*:\s*\S.+/)
+  error("#{label}: quota OSS sans exception motivée") if oss < WatchtowerRadarSelection.oss_required(rows.length, date || Date.today) && !sections["sujets écartés"].to_s.match?(/Exception quota OSS\s*:\s*\S.+/)
   error("#{label}: dépassement sans motif critique") if rows.length > 10 && !sections["sujets écartés"].to_s.match?(/Dépassement critique\s*:\s*\S.+/)
   data = contract_yaml(sections["sources consultées"].to_s, "watchtower-couverture", label)
   return unless data.is_a?(Hash)

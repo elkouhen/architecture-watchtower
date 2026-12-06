@@ -94,4 +94,27 @@ class RadarCollectionTest < Minitest::Test
       assert_equal ["2026-11-07", "2026-10-01", "failed"], rows[2].values_at(5, 6, 8)
     end
   end
+
+  def test_discovery_api_url_uses_resume_bound_and_keeps_raw_data
+    Dir.mktmpdir do |dir|
+      calls = []
+      fetcher = lambda do |url|
+        calls << url
+        url.end_with?(".yml") ? "landscape:\n  - name: x\n" : '{"items": []}'
+      end
+      sources = [
+        { "id" => "github-new-ai", "name" => "Search", "url" => "https://api.example.org/search?q=created:%3E%3D{since}", "last_success" => "2026-11-29" },
+        { "id" => "hn-show", "name" => "HN", "url" => "https://hn.example.org/search?f=created_at_i%3E%3D{since_epoch}", "last_success" => nil },
+        { "id" => "cncf-maturity", "name" => "CNCF", "url" => "https://raw.example.org/landscape.yml", "last_success" => nil }
+      ]
+      results = WatchtowerRadarCollection.collect(sources, date: Date.new(2026, 12, 6), root: dir, cache_dir: "cache", fetcher: fetcher)
+
+      assert_equal ["https://api.example.org/search?q=created:%3E%3D2026-11-29",
+                    "https://hn.example.org/search?f=created_at_i%3E%3D#{Time.utc(2026, 11, 29).to_i}",
+                    "https://raw.example.org/landscape.yml"], calls
+      assert_equal [%w[ok data json], %w[ok data json], %w[ok data yaml]], results.map { |result| result.values_at("status", "kind", "format") }
+      assert_equal '{"items": []}', File.read(File.join(dir, results[0]["cache_path"]))
+      assert_equal "cache/cncf-maturity.yaml", results[2]["cache_path"]
+    end
+  end
 end

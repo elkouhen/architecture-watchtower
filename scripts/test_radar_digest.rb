@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "date"
+require "json"
 require "fileutils"
 require "minitest/autorun"
 require "tmpdir"
@@ -96,5 +97,52 @@ class RadarDigestTest < Minitest::Test
     assert_equal ["Vault"], config["stack_keywords"]
     assert_equal({ "security" => ["CVE-"] }, config["lane_keywords"])
     assert_equal WatchtowerRadarDigest::DEFAULT_STACK_KEYWORDS, WatchtowerRadarDigest.config({})["stack_keywords"]
+  end
+
+  def test_open_source_discovery_parsers
+    Dir.mktmpdir do |dir|
+      cache = "cache"
+      write(dir, "#{cache}/github-new-ai.json", JSON.generate("items" => [
+        { "full_name" => "acme/agent-gw", "description" => "Gateway for agents", "stargazers_count" => 900, "created_at" => "2026-12-02T10:00:00Z",
+          "license" => { "spdx_id" => "Apache-2.0" }, "language" => "Go", "topics" => ["mcp"], "html_url" => "https://github.com/acme/agent-gw" },
+        { "full_name" => "acme/fork", "fork" => true, "html_url" => "https://github.com/acme/fork" }
+      ]))
+      write(dir, "#{cache}/hn-show.json", JSON.generate("hits" => [
+        { "title" => "Show HN: Tracer, an OTel collector in Rust", "url" => "https://github.com/acme/tracer", "points" => 120, "created_at" => "2026-12-01T08:00:00Z", "objectID" => "1" },
+        { "title" => "Show HN: My SaaS", "url" => "https://saas.example.org", "points" => 300, "created_at" => "2026-12-01T08:00:00Z", "objectID" => "2" }
+      ]))
+      write(dir, "#{cache}/cncf-maturity.yaml", <<~YAML)
+        landscape:
+          - category:
+            subcategories:
+              - items:
+                  - name: Newbie
+                    project: sandbox
+                    repo_url: https://github.com/newbie/newbie
+                    extra:
+                      accepted: '2026-11-20'
+                  - name: Veteran
+                    project: graduated
+                    repo_url: https://github.com/veteran/veteran
+                    extra:
+                      accepted: '2020-01-01'
+                      graduated: '2024-05-01'
+      YAML
+      parsers = { "github-new-ai" => "github-search", "hn-show" => "hn-algolia", "cncf-maturity" => "cncf-landscape" }
+      collection = [["github-new-ai", "json"], ["hn-show", "json"], ["cncf-maturity", "yaml"]].map do |id, format|
+        { "source_id" => id, "status" => "ok", "kind" => "data", "format" => format, "from" => "2026-11-29", "through" => "2026-12-06", "cache_path" => "#{cache}/#{id}.#{format}" }
+      end
+      stats = WatchtowerRadarDigest.build(root: dir, cache_dir: cache, collection: collection, date: Date.new(2026, 12, 6),
+                                          sources_data: { "discovery_sources" => parsers }, discovery_ids: parsers.keys)
+      text = File.read(File.join(dir, stats["path"]))
+
+      assert_includes text, "- acme/agent-gw — Gateway for agents (900 étoiles ; créé le 2026-12-02 ; Apache-2.0 ; Go ; thèmes : mcp) — https://github.com/acme/agent-gw"
+      refute_includes text, "acme/fork"
+      assert_includes text, "- Show HN: Tracer, an OTel collector in Rust — https://github.com/acme/tracer (120 points, 2026-12-01) — https://news.ycombinator.com/item?id=1"
+      refute_includes text, "My SaaS"
+      assert_includes text, "- Newbie — CNCF accepted le 2026-11-20 (niveau actuel : sandbox) — https://github.com/newbie/newbie"
+      refute_includes text, "Veteran"
+      assert_equal 3, stats["discovery_entries"]
+    end
   end
 end

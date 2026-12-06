@@ -76,6 +76,15 @@ feeds:
   vertex-ai-release-notes: https://cloud.google.com/feeds/vertex-ai-release-notes.xml
   gcp-iam-release-notes: https://cloud.google.com/feeds/iam-release-notes.xml
   aws-eks-lifecycle: https://docs.aws.amazon.com/eks/latest/userguide/doc-history.rss
+# Sources de découverte open source du radar (identifiant => analyseur du digest).
+# `{since}` et `{since_epoch}` dans l’URL valent la borne de reprise de la source.
+discovery_sources:
+  github-trending: github-trending
+  trendshift: trendshift
+  github-new-ai: github-search
+  github-new-cloud: github-search
+  hn-show: hn-algolia
+  cncf-maturity: cncf-landscape
 source_fields:
 - id
 - name
@@ -189,8 +198,12 @@ sources:
   - unknown
   - ok
   - Mesurer étoiles, forks, issues, commits et dernière release avec une date de mesure. Ces métriques indiquent une visibilité ou activité, jamais la maturité, sécurité ou adoption.
-- ["github-trending","GitHub Trending and topic pages","discovery","https://github.com/trending",["open-source","ai-agents","cloud","devops"],"daily","low","https://github.com/explore","2026-12-05","2026-12-05","2026-09-11-daily-trending","ok","Page capturée le 2026-12-05 (15935 caractères) ; couverture déclarée incomplète ou page de découverte."]
+- ["github-trending","GitHub Trending (weekly)","discovery","https://github.com/trending?since=weekly",["open-source","ai-agents","cloud","devops"],"daily","low","https://github.com/explore","2026-12-05","2026-12-05","2026-09-11-daily-trending","ok","Page capturée le 2026-12-05 (15935 caractères) ; couverture déclarée incomplète ou page de découverte."]
 - ["trendshift","Trendshift live trending GitHub repositories","discovery","https://trendshift.io/",["open-source","ai-agents","cloud","devops","ai-infrastructure"],"daily","low","https://trendshift.io/","2026-12-05","2026-12-05","2026-09-11-daily-trending","ok","Page capturée le 2026-12-05 (8406 caractères) ; couverture déclarée incomplète ou page de découverte."]
+- ["github-new-ai","GitHub search: new AI/agents/MCP repositories since last radar","discovery","https://api.github.com/search/repositories?q=llm+OR+mcp+OR+agent+OR+rag+OR+inference+created:%3E%3D{since}+stars:%3E%3D50&sort=stars&order=desc&per_page=50",["open-source","ai-agents","mcp","ai-infrastructure"],"weekly","low",null,null,null,null,"not_checked","Dépôts créés depuis la borne de reprise, triés par étoiles ; signal de découverte, licence et périmètre à vérifier sur le dépôt."]
+- ["github-new-cloud","GitHub search: new cloud/Kubernetes/DevOps/observability repositories since last radar","discovery","https://api.github.com/search/repositories?q=kubernetes+OR+devops+OR+terraform+OR+observability+OR+opentelemetry+created:%3E%3D{since}+stars:%3E%3D30&sort=stars&order=desc&per_page=50",["open-source","kubernetes","devops","observability","cloud"],"weekly","low",null,null,null,null,"not_checked","Dépôts créés depuis la borne de reprise, triés par étoiles ; signal de découverte, licence et périmètre à vérifier sur le dépôt."]
+- ["hn-show","Hacker News Show HN (Algolia API)","discovery","https://hn.algolia.com/api/v1/search?tags=show_hn&numericFilters=created_at_i%3E%3D{since_epoch},points%3E%3D50&hitsPerPage=200",["open-source","ai-agents","devops","cloud"],"weekly","low","https://news.ycombinator.com/show",null,null,null,"not_checked","Lancements Show HN de la période ; le digest ne garde que ceux qui pointent vers un dépôt ou se déclarent open source."]
+- ["cncf-maturity","CNCF landscape maturity changes (sandbox, incubating, graduated, archived)","discovery","https://raw.githubusercontent.com/cncf/landscape/master/landscape.yml",["open-source","kubernetes","cloud-native","platform-engineering"],"weekly","high","https://www.cncf.io/sandbox-projects/",null,null,null,"not_checked","Dates d’entrée en sandbox, d’incubation, de graduation ou d’archivage du landscape officiel ; confirmer sur le dépôt du projet."]
 - - google-trends
   - Google Trends
   - discovery

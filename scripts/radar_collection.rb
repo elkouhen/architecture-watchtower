@@ -17,6 +17,8 @@ module WatchtowerRadarCollection
   class Error < StandardError; end
 
   PAGE_MAX_CHARS = 300_000
+  # Réponse brute d’API de découverte (JSON, YAML) conservée telle quelle pour le digest.
+  DATA_MAX_BYTES = 8_000_000
   EXCERPT_CHARS = 120
   MAX_HEADINGS = 30
   MAX_ITEM_HEADINGS = 10
@@ -60,7 +62,6 @@ module WatchtowerRadarCollection
     bodies = {}
     sources.map do |source|
       primary = feeds[source["id"]] || source["url"]
-      urls = [primary, source["fallback"]].compact.map(&:to_s).reject(&:empty?).uniq
       last_success = to_date(source["last_success"])
       from = last_success || (date - window_days)
       result = { "source_id" => source["id"], "from" => from.iso8601, "through" => date.iso8601, "status" => "failed", "attempts" => [] }
@@ -70,6 +71,7 @@ module WatchtowerRadarCollection
         from = date - MAX_WINDOW_DAYS
         result["from"] = from.iso8601
       end
+      urls = [primary, source["fallback"]].compact.map { |url| expand_url(url.to_s, from) }.reject(&:empty?).uniq
       urls.each do |url|
         body = bodies[url] ||= begin
           fetcher.call(url)
@@ -87,7 +89,31 @@ module WatchtowerRadarCollection
     end
   end
 
+  # `{since}` (AAAA-MM-JJ) et `{since_epoch}` (secondes UTC) : borne de reprise de la source.
+  def expand_url(url, from)
+    url.gsub("{since}", from.iso8601).gsub("{since_epoch}", Time.utc(from.year, from.month, from.day).to_i.to_s)
+  end
+
+  # Réponse d’API de découverte : JSON reconnu au contenu, YAML à l’extension de l’URL.
+  def data_format(body, url)
+    return "json" if body.lstrip.start_with?("{", "[")
+    return "yaml" if URI(url).path.to_s.match?(/\.ya?ml\z/)
+
+    nil
+  rescue URI::Error
+    nil
+  end
+
   def describe(body, url, source, from, root, cache_dir)
+    if (format = data_format(body, url))
+      path = cache_dir.join("#{source['id']}.#{format}")
+      root.join(path).write(body.byteslice(0, DATA_MAX_BYTES))
+      return {
+        "status" => "ok", "kind" => "data", "format" => format, "url" => url, "cache_path" => path.to_s,
+        "bytes" => body.bytesize, "truncated" => body.bytesize > DATA_MAX_BYTES
+      }
+    end
+
     items = feed_items(body)
     if items
       delta = WatchtowerRadarCollectors::Feed.delta(items, from: from, last_item_seen: source["last_item_seen"])
@@ -154,6 +180,9 @@ module WatchtowerRadarCollection
           "last_item_seen" => result["latest_item_id"],
           "notes" => "Collecte structurée du flux le #{date.iso8601} : #{result['items_total']} élément(s) en delta."
         )
+      when %w[ok data]
+        attributes.merge!("last_success" => date.iso8601, "status" => "ok",
+                          "notes" => "Données de découverte collectées le #{date.iso8601} (#{result['bytes']} octets).")
       when %w[ok page]
         attributes["notes"] = "Page capturée localement le #{date.iso8601} (#{result['chars']} caractères) ; delta à confirmer par la qualification."
       else

@@ -22,6 +22,10 @@ module WatchtowerRadarSelection
   OPTIONAL_PROSE_FIELDS = %w[reperes pitch_detaille].freeze
   MAX_DETAILED_PITCHES = 3
   PROTECTED_URGENCY = 4
+  # Part de nouveaux projets OSS visée : 33 % jusqu’au 5 décembre 2026, 50 % ensuite.
+  OSS_RATIO_CHANGE = Date.new(2026, 12, 6)
+  OSS_RATIO_BEFORE = 0.33
+  OSS_RATIO = 0.5
 
   module_function
 
@@ -75,7 +79,7 @@ module WatchtowerRadarSelection
     end
     errors << "au moins une source de contrôle est requise" if Array(roles["control"]).empty?
     discoveries = Array(roles["discovery"])
-    errors << "une à deux sources de découverte sont requises" unless discoveries.length.between?(1, 2)
+    errors << "au moins une source de découverte est requise" if discoveries.empty?
 
     coverage = data["coverage"]
     if !coverage.is_a?(Array)
@@ -122,7 +126,7 @@ module WatchtowerRadarSelection
         ids = chosen.sort_by { |candidate| candidate["rank"].to_i }.map { |candidate| candidate["id"] }
         errors << "selected_ids incohérents" unless selection["selected_ids"] == ids
         errors << "rangs sélectionnés incohérents" unless chosen.map { |candidate| candidate["rank"] }.sort == (1..chosen.length).to_a
-        errors << "quota OSS calculé incohérent" unless selection["oss_required"] == (chosen.length * 0.33).ceil
+        errors << "quota OSS calculé incohérent" unless selection["oss_required"] == oss_required(chosen.length, data["date"])
         errors << "compte OSS calculé incohérent" unless selection["oss_selected"] == chosen.count { |candidate| new_oss?(candidate) }
         minimum_exception = selection["minimum_exception"].to_s.strip
         if chosen.length < 5
@@ -170,7 +174,7 @@ module WatchtowerRadarSelection
     end
     chosen = eligible.first(target)
 
-    required = (chosen.length * 0.33).ceil
+    required = oss_required(chosen.length, data["date"])
     missing = required - chosen.count { |candidate| new_oss?(candidate) }
     if missing.positive?
       replacements = (eligible - chosen).select { |candidate| new_oss?(candidate) }
@@ -242,6 +246,17 @@ module WatchtowerRadarSelection
     return true if candidate["urgence"].to_i >= PROTECTED_URGENCY
 
     Array(candidate["coverage_lanes"]).any? { |lane| lane.to_s.end_with?("/lifecycle_deprecations") }
+  end
+
+  def oss_ratio(date)
+    date = Date.parse(date.to_s) unless date.is_a?(Date)
+    date < OSS_RATIO_CHANGE ? OSS_RATIO_BEFORE : OSS_RATIO
+  rescue ArgumentError
+    OSS_RATIO
+  end
+
+  def oss_required(count, date)
+    (count * oss_ratio(date)).ceil
   end
 
   def new_oss?(candidate)

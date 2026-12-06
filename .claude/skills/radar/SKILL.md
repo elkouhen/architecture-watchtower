@@ -15,7 +15,7 @@ Record the start time (`date +%s`) before step 1.
 6. Check the rendering in `dist/<date>/radar-architecture.md`:
    - No `Repères de comparaison :` line shows a `[`…`]` array.
    - No label is duplicated (`grep -nE '(Fait|Analyse) :.*\1 :'` must return nothing).
-   - The 12 AWS/GCP/IA lanes are all covered, or the incomplete coverage is stated. The 33% open-source quota is met, or the exception is explained.
+   - The 12 AWS/GCP/IA lanes are all covered, or the incomplete coverage is stated. The open-source quota (50% from 2026-12-06, 33% before) is met, or the exception is explained.
    If anything is wrong: fix the manifest, run `ruby scripts/run_radar.rb replace --allow-dirty --no-commit`, and check again.
 7. `ruby scripts/validate_watchtower.rb --report dist/<date>/radar-architecture.md`. If it fails, don't commit.
 8. Commit the files listed by `publish` with the message `radar: publish <date> architecture watch` (the repo's existing convention).

@@ -264,4 +264,27 @@ class RadarSelectionTest < Minitest::Test
       assert_equal ["a"], selected.dig("selection", "selected_ids")
     end
   end
+
+  def test_quota_is_fifty_percent_from_december_2026
+    candidates = (1..5).map { |n| candidate("normal-#{n}", "urgence" => 3) } +
+      (1..4).map { |n| oss("oss-#{n}", "urgence" => 1) }
+    data = manifest(candidates).merge("date" => "2026-12-06")
+    data["coverage"].each { |entry| entry.merge!("checked_at" => "2026-12-06", "through" => "2026-12-06") }
+    WatchtowerRadarSelection.select!(data)
+
+    assert_equal 7, data.dig("selection", "selected_count")
+    assert_equal 4, data.dig("selection", "oss_required")
+    assert_equal 4, data.dig("selection", "oss_selected")
+    assert_nil data.dig("selection", "oss_exception")
+    assert_equal 3, WatchtowerRadarSelection.oss_required(7, Date.new(2026, 12, 5))
+    assert_equal 4, WatchtowerRadarSelection.oss_required(7, "2026-12-06")
+  end
+
+  def test_several_discovery_sources_are_accepted
+    data = manifest([candidate("a")])
+    data["sources"]["discovery"] = %w[github-trending trendshift github-new-ai github-new-cloud hn-show cncf-maturity]
+    refute_includes WatchtowerRadarSelection.validate(data, date: Date.new(2026, 9, 10)), "au moins une source de découverte est requise"
+    data["sources"]["discovery"] = []
+    assert_includes WatchtowerRadarSelection.validate(data, date: Date.new(2026, 9, 10)), "au moins une source de découverte est requise"
+  end
 end

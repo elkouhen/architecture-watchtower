@@ -14,6 +14,7 @@ module WatchtowerRadarContext
   class Error < StandardError; end
 
   RECENT_SIGNAL_FIELDS = %w[identity_key canonical_url status].freeze
+  # Repli lorsque state/sources.yaml ne déclare pas `discovery_sources`.
   DISCOVERY_SOURCE_IDS = %w[github-trending trendshift].freeze
   FEEDBACK_FIELDS = %w[date report item outcome correction].freeze
   RECENT_FEEDBACK_COUNT = 3
@@ -69,8 +70,18 @@ module WatchtowerRadarContext
     requirements(sources_data).values.flat_map { |lanes| lanes.values }.flatten.uniq
   end
 
+  # Sources de découverte : identifiant => analyseur du digest.
+  def discovery_parsers(sources_data)
+    value = sources_data["discovery_sources"]
+    value.is_a?(Hash) && !value.empty? ? value : DISCOVERY_SOURCE_IDS.to_h { |id| [id, id] }
+  end
+
+  def discovery_ids(sources_data)
+    discovery_parsers(sources_data).keys
+  end
+
   def selected_sources(sources_data)
-    wanted = control_ids(sources_data) + DISCOVERY_SOURCE_IDS
+    wanted = control_ids(sources_data) + discovery_ids(sources_data)
     records(sources_data, "sources", "source_fields").select { |source| wanted.include?(source["id"]) }
   end
 

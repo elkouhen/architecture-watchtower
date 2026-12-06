@@ -95,6 +95,7 @@ def prepare(date, options)
     detail = case [result["status"], result["kind"]]
     when %w[ok feed] then "flux, #{result['items_total']} élément(s)#{result['truncated_period'] ? ', plafonné' : ''}"
     when %w[ok page] then "page, #{result['chars']} caractères"
+    when %w[ok data] then "données #{result['format']}, #{result['bytes']} octets"
     else "échec : #{result['attempts'].map { |attempt| attempt['error'] }.join(' ; ')}"
     end
     log("  #{result['source_id']} — #{detail}#{result['gap'] ? " ; lacune #{result['gap']['from']}/#{result['gap']['through']}" : ''}")
@@ -103,7 +104,7 @@ def prepare(date, options)
 
   log("Digest des deltas")
   digest = WatchtowerRadarDigest.build(root: ROOT, cache_dir: cache_dir, collection: collection, date: date,
-                                       sources_data: sources_data, discovery_ids: WatchtowerRadarContext::DISCOVERY_SOURCE_IDS)
+                                       sources_data: sources_data, discovery_ids: WatchtowerRadarContext.discovery_ids(sources_data))
   log("  #{digest['retained']} élément(s) retenu(s) par mots-clés, #{digest['titles_only']} titre(s) seuls, " \
       "#{digest['page_blocks']} bloc(s) de page, #{digest['discovery_entries']} dépôt(s) de découverte")
 

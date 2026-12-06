@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
 require "date"
+require "json"
 require "pathname"
+require "uri"
+require "yaml"
 require_relative "html_text"
 
 # Pré-filtre déterministe des deltas collectés : un seul fichier `digest.md` par
@@ -17,6 +20,7 @@ module WatchtowerRadarDigest
   PAGE_MAX_BLOCKS = 40
   DISCOVERY_MAX_ENTRIES = 40
   DISCOVERY_FALLBACK_CHARS = 8_000
+  CNCF_WINDOW_DAYS = 30
   DEFAULT_STACK_KEYWORDS = [
     "EKS", "GKE", "Kubernetes", "kubectl", "Terraform", "Vault", "Consul", "Nomad", "Packer", "HashiCorp",
     "OpenTelemetry", "Elasticsearch", "Elastic", "Logstash", "Kibana", "CloudWatch", "GitHub Actions", "GitLab",
@@ -94,11 +98,14 @@ module WatchtowerRadarDigest
       end
     end
     unless discovery.empty?
+      parsers = sources_data["discovery_sources"].is_a?(Hash) ? sources_data["discovery_sources"] : {}
       out << "\n## Découverte\n\n"
+      out << "Projets open source en tendance, flux par flux, du #{discovery.map { |result| result['from'] }.compact.min} " \
+             "au #{date.iso8601}. Les étoiles, points et maturités sont des signaux de découverte, pas des preuves d’adoption.\n\n"
       discovery.each do |result|
         out << "### #{result['source_id']}\n\n"
         if result["status"] == "ok"
-          out << discovery_section(root, result, stats)
+          out << discovery_section(root, result, stats, parser: parsers[result["source_id"]] || result["source_id"])
         else
           out << "échec de collecte.\n\n"
         end
@@ -269,22 +276,88 @@ module WatchtowerRadarDigest
     nil
   end
 
-  def discovery_section(root, result, stats)
+  def discovery_section(root, result, stats, parser: result["source_id"])
     path = root.join(result["cache_path"])
     return "Fichier de cache absent.\n\n" unless path.file?
 
     text = path.read
-    entries = case result["source_id"]
+    window = (Date.parse(result["from"].to_s)..Date.parse(result["through"].to_s)) rescue nil
+    entries = case parser
     when "github-trending" then github_trending_entries(text)
     when "trendshift" then trendshift_entries(text)
+    when "github-search" then github_search_entries(text)
+    when "hn-algolia" then hn_entries(text)
+    when "cncf-landscape" then window ? cncf_maturity_entries(text, ((window.last - CNCF_WINDOW_DAYS)..window.last)) : []
     else []
     end
     stats["discovery_entries"] += entries.length
-    if entries.empty?
+    if entries.empty? && result["kind"] == "data"
+      "Fichier : `#{result['cache_path']}`. Aucun projet extrait dans la fenêtre du flux.\n\n"
+    elsif entries.empty?
       "Fichier : `#{result['cache_path']}` (extrait brut, #{text.length} caractères).\n\n#{text[0, DISCOVERY_FALLBACK_CHARS]}\n\n"
     else
       "Fichier : `#{result['cache_path']}`. #{entries.length} dépôt(s) extraits :\n\n#{entries.first(DISCOVERY_MAX_ENTRIES).join}\n"
     end
+  end
+
+  # Réponse de l’API de recherche GitHub : dépôts récents les plus étoilés, hors forks et archives.
+  def github_search_entries(text)
+    data = JSON.parse(text)
+    Array(data["items"]).reject { |repo| repo["fork"] || repo["archived"] }.map do |repo|
+      license = repo.dig("license", "spdx_id").to_s
+      license = "licence inconnue" if license.empty? || license == "NOASSERTION"
+      topics = Array(repo["topics"]).first(5)
+      details = ["#{repo['stargazers_count']} étoiles", "créé le #{repo['created_at'].to_s[0, 10]}", license, repo["language"]].compact
+      details << "thèmes : #{topics.join(', ')}" unless topics.empty?
+      "- #{repo['full_name']} — #{repo['description'].to_s.strip.gsub(/\s+/, ' ')} (#{details.join(' ; ')}) — #{repo['html_url']}\n"
+    end
+  rescue JSON::ParserError
+    []
+  end
+
+  REPOSITORY_HOSTS = %w[github.com gitlab.com codeberg.org].freeze
+
+  # Show HN (API Algolia) : seuls les lancements qui pointent vers un dépôt ou se déclarent open source.
+  def hn_entries(text)
+    data = JSON.parse(text)
+    hits = Array(data["hits"]).select do |hit|
+      host = (URI(hit["url"].to_s).host.to_s.sub(/\Awww\./, "") rescue "")
+      REPOSITORY_HOSTS.include?(host) || hit["title"].to_s.match?(/open[- ]source|\boss\b/i)
+    end
+    hits.sort_by { |hit| -hit["points"].to_i }.map do |hit|
+      "- #{hit['title']} — #{hit['url']} (#{hit['points']} points, #{hit['created_at'].to_s[0, 10]}) — " \
+        "https://news.ycombinator.com/item?id=#{hit['objectID']}\n"
+    end
+  rescue JSON::ParserError
+    []
+  end
+
+  CNCF_MATURITY_KEYS = %w[accepted incubating graduated archived].freeze
+  # Le landscape est mis à jour avec retard : on regarde trente jours ; la déduplication écarte les reprises.
+
+  # Landscape CNCF : projets dont l’entrée en sandbox, l’incubation, la graduation ou l’archivage tombe dans la fenêtre.
+  def cncf_maturity_entries(text, window)
+    data = YAML.safe_load(text, permitted_classes: [Date, Time], aliases: true)
+    entries = []
+    walk = lambda do |node|
+      case node
+      when Array then node.each { |child| walk.call(child) }
+      when Hash
+        if node["project"] && node["extra"].is_a?(Hash)
+          CNCF_MATURITY_KEYS.each do |key|
+            date = (Date.parse(node["extra"][key].to_s) rescue nil)
+            next unless date && window.cover?(date)
+
+            entries << [date, "- #{node['name']} — CNCF #{key} le #{date.iso8601} (niveau actuel : #{node['project']}) — #{node['repo_url'] || node['homepage_url']}\n"]
+          end
+        end
+        node.each_value { |child| walk.call(child) if child.is_a?(Array) || child.is_a?(Hash) }
+      end
+    end
+    walk.call(data)
+    entries.sort_by { |date, line| [-date.jd, line] }.map(&:last).uniq
+  rescue Psych::Exception
+    []
   end
 
   def github_trending_entries(text)
@@ -298,8 +371,8 @@ module WatchtowerRadarDigest
         repo_index += 1 while repo_index < lines.length && lines[repo_index].empty?
         repo = lines[repo_index]
         rest = lines[(repo_index + 1)..-1].to_a.take_while { |line| line != "##" }
-        description = rest.find { |line| !line.empty? && !line.match?(/\A[\d,]+\z/) && line != "Built by" && !line.match?(/stars today\z/) && line != "Star" }
-        today = rest.find { |line| line.match?(/stars today\z/) }
+        description = rest.find { |line| !line.empty? && !line.match?(/\A[\d,]+\z/) && line != "Built by" && !line.match?(/stars (today|this week|this month)\z/) && line != "Star" }
+        today = rest.find { |line| line.match?(/stars (today|this week|this month)\z/) }
         stars = rest.select { |line| line.match?(/\A[\d,]+\z/) }
         entries << "- #{owner}/#{repo} — #{description} (#{stars.first} étoiles, #{today}) — https://github.com/#{owner}/#{repo}\n"
         index = repo_index + 1

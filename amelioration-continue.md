@@ -31,7 +31,7 @@ Améliorer séparément la qualité de l’analyse et la qualité du sourcing, s
 - taux de voies AWS/GCP/IA contrôlées avec succès ;
 - âge du dernier succès par source et volume d’intervalle rattrapé ;
 - entrée hors cache et sortie par radar (`state/radar-runs/AAAA-MM-JJ.metrics.yaml`), cible en baisse à couverture égale ;
-- part de nouveaux projets open source dans la sélection, cible 33 % sauf exception motivée ;
+- part de nouveaux projets open source dans la sélection, cible 50 % sauf exception motivée ;
 - ratio signaux utiles / signaux remontés ;
 - nombre de faux positifs (`noise`) ;
 - nombre de signaux manqués (`missed`) ;
