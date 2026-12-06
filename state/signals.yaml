@@ -3300,3 +3300,185 @@ signals:
   - 'Impact 3 : propose un modèle d’intégration agent-outils par le système de fichiers, compatible avec les sandboxes VM (virtio-fs) où les identifiants MCP restent côté hôte. Urgence 1 : découverte. Pertinence 3 : middlewares d’agents et sandboxing sont des sujets d’intérêt. Confiance 2 : dépôt lu, mais un seul commit, aucune release et statut « developer demo, not production ready ». Signal faible.'
   -
   -
+- - SIG-2026-12-06-001
+  - istio:istio-security-2026-009:ambient-mtls-bypass
+  - https://istio.io/latest/news/security/istio-security-2026-009/
+  - 'Correctifs Istio 1.31.4 et 1.30.8 : PeerAuthentication STRICT ignorée en mode ambient, AuthorizationPolicy contournable par la casse du Host, contournement du sidecar par conntrack, crash d’istiod et de ztunnel, fuite de secrets entre clusters'
+  - Istio 1.31.0 à 1.31.3 et 1.30.0 à 1.30.7 ; Cloud Service Mesh (bulletin GCP du 12/11/2026)
+  - exposition inconnue (présence et version d’Istio ou de Cloud Service Mesh non inventoriées)
+  - 2026-12-06
+  - 2026-12-06
+  - 4
+  - 3
+  - 3
+  - 5
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes
+  - 2026-12-20
+  - nouveau_hors_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : les failles annulent des garanties de maillage (mTLS STRICT, AuthorizationPolicy, interception sidecar) et permettent à toute identité du maillage de mettre istiod en crash loop. Urgence 3 : correctifs disponibles, CVSS jusqu’à 8,2, exploitation active non documentée. Pertinence 3 : service mesh et Kubernetes sont dans le périmètre, usage d’Istio non confirmé. Confiance 5 : avis Istio officiel corroboré par le bulletin de sécurité Google Cloud.'
+  -
+  -
+- - SIG-2026-12-06-002
+  - aws:bedrock:openai-private-safety-processing
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+  - Conservation des entrées/sorties retenues pour la revue de sécurité des modèles OpenAI dans son propre bucket S3 chiffré par sa clé KMS
+  - Private Safety Processing (programme d’accès de confiance, Preview publique, 01/12/2026)
+  - exposition inconnue (usage de Bedrock et des modèles OpenAI non inventorié)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 2
+  - 3
+  - 4
+  - high
+  - new
+  - monitor
+  - sécurité cloud
+  - 2027-01-05
+  - nouveau_hors_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : déplace la donnée retenue pour la revue d’abus vers un stockage et une clé sous contrôle du client, ce qui change l’analyse de résidence et de rétention des données d’inférence. Urgence 2 : Preview sur inscription, mais le mode de rétention par défaut s’applique à tous les modèles. Pertinence 3 : AWS et Bedrock sont dans la stack, modèles utilisés inconnus. Confiance 4 : historique documentaire officiel Bedrock, deux entrées cohérentes du 01/12/2026.'
+  -
+  -
+- - SIG-2026-12-06-003
+  - oss:xerj-org:xerj
+  - https://github.com/xerj-org/xerj
+  - Moteur de recherche et de mémoire pour agents en un binaire Rust (BM25, vecteur, hybride) exposant une API compatible Elasticsearch et un serveur MCP
+  - rc.101 (dépôt actif le 06/12/2026)
+  - exposition inconnue (aucun déploiement local connu)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 1
+  - 4
+  - 3
+  - medium
+  - new
+  - monitor
+  - observabilité
+  - 2027-01-05
+  - nouveau_projet_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : une API compatible Elasticsearch couplée à un serveur MCP place un index de recherche/mémoire d’agent à côté ou à la place d’un cluster ELK pour le RAG. Urgence 1 : découverte. Pertinence 4 : ELK est une priorité déclarée et le RAG d’agents un thème suivi. Confiance 3 : dépôt Apache-2.0 actif (environ 25 000 étoiles, créé le 30/06/2026), mais les performances annoncées sont des mesures de l’éditeur et le modèle Query-1 n’est pas dans le code public. Flux : trendshift.'
+  -
+  -
+- - SIG-2026-12-06-004
+  - openai:admin-api:organization-settings-terraform
+  - https://developers.openai.com/api/docs/changelog
+  - Lecture et mise à jour par clé Admin du profil d’organisation, des niveaux de service autorisés aux projets et de la création de clés d’API utilisateur et de comptes de service
+  - v1/organization, v1/organization/service_tier_settings, v1/organization/api_key_settings (04/12/2026)
+  - exposition inconnue (organisation OpenAI et gestion Terraform non inventoriées)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 1
+  - 3
+  - 4
+  - high
+  - new
+  - monitor
+  - plateforme IA
+  - 2027-01-05
+  - nouveau_hors_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : la politique de clés d’API et de niveaux de service devient un paramètre d’organisation gérable en code, ce qui permet de l’intégrer à la gouvernance IaC. Urgence 1 : aucune échéance. Pertinence 3 : Terraform est dans la stack, l’usage d’OpenAI n’est pas confirmé. Confiance 4 : changelog officiel OpenAI précis sur les endpoints et les outils.'
+  -
+  -
+- - SIG-2026-12-06-005
+  - oss:enterpilot:gomodel
+  - https://github.com/ENTERPILOT/GoModel
+  - Passerelle d’inférence en Go compatible OpenAI, Anthropic et Gemini, avec budgets, limites de débit, cache sémantique, garde-fous et métriques Prometheus
+  - branche principale active le 06/12/2026
+  - exposition inconnue (aucune passerelle d’inférence inventoriée)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - plateforme IA
+  - 2027-01-05
+  - nouveau_projet_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : une passerelle auto-hébergée centralise clés, budgets, quotas, cache et garde-fous devant plusieurs fournisseurs de modèles, ce qui modifie l’intégration des applications IA. Urgence 1 : découverte. Pertinence 3 : les inference gateways sont un thème déclaré, sans déploiement connu. Confiance 3 : dépôt MIT actif (environ 1 450 étoiles), fonctionnalités documentées ; les benchmarks restent ceux de l’éditeur. Flux : hn-show (Show HN du 01/12/2026, 68 points).'
+  -
+  -
+- - SIG-2026-12-06-006
+  - oss:yc-software:qm
+  - https://github.com/yc-software/qm
+  - 'Harnais d’agents multi-utilisateurs auto-hébergé : espaces isolés par personne et par canal, sandbox durable, mémoire et permissions par périmètre, politique d’administration'
+  - branche principale active le 06/12/2026
+  - exposition inconnue (aucun agent d’équipe déployé connu)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - plateforme IA
+  - 2027-01-05
+  - nouveau_projet_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : modèle de déploiement d’agents d’équipe dans son propre cloud (cœur sans interface, Postgres, sandbox par périmètre, choix du modèle), qui pose les questions d’isolation, de secrets et de gouvernance. Urgence 1 : découverte. Pertinence 3 : agents et gouvernance IA sont des thèmes déclarés ; cible AWS supportée par le déploiement. Confiance 3 : dépôt MIT actif (environ 16 400 étoiles, créé le 29/07/2026), architecture et modèle de sécurité documentés dans le README. Flux : github-trending.'
+  -
+  -
+- - SIG-2026-12-06-007
+  - oss:andylizf:open-daytona
+  - https://github.com/andylizf/open-daytona
+  - Sandboxes d’agents auto-hébergées sans root ni Docker (gVisor en espace de noms utilisateur) sur des jobs Slurm, compatibles avec le SDK Python Daytona
+  - dépôt créé le 29/11/2026
+  - exposition inconnue (pas de cluster Slurm ni de sandbox d’agents inventoriés)
+  - 2026-12-06
+  - 2026-12-06
+  - 3
+  - 1
+  - 2
+  - 2
+  - low
+  - new
+  - monitor
+  - plateforme IA
+  - 2027-01-05
+  - nouveau_projet_oss
+  - - dist/2026-12-06/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : pattern d’isolation gVisor sans privilège ni cgroup délégué, piloté par une API de sandbox standard de fait (SDK Daytona), réutilisable pour l’exécution de code d’agents hors service hébergé. Urgence 1 : découverte. Pertinence 2 : cible Slurm et l’apprentissage par renforcement, adjacent à Kubernetes et aux sandboxes d’agents. Confiance 2 : projet d’une semaine (environ 290 étoiles), mesures publiées par l’auteur seul. Flux : github-new-ai.'
+  -
+  -
