@@ -206,6 +206,15 @@ class ReportContractsTest < Minitest::Test
     assert ERRORS.any? { |message| message.include?("plus de deux sources de découverte") }
   end
 
+  def test_radar_accepts_six_discovery_sources_from_december_2026
+    current_coverage = coverage.map do |entry|
+      entry.merge("checked_at" => "2026-12-06T12:00:00+01:00", "through" => "2026-12-06")
+    end
+    six = %w[github-trending trendshift github-new-ai github-new-cloud hn-show cncf-maturity]
+    validate_radar_contract(radar(current_coverage, { "discovery_sources" => six }), "test", Date.new(2026, 12, 6))
+    refute ERRORS.any? { |message| message.include?("sources de découverte") }, ERRORS.join("\n")
+  end
+
   def test_radar_requires_at_least_one_discovery_source
     current_coverage = coverage.map do |entry|
       entry.merge("checked_at" => "2026-09-08T12:00:00+02:00", "through" => "2026-09-08")

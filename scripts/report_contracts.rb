@@ -165,7 +165,12 @@ def validate_radar_contract(text, label, date)
     error("#{label}: aucune source de contrôle") if controls.is_a?(Array) && controls.empty?
     discoveries = data["discovery_sources"]
     error("#{label}: aucune source de découverte consultée") if discoveries.is_a?(Array) && discoveries.empty?
-    error("#{label}: plus de deux sources de découverte") if discoveries.is_a?(Array) && discoveries.length > 2
+    # Jusqu’au 5 décembre 2026, deux flux de découverte au plus ; la découverte open source est élargie ensuite.
+    if date >= WatchtowerRadarSelection::OSS_RATIO_CHANGE
+      error("#{label}: plus de dix sources de découverte") if discoveries.is_a?(Array) && discoveries.length > 10
+    elsif discoveries.is_a?(Array) && discoveries.length > 2
+      error("#{label}: plus de deux sources de découverte")
+    end
     covered_ids = coverage.flat_map { |entry| Array(entry["sources"]) }.uniq
     error("#{label}: source de couverture absente de control_sources") if controls.is_a?(Array) && (covered_ids - controls).any?
   end
