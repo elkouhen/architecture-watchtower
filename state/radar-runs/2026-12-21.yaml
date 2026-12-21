@@ -203,6 +203,7 @@ source_failures:
 candidate_yield_note: '15 fiches compactes et 8 rejets notables. Les flux AWS (100 annonces, flux plafonné avant le 11/12), bulletins AWS (26), GCP (15 journées de notes), GKE et les pages OpenAI, Anthropic et Bedrock ont été parcourus en entier dans le digest ; la plupart des éléments sont des disponibilités régionales, des correctifs de produits périphériques (FreeRTOS, RDS Oracle, Amazon Connect) ou des sujets déjà suivis. Onze nouveautés fournisseurs franchissent les trois filtres, dont trois vulnérabilités Kubernetes/GKE publiées par Google entre le 08/12 et le 11/12. La découverte open source a extrait 142 dépôts : la majorité est hors périmètre (applications de bureau, médias, jeux, contenus adultes), promotionnelle, sans licence ou constituée de kits de skills générés en série ; quatre nouveaux projets franchissent les trois filtres après lecture du README (terrafound, dlp-guardrail, NOCA, AI-IAM). cncf-maturity n’a aucun changement de maturité dans la fenêtre. vertex-ai-release-notes est vide sur le delta ; les notes Vertex/Gemini Agent Platform ont été lues via gcp-release-notes.'
 candidates:
 - id: candidate-001
+  vulnerability: true
   substantive_change: true
   architectural_effect: true
   primary_evidence: true
@@ -242,14 +243,15 @@ candidates:
   mandatory: true
   selection_status: selected
   selection_reason: candidat obligatoire
-  rank: 1
   pitch_court: Une faille Critical du kube-apiserver permet à un utilisateur autorisé à modifier des CRD d’exécuter du code sur le plan de contrôle ; seuls les plans de contrôle encore retenus par une fenêtre de maintenance restent à corriger sur GKE.
   analyse: 'La faille est dans Kubernetes lui-même, et le bulletin GKE n’en est qu’une source de distribution. Inférence : les clusters EKS et auto-gérés sont aussi concernés jusqu’à publication et application des correctifs par leur fournisseur, mais aucune source AWS de ce cycle ne le confirme.'
   utilite: 'Le risque porte sur les clusters où des équipes ou des opérateurs non administrateurs peuvent créer ou modifier des CRD, cas fréquent sur les plateformes multi-équipes avec opérateurs. Sur GKE, la mise à niveau du plan de contrôle suffit et les nœuds ne sont pas concernés. Limites : l’avis amont et les versions EKS corrigées n’ont pas été lus. À qualifier : versions des plans de contrôle GKE et EKS, fenêtres et exclusions de maintenance, et liste des sujets RBAC autorisés sur `customresourcedefinitions`.'
   success_criterion: Avant le 04/01/2027, chaque plan de contrôle GKE inventorié est sur une version corrigée listée par GCP-2026-094, et le statut du correctif est connu pour chaque cluster EKS.
   reperes: Restreindre le RBAC sur les CRD aux administrateurs ; ValidatingAdmissionPolicy de contrôle des CRD ; canal de release GKE Rapid pour les correctifs
   pitch_detaille: Cette faille arrive la même semaine que CVE-2026-126533 (GCP-2026-095) et GCP-2026-097, qui exploitent elles aussi des droits délégués à l’intérieur d’un cluster. Ensemble, elles montrent qu’un modèle multi-locataire fondé sur les namespaces et le RBAC dépend directement de la cadence de mise à niveau du plan de contrôle.
+  rank: 1
 - id: candidate-002
+  vulnerability: true
   substantive_change: true
   architectural_effect: true
   primary_evidence: true
@@ -287,15 +289,15 @@ candidates:
     effective_at: '2026-12-10'
     fact: 'Bulletin lu : configurations affectées (Standard, Autopilot, GKE Sandbox, clusters privés sauf egress du plan de contrôle désactivé), versions corrigées, mitigation deny-garbage-collector-proxy.'
   mandatory: false
-  selection_status: selected
-  selection_reason: rang déterministe
-  rank: 2
+  selection_status: rejected
+  selection_reason: 'plafond CVE : une seule vulnérabilité en fiche complète par radar'
   pitch_court: Un droit d’écriture dans un seul namespace suffit à voler le jeton du garbage collector et à obtenir des droits sur tout le cluster ; correctifs et ValidatingAdmissionPolicy de mitigation sont publiés.
   analyse: 'L’attaque détourne un composant système légitime, le garbage collector, vers un endpoint contrôlé par l’attaquant au moyen d’une redirection HTTP. Inférence : la désactivation de l’egress du plan de contrôle (`--control-plane-egress=NONE` sur GKE) devient une mesure de défense en profondeur et plus seulement un choix réseau.'
   utilite: 'L’isolation entre locataires d’un cluster partagé ne tient plus tant que le plan de contrôle n’est pas corrigé ; GKE Sandbox (gVisor) ne protège pas, car l’exploitation passe par l’API server. La mitigation par ValidatingAdmissionPolicy se déploie sans redémarrage et sert de solution d’attente. Limites : faille amont, versions corrigées pour EKS non vérifiées. À qualifier : clusters partagés entre équipes, versions des plans de contrôle et configuration de l’egress du plan de contrôle.'
   success_criterion: Avant le 04/01/2027, chaque cluster inventorié est sur une version corrigée ou porte la ValidatingAdmissionPolicy deny-garbage-collector-proxy, et l’exception éventuelle est documentée.
   reperes: ValidatingAdmissionPolicy deny-garbage-collector-proxy ; egress du plan de contrôle désactivé ; clusters dédiés par locataire
 - id: candidate-003
+  vulnerability: true
   substantive_change: true
   architectural_effect: true
   primary_evidence: true
@@ -334,7 +336,7 @@ candidates:
     fact: 'Bulletin lu : conditions d’exposition (Autopilot, auto-provisioning, ComputeClass), limite au projet du cluster, contrôle opt-in et versions minimales pour les ComputeClass.'
   mandatory: false
   selection_status: rejected
-  selection_reason: hors capacité après classement déterministe
+  selection_reason: 'plafond CVE : une seule vulnérabilité en fiche complète par radar'
 - id: candidate-004
   substantive_change: true
   architectural_effect: true
@@ -545,13 +547,14 @@ candidates:
   mandatory: false
   selection_status: selected
   selection_reason: rang déterministe
-  rank: 4
   pitch_court: L’API de fine-tuning en libre-service d’OpenAI est arrêtée depuis le 15/12/2026 ; les modèles déjà affinés ne vivent plus que jusqu’à l’arrêt de leur modèle de base.
   analyse: 'L’arrêt supprime à la fois la création de jobs et l’accès à leur historique, donc la traçabilité de l’entraînement des modèles affinés. Inférence : un modèle affiné devient un actif à durée de vie limitée sans chemin de réentraînement chez le même fournisseur.'
   utilite: 'Toute chaîne MLOps qui réentraîne périodiquement un modèle OpenAI casse, et les applications qui servent un modèle affiné doivent prévoir une migration avant la fin de vie du modèle de base. Les alternatives sont l’ingénierie de prompt et le RAG sur un modèle récent, ou un affinage sur Bedrock, Vertex AI ou un modèle ouvert. Limites : le changelog ne donne pas les dates d’arrêt par modèle de base. À qualifier : présence de modèles affinés OpenAI dans les projets et dates de retrait de leurs modèles de base.'
   success_criterion: Avant le 04/01/2027, la liste des modèles affinés OpenAI accessibles (`GET /v1/models`) est établie avec la date de retrait de chaque modèle de base, ou leur absence est confirmée.
   reperes: Affinage sur Amazon Bedrock ou Vertex AI ; RAG et prompts sur un modèle récent ; post-entraînement de modèles ouverts
+  rank: 3
 - id: candidate-009
+  vulnerability: true
   substantive_change: true
   architectural_effect: true
   primary_evidence: true
@@ -590,7 +593,7 @@ candidates:
     fact: 'Bulletin lu : deux CVE, versions antérieures à 1.2.0, conditions (lien symbolique, checkout Git dans le répertoire d’artefact).'
   mandatory: false
   selection_status: rejected
-  selection_reason: hors capacité après classement déterministe
+  selection_reason: 'plafond CVE : une seule vulnérabilité en fiche complète par radar'
 - id: candidate-010
   substantive_change: true
   architectural_effect: true
@@ -631,12 +634,12 @@ candidates:
   mandatory: false
   selection_status: selected
   selection_reason: rang déterministe
-  rank: 3
   pitch_court: À partir du 19/01/2027, Cloud Scheduler n’authentifiera ses jobs Pub/Sub que par son agent de service ; les projets dont l’agent n’a pas le rôle requis verront ces jobs échouer.
   analyse: 'Le changement retire un mode d’authentification hérité au profit de l’identité gérée par Google. Inférence : les projets créés il y a longtemps ou dont l’agent de service a perdu son rôle par une politique IAM restrictive sont les plus exposés.'
   utilite: 'Le contrôle se limite à vérifier un rôle sur un agent de service par projet, et peut s’automatiser en Terraform (`google_project_iam_member`). Le déploiement est progressif par région, donc une panne ne serait pas simultanée partout. Limites : la note ne précise ni la liste des jobs concernés ni le message d’erreur attendu. À qualifier : projets utilisant Cloud Scheduler vers Pub/Sub et rôle de leur agent de service.'
   success_criterion: Avant le 04/01/2027, chaque projet GCP qui utilise Cloud Scheduler vers Pub/Sub a un agent de service doté de `roles/cloudscheduler.serviceAgent`, de préférence déclaré en Terraform.
   reperes: Déclaration Terraform du rôle de l’agent de service ; Eventarc ; Workflows avec planification
+  rank: 2
 - id: candidate-011
   substantive_change: true
   architectural_effect: true
@@ -718,12 +721,12 @@ candidates:
   mandatory: false
   selection_status: selected
   selection_reason: rang déterministe
-  rank: 5
   pitch_court: Outil Apache-2.0 qui reconstruit un état Terraform ou OpenTofu perdu à partir du code, des journaux CI et d’appels AWS en lecture seule.
   analyse: 'Le projet traite l’état Terraform comme une donnée reconstructible plutôt que comme un point unique de défaillance. Inférence : il ouvre aussi une voie de sortie d’HCP Terraform vers un backend S3, sujet sensible depuis les changements de licence et d’offre de HashiCorp.'
   utilite: 'Utile comme outil de PRA de l’IaC quand l’état est corrompu, supprimé ou inaccessible, et comme aide à une migration de backend. Le rapport des écarts restants permet de vérifier la reconstruction avant tout `apply`. Limites : projet de quelques jours d’un seul éditeur, couverture centrée sur AWS (environ 110 types de ressources dérivables), à n’utiliser que sur une copie et avec revue du plan. À qualifier : backends d’état utilisés, sauvegarde et versionnement des états existants.'
   success_criterion: Au réexamen, la procédure de reprise d’un état Terraform perdu est documentée (versionnement du backend, sauvegardes, outil de reconstruction éventuel) pour les états inventoriés.
   reperes: Versionnement S3 du backend d’état ; terraform import en blocs ; Terraformer
+  rank: 4
 - id: candidate-013
   substantive_change: true
   architectural_effect: true
@@ -762,8 +765,14 @@ candidates:
     effective_at: inconnue
     fact: 'README lu : licence MIT, chaîne Envoy Gateway ext_proc → adaptateur Go → Presidio, actions BLOCK/MASK, délais, repli RE2.'
   mandatory: false
-  selection_status: rejected
-  selection_reason: hors capacité après classement déterministe
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 7
+  pitch_court: 'Architecture de référence MIT qui place une DLP synchrone dans la Gateway API de Kubernetes : Envoy Gateway ext_proc, adaptateur Go et Presidio bloquent ou masquent les données personnelles du trafic JSON.'
+  analyse: 'Le projet traite la DLP comme un filtre du chemin de données, avec une cascade de délais et un repli regex qui garantissent que le contrôle ne devient pas lui-même une cause d’indisponibilité. Inférence : le même montage peut filtrer les entrées et sorties d’un modèle IA exposé derrière la passerelle.'
+  utilite: 'Pour une plateforme Kubernetes qui expose des API manipulant des données personnelles, le dépôt montre comment brancher un contrôle de contenu sur la Gateway API sans modifier les applications. Limites : un seul auteur, 73 étoiles, détection limitée à trois entités en russe et en anglais, coût de latence et de capacité de Presidio non mesuré en charge réelle. À qualifier : usage de la Gateway API et d’Envoy Gateway, et exigences DLP sur le trafic applicatif ou IA.'
+  success_criterion: Au réexamen, une décision écrite indique si un contrôle DLP en ligne est requis sur la passerelle Kubernetes et compare ce montage à une solution managée.
+  reperes: Model Armor (GCP) ; Amazon Bedrock Guardrails ; filtres ext_proc d’Envoy AI Gateway
 - id: candidate-014
   substantive_change: true
   architectural_effect: true
@@ -804,12 +813,12 @@ candidates:
   mandatory: false
   selection_status: selected
   selection_reason: rang déterministe
-  rank: 7
   pitch_court: 'Boîte à outils NVIDIA, Apache-2.0, pour étudier le confinement des agents de computer use : sandbox de l’agent séparé de la machine cible, approbations d’outils et actions enregistrées.'
   analyse: 'NOCA décrit une architecture de référence plutôt qu’un produit : l’agent, son sandbox OpenShell et la machine pilotée sont trois zones de confiance distinctes. Inférence : ce découpage est un bon modèle pour évaluer les offres managées de computer use avant tout usage en production.'
   utilite: 'Pour une équipe qui envisage des agents qui pilotent des postes ou des navigateurs, NOCA permet de mesurer de façon reproductible l’effet des politiques réseau et fichiers, de la séparation des identifiants et des approbations d’outils. Limites : outil explicitement expérimental destiné à la recherche, pas à l’exploitation. À qualifier : existence d’un cas d’usage de computer use et exigences de confinement associées.'
   success_criterion: Au réexamen, une décision écrite indique si un cas d’usage de computer use existe et, le cas échéant, quels contrôles de NOCA (sandbox, identifiants, approbations) en sont des prérequis.
   reperes: NVIDIA OpenShell ; Kubernetes agent-sandbox ; offres managées de computer use des fournisseurs de modèles
+  rank: 6
 - id: candidate-015
   substantive_change: true
   architectural_effect: true
@@ -850,12 +859,12 @@ candidates:
   mandatory: false
   selection_status: selected
   selection_reason: rang déterministe
-  rank: 6
   pitch_court: Centre d’authentification MIT pour humains et agents IA, qui émet des jetons OAuth 2.0 et applique RBAC et audit via Apache APISIX et une passerelle MCP.
   analyse: 'AI-IAM traite chaque agent comme un client OAuth avec scopes et audiences, ce qui remplace les clés d’API statiques par des jetons délégués et révocables. Inférence : le même résultat peut être obtenu avec l’IdP existant et une passerelle MCP, la valeur du projet tenant surtout à son intégration prête à l’emploi.'
   utilite: 'Pour une organisation qui multiplie les agents connectés à des outils internes, le projet montre une architecture complète : identité, lots de permissions, échange de jetons et point d’application unique devant MCP et les API. Limites : projet de quelques jours, sans audit de sécurité ni historique d’exploitation, sur une pile Java/APISIX absente de la stack connue. À qualifier : nombre d’agents et d’outils exposés, IdP en place et besoin d’une passerelle MCP.'
   success_criterion: Au réexamen, le modèle d’identité des agents (IdP existant, passerelle MCP, jetons délégués) est décrit et comparé à AI-IAM et à agentgateway.
   reperes: agentgateway ; Keycloak avec échange de jetons ; AWS IAM Agent Identity et GCP Agent Identity
+  rank: 5
 - id: candidate-016
   identity_key: oss:anthropics:rattle
   name: Rattle
@@ -980,16 +989,16 @@ candidates:
 selection:
   selected_ids:
   - candidate-001
-  - candidate-002
   - candidate-010
   - candidate-008
   - candidate-012
   - candidate-015
   - candidate-014
-  eligible_count: 15
+  - candidate-013
+  eligible_count: 12
   selected_count: 7
   mandatory_count: 1
   oss_required: 4
-  oss_selected: 3
-  oss_exception: 3 nouveau(x) projet(s) OSS éligible(s) pour 4 requis ; aucun candidat obligatoire, urgent ou de dépréciation n’a été évincé.
+  oss_selected: 4
+  oss_exception: 
   minimum_exception: 
