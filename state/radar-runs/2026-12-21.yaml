@@ -1,0 +1,995 @@
+---
+schema_version: 2
+date: '2026-12-21'
+algorithm: scan-filter-verify-publish
+sources:
+  control:
+  - aws-whats-new
+  - aws-bedrock-history
+  - aws-security-bulletins
+  - aws-eks-lifecycle
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  - gcp-deprecation-policy
+  - openai-api-changelog
+  - anthropic-release-notes
+  - openai-api-deprecations
+  discovery:
+  - github-trending
+  - trendshift
+  - github-new-ai
+  - github-new-cloud
+  - hn-show
+  - cncf-maturity
+  qualification:
+  - github-repository-metadata
+coverage:
+- domain: AWS
+  lane: releases_features
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Annonces AWS générales et historique Bedrock ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: signal retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-12-06/2026-12-10 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-11-20'
+- domain: AWS
+  lane: security
+  sources:
+  - aws-security-bulletins
+  scope: Bulletins de sécurité AWS (services, SDK, agents, EKS) ; exposition locale inconnue.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-12-06'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-12-06/2026-12-21 collecté par script ; lecture ciblée via le digest.
+- domain: AWS
+  lane: lifecycle_deprecations
+  sources:
+  - aws-eks-lifecycle
+  - aws-bedrock-history
+  scope: Historique documentaire EKS et Bedrock ; inventaire local des versions inconnu.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-20'
+- domain: AWS
+  lane: availability_quotas_costs
+  sources:
+  - aws-whats-new
+  - aws-bedrock-history
+  scope: Régions, quotas et coûts AWS/Bedrock annoncés ; pas d’exposition locale.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-whats-new : flux plafonné, période 2026-12-06/2026-12-10 non couverte ; aws-bedrock-history : lacune 2026-09-07/2026-11-20'
+- domain: GCP
+  lane: releases_features
+  sources:
+  - gcp-release-notes
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Notes de version Google Cloud agrégées, GKE et Vertex AI ; disponibilité fournisseur, pas exposition locale.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-12-06'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-12-06/2026-12-21 collecté par script ; lecture ciblée via le digest.
+- domain: GCP
+  lane: security
+  sources:
+  - gcp-security-bulletins
+  - gke-security-bulletins
+  scope: Bulletins de sécurité Google Cloud et GKE ; versions locales inconnues.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: signal retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-11-20'
+- domain: GCP
+  lane: lifecycle_deprecations
+  sources:
+  - gcp-deprecation-policy
+  - gke-release-notes
+  - vertex-ai-release-notes
+  scope: Politique de dépréciation, changements de comportement GKE/Vertex AI et sections Breaking/Deprecated GCP.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: signal retenu
+  complete: false
+  note: 'gcp-deprecation-policy : lacune 2026-09-12/2026-11-20'
+- domain: GCP
+  lane: availability_quotas_costs
+  sources:
+  - gcp-release-notes
+  - vertex-ai-release-notes
+  scope: Disponibilités régionales, machines et modèles GCP/Vertex AI ; pas d’exposition locale.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-12-06'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: true
+  note: Delta 2026-12-06/2026-12-21 collecté par script ; lecture ciblée via le digest.
+- domain: IA
+  lane: releases_features
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Changelogs OpenAI, Anthropic, Bedrock et Vertex AI ; disponibilité fournisseur, usage local inconnu.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-20 ; openai-api-changelog : lacune 2026-09-12/2026-11-20 ; anthropic-release-notes : lacune 2026-09-12/2026-11-20'
+- domain: IA
+  lane: security
+  sources:
+  - aws-security-bulletins
+  - gcp-security-bulletins
+  scope: Bulletins AWS et GCP touchant SDK, serveurs MCP et agents ; exposition locale inconnue.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: signal retenu
+  complete: false
+  note: 'gcp-security-bulletins : lacune 2026-09-12/2026-11-20'
+- domain: IA
+  lane: lifecycle_deprecations
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-deprecations
+  - anthropic-release-notes
+  scope: Dépréciations de modèles et de versions d’API OpenAI, Anthropic, Bedrock et Vertex AI.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: signal retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-20 ; openai-api-deprecations : lacune 2026-09-12/2026-11-20 ; anthropic-release-notes : lacune 2026-09-12/2026-11-20'
+- domain: IA
+  lane: availability_quotas_costs
+  sources:
+  - aws-bedrock-history
+  - vertex-ai-release-notes
+  - openai-api-changelog
+  - anthropic-release-notes
+  scope: Canaux d’accès, régions, quotas et coûts des API IA.
+  checked_at: '2026-12-21T18:41:57+01:00'
+  from: '2026-11-21'
+  through: '2026-12-21'
+  result: aucun changement retenu
+  complete: false
+  note: 'aws-bedrock-history : lacune 2026-09-07/2026-11-20 ; openai-api-changelog : lacune 2026-09-12/2026-11-20 ; anthropic-release-notes : lacune 2026-09-12/2026-11-20'
+source_failures:
+- source_id: aws-whats-new
+  period: 2026-12-06/2026-12-10
+  consequence: 'Flux plafonné à 100 éléments : période antérieure à l’élément le plus ancien non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: aws-bedrock-history
+  period: 2026-09-07/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-security-bulletins
+  period: 2026-09-12/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: gcp-deprecation-policy
+  period: 2026-09-12/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-changelog
+  period: 2026-09-12/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: openai-api-deprecations
+  period: 2026-09-12/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+- source_id: anthropic-release-notes
+  period: 2026-09-12/2026-11-20
+  consequence: 'Interruption de plus de trente jours : période antérieure à la fenêtre non parcourue ; aucune absence de changement n’est déduite.'
+candidate_yield_note: '15 fiches compactes et 8 rejets notables. Les flux AWS (100 annonces, flux plafonné avant le 11/12), bulletins AWS (26), GCP (15 journées de notes), GKE et les pages OpenAI, Anthropic et Bedrock ont été parcourus en entier dans le digest ; la plupart des éléments sont des disponibilités régionales, des correctifs de produits périphériques (FreeRTOS, RDS Oracle, Amazon Connect) ou des sujets déjà suivis. Onze nouveautés fournisseurs franchissent les trois filtres, dont trois vulnérabilités Kubernetes/GKE publiées par Google entre le 08/12 et le 11/12. La découverte open source a extrait 142 dépôts : la majorité est hors périmètre (applications de bureau, médias, jeux, contenus adultes), promotionnelle, sans licence ou constituée de kits de skills générés en série ; quatre nouveaux projets franchissent les trois filtres après lecture du README (terrafound, dlp-guardrail, NOCA, AI-IAM). cncf-maturity n’a aucun changement de maturité dans la fenêtre. vertex-ai-release-notes est vide sur le delta ; les notes Vertex/Gemini Agent Platform ont été lues via gcp-release-notes.'
+candidates:
+- id: candidate-001
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: kubernetes:cve-2026-124275:crd-race-apiserver-rce
+  name: Kubernetes CVE-2026-124275 — RCE du kube-apiserver par course sur les CRD (GCP-2026-094)
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-094
+  open_source: false
+  new_project: false
+  license: 
+  nature: plateforme
+  novelty: Nouveau hors OSS
+  origin: Kubernetes / GCP
+  subject: Une course de données déclenchable par un utilisateur autorisé à créer ou modifier des CustomResourceDefinitions peut mener à une exécution de code dans le kube-apiserver ou à un déni de service du plan de contrôle
+  product_version: plans de contrôle GKE non corrigés (toutes versions mineures, y compris antérieures à 1.32) ; correctifs 1.32.13-gke.3169000, 1.33.13-gke.2480000 et suivants recommandés
+  environment: exposition inconnue (versions des plans de contrôle GKE/EKS et droits CRD non inventoriés)
+  impact_architectural: 5
+  urgence: 4
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 5 : exécution de code dans le processus kube-apiserver, donc compromission du plan de contrôle du cluster. Urgence 4 : sévérité Critical, correctifs disponibles et déjà appliqués par Google sur la plupart des clusters, mais les clusters sous fenêtre ou exclusion de maintenance restent exposés ; exploitation active non documentée. Pertinence 4 : Kubernetes est une priorité déclarée et GKE fait partie des clouds suivis. Confiance 4 : bulletin GKE officiel précis (versions, conditions d’exposition) ; l’avis amont Kubernetes n’a pas été lu séparément.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/security
+  fact: Le bulletin GKE GCP-2026-094 du 08/12/2026 (sévérité Critical) décrit CVE-2026-124275, une course de données que peut déclencher un utilisateur authentifié autorisé à créer, modifier ou patcher des CustomResourceDefinitions et à lire les ressources correspondantes, pouvant aboutir à une exécution de code dans le kube-apiserver ou à un déni de service ; seuls les plans de contrôle sont concernés, Google les a majoritairement mis à niveau avant publication, et les clusters retenus par une fenêtre ou une exclusion de maintenance doivent être mis à niveau manuellement.
+  decision: qualify
+  owner: plateforme Kubernetes
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: gke-security-bulletins
+    url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-094
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-08'
+    effective_at: '2026-12-08'
+    fact: 'Bulletin lu : Critical, CVE-2026-124275, plans de contrôle seuls affectés, nœuds non concernés, liste des versions corrigées de 1.32 à 1.37, clusters sans utilisateurs non fiables ayant des droits CRD non exploitables.'
+  mandatory: true
+  selection_status: selected
+  selection_reason: candidat obligatoire
+  rank: 1
+  pitch_court: Une faille Critical du kube-apiserver permet à un utilisateur autorisé à modifier des CRD d’exécuter du code sur le plan de contrôle ; seuls les plans de contrôle encore retenus par une fenêtre de maintenance restent à corriger sur GKE.
+  analyse: 'La faille est dans Kubernetes lui-même, et le bulletin GKE n’en est qu’une source de distribution. Inférence : les clusters EKS et auto-gérés sont aussi concernés jusqu’à publication et application des correctifs par leur fournisseur, mais aucune source AWS de ce cycle ne le confirme.'
+  utilite: 'Le risque porte sur les clusters où des équipes ou des opérateurs non administrateurs peuvent créer ou modifier des CRD, cas fréquent sur les plateformes multi-équipes avec opérateurs. Sur GKE, la mise à niveau du plan de contrôle suffit et les nœuds ne sont pas concernés. Limites : l’avis amont et les versions EKS corrigées n’ont pas été lus. À qualifier : versions des plans de contrôle GKE et EKS, fenêtres et exclusions de maintenance, et liste des sujets RBAC autorisés sur `customresourcedefinitions`.'
+  success_criterion: Avant le 04/01/2027, chaque plan de contrôle GKE inventorié est sur une version corrigée listée par GCP-2026-094, et le statut du correctif est connu pour chaque cluster EKS.
+  reperes: Restreindre le RBAC sur les CRD aux administrateurs ; ValidatingAdmissionPolicy de contrôle des CRD ; canal de release GKE Rapid pour les correctifs
+  pitch_detaille: Cette faille arrive la même semaine que CVE-2026-126533 (GCP-2026-095) et GCP-2026-097, qui exploitent elles aussi des droits délégués à l’intérieur d’un cluster. Ensemble, elles montrent qu’un modèle multi-locataire fondé sur les namespaces et le RBAC dépend directement de la cadence de mise à niveau du plan de contrôle.
+- id: candidate-002
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: kubernetes:cve-2026-126533:gc-token-proxy-exfiltration
+  name: Kubernetes CVE-2026-126533 — exfiltration du jeton du garbage collector par redirection proxy (GCP-2026-095)
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-095
+  open_source: false
+  new_project: false
+  license: 
+  nature: plateforme
+  novelty: Nouveau hors OSS
+  origin: Kubernetes / GCP
+  subject: Un utilisateur limité à un namespace peut obtenir le jeton du compte de service generic-garbage-collector via un ownerReference visant une sous-ressource proxy, puis des droits sur tout le cluster
+  product_version: kube-controller-manager et client-go (metadata client) ; correctifs GKE 1.32.13-gke.3483000, 1.33.13-gke.2754000, 1.34.13-gke.1358000, 1.35.11-gke.1181000, 1.36.7-gke.1045000, 1.37.3-gke.1354000 et suivants
+  environment: exposition inconnue (versions des plans de contrôle, egress du plan de contrôle et modèle multi-locataire non inventoriés)
+  impact_architectural: 4
+  urgence: 4
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : passage d’un droit d’écriture dans un namespace à des droits cluster-wide sur Secrets et ClusterRoleBinding, et à root sur les nœuds Autopilot ; casse l’isolation multi-locataire par namespace. Urgence 4 : sévérité High, correctif et mitigation (ValidatingAdmissionPolicy) publiés, tous les clusters GKE supportés affectés. Pertinence 4 : Kubernetes priorité déclarée ; la faille est amont et concerne aussi les autres distributions. Confiance 4 : bulletin GKE détaillé citant l’issue amont #144790.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/security
+  fact: Le bulletin GKE GCP-2026-095 du 10/12/2026 (sévérité High) décrit CVE-2026-126533, une faille du kube-controller-manager et du metadata client de client-go qui permet à un utilisateur capable de créer un objet dans un namespace et de contrôler un endpoint HTTP servi par un Pod, un Service ou un Node d’exfiltrer le jeton de `generic-garbage-collector` par une redirection 302 sur une sous-ressource proxy, avec à la clé des droits cluster-wide sur GKE Standard et root sur les nœuds Autopilot ; Google publie des versions corrigées et une ValidatingAdmissionPolicy de mitigation.
+  decision: qualify
+  owner: plateforme Kubernetes
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: gke-security-bulletins
+    url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-095
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-10'
+    effective_at: '2026-12-10'
+    fact: 'Bulletin lu : configurations affectées (Standard, Autopilot, GKE Sandbox, clusters privés sauf egress du plan de contrôle désactivé), versions corrigées, mitigation deny-garbage-collector-proxy.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 2
+  pitch_court: Un droit d’écriture dans un seul namespace suffit à voler le jeton du garbage collector et à obtenir des droits sur tout le cluster ; correctifs et ValidatingAdmissionPolicy de mitigation sont publiés.
+  analyse: 'L’attaque détourne un composant système légitime, le garbage collector, vers un endpoint contrôlé par l’attaquant au moyen d’une redirection HTTP. Inférence : la désactivation de l’egress du plan de contrôle (`--control-plane-egress=NONE` sur GKE) devient une mesure de défense en profondeur et plus seulement un choix réseau.'
+  utilite: 'L’isolation entre locataires d’un cluster partagé ne tient plus tant que le plan de contrôle n’est pas corrigé ; GKE Sandbox (gVisor) ne protège pas, car l’exploitation passe par l’API server. La mitigation par ValidatingAdmissionPolicy se déploie sans redémarrage et sert de solution d’attente. Limites : faille amont, versions corrigées pour EKS non vérifiées. À qualifier : clusters partagés entre équipes, versions des plans de contrôle et configuration de l’egress du plan de contrôle.'
+  success_criterion: Avant le 04/01/2027, chaque cluster inventorié est sur une version corrigée ou porte la ValidatingAdmissionPolicy deny-garbage-collector-proxy, et l’exception éventuelle est documentée.
+  reperes: ValidatingAdmissionPolicy deny-garbage-collector-proxy ; egress du plan de contrôle désactivé ; clusters dédiés par locataire
+- id: candidate-003
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: gcp:gke:gcp-2026-097-computeclass-sa-escalation
+  name: GKE GCP-2026-097 — élévation de privilèges par compte de service de nœud via ComputeClass
+  canonical_url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-097
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Un principal autorisé à modifier un cluster ou une ComputeClass peut attacher n’importe quel compte de service du projet aux node pools auto-créés sans détenir iam.serviceAccounts.actAs
+  product_version: GKE Autopilot et Standard avec création automatique de node pools ; contrôle opt-in appliqué aux ComputeClass à partir de 1.34.13-gke.1051000, 1.35.10-gke.1122000, 1.36.5-gke.2262000
+  environment: exposition inconnue (comptes de service de nœud, rôles container.clusters.update et ComputeClass non inventoriés)
+  impact_architectural: 4
+  urgence: 3
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 4 : contournement du contrôle actAs qui peut donner l’administration du projet si un compte de service privilégié existe. Urgence 3 : sévérité High, remédiation opt-in à activer par le client (pas de correctif automatique). Pertinence 4 : GKE et Kubernetes dans le périmètre déclaré. Confiance 4 : bulletin GKE précis sur les conditions d’exposition et la remédiation.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/security
+  fact: Le bulletin GKE GCP-2026-097 du 11/12/2026 (sévérité High) indique qu’un principal disposant de `container.clusters.update` ou du droit de créer des ComputeClass peut attacher n’importe quel compte de service IAM du projet aux node pools auto-créés sans que GKE vérifie `iam.serviceAccounts.actAs`, puis en récupérer les identifiants depuis le serveur de métadonnées ; la remédiation est un contrôle opt-in des permissions de compte de service, appliqué aux ComputeClass à partir de 1.34.13-gke.1051000, 1.35.10-gke.1122000 et 1.36.5-gke.2262000.
+  decision: qualify
+  owner: plateforme Kubernetes
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: gke-security-bulletins
+    url: https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-097
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-11'
+    effective_at: '2026-12-11'
+    fact: 'Bulletin lu : conditions d’exposition (Autopilot, auto-provisioning, ComputeClass), limite au projet du cluster, contrôle opt-in et versions minimales pour les ComputeClass.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-004
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: aws:cloudwatch-logs:subscription-filter-otlp
+  name: CloudWatch Logs — livraison OTLP par filtres d’abonnement
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Les filtres d’abonnement CloudWatch Logs envoient logs et traces directement à un endpoint OTLP/HTTP, en convertissant les logs non OpenTelemetry en enregistrements OTLP enrichis du groupe et du flux source
+  product_version: disponible le 16/12/2026 dans toutes les régions commerciales sauf Bahreïn et Émirats arabes unis
+  environment: exposition inconnue (CloudWatch utilisé ; pipelines vers ELK et collecteurs OpenTelemetry non inventoriés)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 5
+  confiance: 4
+  scoring_note: 'Impact 3 : supprime le relais Firehose/Lambda ou OpenTelemetry Collector entre CloudWatch et un backend OTLP, ce qui modifie le pipeline d’observabilité. Urgence 1 : nouvelle capacité sans échéance. Pertinence 5 : CloudWatch et ELK sont les outils d’observabilité déclarés, Elastic accepte l’OTLP. Confiance 4 : annonce AWS précise (protocole, régions, conversion) ; limites de débit et coûts non lus.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/releases_features
+  - AWS/availability_quotas_costs
+  fact: Depuis le 16/12/2026, un filtre d’abonnement CloudWatch Logs peut viser directement un endpoint OpenTelemetry Protocol sur HTTP et y livrer logs et traces en quelques secondes ; les logs non ingérés au format OpenTelemetry sont convertis en enregistrements OTLP enrichis du groupe et du flux de logs d’origine, dans toutes les régions commerciales sauf Bahreïn et Émirats arabes unis.
+  decision: monitor
+  owner: observabilité
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: aws-whats-new
+    url: https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-16'
+    effective_at: '2026-12-16'
+    fact: 'Annonce lue : livraison OTLP/HTTP par filtre d’abonnement, conversion et enrichissement des logs, régions exclues.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-005
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: gcp:marketplace:elastic-on-google-cloud
+  name: Elastic on Google Cloud (Preview)
+  canonical_url: https://docs.cloud.google.com/release-notes#December_08_2026
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP / Elastic
+  subject: Souscription à Elastic Cloud depuis la console Google Cloud, avec vérification des prérequis IAM, connexion SSO et création de projets Elastic Cloud Serverless facturés sur Cloud Billing
+  product_version: Preview annoncée le 08/12/2026
+  environment: exposition inconnue (déploiement ELK actuel et mode d’hébergement non inventoriés)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 5
+  confiance: 3
+  scoring_note: 'Impact 3 : ouvre un mode d’approvisionnement d’Elastic Serverless intégré à IAM et à la facturation GCP, qui change le choix d’hébergement d’ELK. Urgence 1 : Preview sans échéance. Pertinence 5 : ELK est une priorité déclarée et GCP un cloud suivi. Confiance 3 : note de version Google précise mais courte ; conditions (régions, intégration réseau, contrat) non lues.'
+  recency: 30d
+  coverage_lanes:
+  - GCP/releases_features
+  fact: 'Depuis le 08/12/2026, Elastic on Google Cloud est en Preview : la console Google Cloud vérifie les prérequis IAM, permet de souscrire à Elastic Cloud via Google Cloud Marketplace puis, après connexion SSO, de créer des projets Elastic Cloud Serverless dont la facturation est consolidée dans Cloud Billing.'
+  decision: monitor
+  owner: observabilité
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_08_2026
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-08'
+    effective_at: '2026-12-08'
+    fact: 'Note lue : Preview, prérequis IAM, Marketplace, SSO, Elastic Cloud Serverless, facturation consolidée.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-006
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: gcp:agent-gateway:cel-tool-policies-token-budgets
+  name: Agent Gateway GCP — politiques CEL sur les appels d’outils MCP et budgets de tokens (Preview)
+  canonical_url: https://docs.cloud.google.com/release-notes#December_18_2026
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: Règles déterministes en CEL sur les arguments de chaque appel d’outil MCP, avec mode dry run, et politiques de budgets de tokens partagés sur l’Agent Gateway et Secure Web Proxy
+  product_version: Preview (budgets de tokens le 08/12/2026, politiques CEL le 18/12/2026)
+  environment: exposition inconnue (aucun usage de Gemini Enterprise Agent Platform ni d’Agent Gateway connu)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 3 : la passerelle d’agents applique des règles déterministes et des quotas de tokens au niveau réseau plutôt que dans chaque agent. Urgence 1 : Preview sans échéance. Pertinence 4 : gouvernance des agents et inference gateways sont des thèmes IA déclarés, sur un cloud suivi. Confiance 3 : notes de version Google précises, documentation détaillée non lue.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/releases_features
+  - IA/releases_features
+  - GCP/availability_quotas_costs
+  fact: Google a ajouté en Preview à l’Agent Gateway de Gemini Enterprise Agent Platform des politiques de gestion de tokens qui suivent la consommation des modèles et imposent des budgets partagés (08/12/2026, aussi pour Secure Web Proxy déployé en Agent Gateway), puis des politiques CEL qui évaluent de façon déterministe les arguments de chaque appel à un outil MCP, avec un mode dry run qui journalise les violations sans bloquer (18/12/2026).
+  decision: monitor
+  owner: plateforme IA
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_18_2026
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-18'
+    effective_at: '2026-12-18'
+    fact: 'Note lue : CEL policies for semantic governance (Preview), toolCallRule, dry run.'
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_08_2026
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-08'
+    effective_at: '2026-12-08'
+    fact: 'Note lue : token management policies (Preview) pour Agent Gateway et Secure Web Proxy.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-007
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: anthropic:terraform-provider:beta
+  name: Provider Terraform anthropics/anthropic (beta)
+  canonical_url: https://platform.claude.com/docs/en/release-notes/overview
+  open_source: false
+  new_project: false
+  license: 
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: Anthropic
+  subject: Gestion en Terraform des ressources d’organisation Claude Platform (workspaces, comptes de service, fédération d’identité de workload) et des ressources Claude Managed Agents
+  product_version: beta annoncée le 03/12/2026, source Terraform Registry anthropics/anthropic
+  environment: exposition inconnue (usage de Claude Platform non inventorié)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : la configuration d’organisation IA (identités, fédération, agents, vaults) devient versionnée et revue comme le reste de l’infrastructure. Urgence 1 : beta sans échéance. Pertinence 4 : Terraform est l’outil d’IaC déclaré et la gouvernance IA un thème suivi. Confiance 4 : note de version Anthropic précise (ressources couvertes, plateformes, source du registre).'
+  recency: 30d
+  coverage_lanes:
+  - IA/releases_features
+  fact: Anthropic a publié le 03/12/2026 en beta le provider Terraform `anthropics/anthropic`, qui gère les ressources d’organisation de Claude Platform (workspaces, comptes de service, émetteurs et règles de Workload Identity Federation) et les ressources de Claude Managed Agents (agents, environnements, vaults, skills), avec une couverture partielle sur Claude Models on Google Cloud, Claude Platform on AWS et Claude Managed Agents on Amazon Bedrock.
+  decision: monitor
+  owner: plateforme IA
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: anthropic-release-notes
+    url: https://platform.claude.com/docs/en/release-notes/overview
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-03'
+    effective_at: '2026-12-03'
+    fact: 'Note lue : Terraform provider in beta, ressources d’organisation et de Managed Agents, couverture par plateforme, source anthropics/anthropic.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-008
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: openai:fine-tuning:self-serve-api-shutdown
+  name: OpenAI — arrêt de l’API de fine-tuning en libre-service
+  canonical_url: https://developers.openai.com/api/docs/changelog
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: OpenAI
+  subject: Création de jobs et historique de fine-tuning indisponibles depuis le 15/12/2026 ; les modèles déjà affinés restent utilisables en inférence jusqu’à l’arrêt de leur modèle de base
+  product_version: v1/fine_tuning, arrêt le 15/12/2026
+  environment: exposition inconnue (usage du fine-tuning OpenAI non inventorié)
+  impact_architectural: 3
+  urgence: 3
+  pertinence_stack: 2
+  confiance: 4
+  scoring_note: 'Impact 3 : tout pipeline qui crée ou réentraîne un modèle affiné par l’API casse, et la durée de vie des modèles affinés devient liée à celle de leur modèle de base. Urgence 3 : arrêt effectif, avec une échéance d’inférence future qui dépend du modèle de base. Pertinence 2 : IA appliquée suivie, mais aucun usage du fine-tuning OpenAI déclaré. Confiance 4 : changelog OpenAI explicite.'
+  recency: 7d
+  coverage_lanes:
+  - IA/lifecycle_deprecations
+  fact: 'Le changelog OpenAI indique que l’API de fine-tuning en libre-service (`v1/fine_tuning`) a été arrêtée le 15/12/2026 : il n’est plus possible de créer de jobs ni de consulter leur historique ; `GET /v1/models` liste les modèles affinés accessibles, utilisables en inférence jusqu’à l’arrêt de leur modèle de base.'
+  decision: qualify
+  owner: plateforme IA
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: openai-api-changelog
+    url: https://developers.openai.com/api/docs/changelog
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-15'
+    effective_at: '2026-12-15'
+    fact: 'Entrée du 15/12/2026 lue : arrêt de v1/fine_tuning, inférence maintenue jusqu’à l’arrêt du modèle de base.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 4
+  pitch_court: L’API de fine-tuning en libre-service d’OpenAI est arrêtée depuis le 15/12/2026 ; les modèles déjà affinés ne vivent plus que jusqu’à l’arrêt de leur modèle de base.
+  analyse: 'L’arrêt supprime à la fois la création de jobs et l’accès à leur historique, donc la traçabilité de l’entraînement des modèles affinés. Inférence : un modèle affiné devient un actif à durée de vie limitée sans chemin de réentraînement chez le même fournisseur.'
+  utilite: 'Toute chaîne MLOps qui réentraîne périodiquement un modèle OpenAI casse, et les applications qui servent un modèle affiné doivent prévoir une migration avant la fin de vie du modèle de base. Les alternatives sont l’ingénierie de prompt et le RAG sur un modèle récent, ou un affinage sur Bedrock, Vertex AI ou un modèle ouvert. Limites : le changelog ne donne pas les dates d’arrêt par modèle de base. À qualifier : présence de modèles affinés OpenAI dans les projets et dates de retrait de leurs modèles de base.'
+  success_criterion: Avant le 04/01/2027, la liste des modèles affinés OpenAI accessibles (`GET /v1/models`) est établie avec la date de retrait de chaque modèle de base, ou leur absence est confirmée.
+  reperes: Affinage sur Amazon Bedrock ou Vertex AI ; RAG et prompts sur un modèle récent ; post-entraînement de modèles ouverts
+- id: candidate-009
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: aws:lambda-deploy-github-action:cve-2026-155687-155688
+  name: AWS Lambda Deploy GitHub Action — divulgation d’identifiants (CVE-2026-155687, CVE-2026-155688)
+  canonical_url: https://aws.amazon.com/security/security-bulletins/rss/2026-234-aws/
+  open_source: false
+  new_project: false
+  license: 
+  nature: outil
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Le packaging de l’action pouvait exposer les identifiants temporaires du rôle de déploiement via un lien symbolique et le jeton GitHub du checkout dans l’archive déployée
+  product_version: AWS Lambda Deploy GitHub Action avant 1.2.0
+  environment: exposition inconnue (usage de l’action dans les workflows GitHub Actions non inventorié)
+  impact_architectural: 3
+  urgence: 3
+  pertinence_stack: 4
+  confiance: 4
+  scoring_note: 'Impact 3 : fuite des identifiants du rôle de déploiement OIDC et du GITHUB_TOKEN depuis la chaîne CI/CD, sans changement de contrat. Urgence 3 : correctif 1.2.0 disponible, exploitation active non documentée. Pertinence 4 : GitHub Actions et AWS sont dans la stack déclarée. Confiance 4 : bulletin AWS officiel avec versions et conditions.'
+  recency: 7d
+  coverage_lanes:
+  - AWS/security
+  fact: 'Le bulletin AWS 2026-234-AWS du 18/12/2026 corrige dans AWS Lambda Deploy GitHub Action 1.2.0 deux failles de packaging : un acteur capable d’ajouter des fichiers au répertoire d’artefact pouvait obtenir les identifiants AWS temporaires du rôle de déploiement par un lien symbolique (CVE-2026-155687), et un utilisateur ayant accès en lecture à la fonction Lambda pouvait récupérer le jeton GitHub stocké par l’étape de checkout lorsque le répertoire d’artefact contient un checkout Git (CVE-2026-155688).'
+  decision: qualify
+  owner: CI/CD
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: aws-security-bulletins
+    url: https://aws.amazon.com/security/security-bulletins/rss/2026-234-aws/
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-18'
+    effective_at: '2026-12-18'
+    fact: 'Bulletin lu : deux CVE, versions antérieures à 1.2.0, conditions (lien symbolique, checkout Git dans le répertoire d’artefact).'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-010
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: gcp:cloud-scheduler:pubsub-legacy-auth-deprecation
+  name: Cloud Scheduler — fin de l’authentification héritée vers Pub/Sub au 19/01/2027
+  canonical_url: https://docs.cloud.google.com/release-notes#December_15_2026
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: GCP
+  subject: À partir du 19/01/2027, Cloud Scheduler n’authentifiera les jobs ciblant Pub/Sub que par son agent de service, déploiement progressif par région
+  product_version: Cloud Scheduler, jobs à cible Pub/Sub ; échéance 19/01/2027
+  environment: exposition inconnue (jobs Cloud Scheduler et rôles de l’agent de service non inventoriés)
+  impact_architectural: 3
+  urgence: 3
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : des jobs planifiés peuvent cesser de publier si l’agent de service n’a pas le rôle requis, ce qui casse des intégrations événementielles. Urgence 3 : échéance à moins de 30 jours. Pertinence 3 : GCP est un cloud suivi, usage de Cloud Scheduler non confirmé. Confiance 4 : note de dépréciation Google explicite avec date et condition.'
+  recency: 7d
+  coverage_lanes:
+  - GCP/lifecycle_deprecations
+  fact: Google a annoncé le 15/12/2026 qu’à partir du 19/01/2027, avec un déploiement progressif par région, Cloud Scheduler n’authentifiera plus les jobs ciblant Pub/Sub que par l’agent de service Cloud Scheduler ; aucune action n’est requise si cet agent possède déjà le rôle `roles/cloudscheduler.serviceAgent`.
+  decision: qualify
+  owner: plateforme GCP
+  due_date: '2027-01-04'
+  evidence:
+  - source_id: gcp-release-notes
+    url: https://docs.cloud.google.com/release-notes#December_15_2026
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-15'
+    effective_at: '2027-01-19'
+    fact: 'Note Deprecated lue : authentification par l’agent de service uniquement à partir du 19/01/2027, condition sur roles/cloudscheduler.serviceAgent.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 3
+  pitch_court: À partir du 19/01/2027, Cloud Scheduler n’authentifiera ses jobs Pub/Sub que par son agent de service ; les projets dont l’agent n’a pas le rôle requis verront ces jobs échouer.
+  analyse: 'Le changement retire un mode d’authentification hérité au profit de l’identité gérée par Google. Inférence : les projets créés il y a longtemps ou dont l’agent de service a perdu son rôle par une politique IAM restrictive sont les plus exposés.'
+  utilite: 'Le contrôle se limite à vérifier un rôle sur un agent de service par projet, et peut s’automatiser en Terraform (`google_project_iam_member`). Le déploiement est progressif par région, donc une panne ne serait pas simultanée partout. Limites : la note ne précise ni la liste des jobs concernés ni le message d’erreur attendu. À qualifier : projets utilisant Cloud Scheduler vers Pub/Sub et rôle de leur agent de service.'
+  success_criterion: Avant le 04/01/2027, chaque projet GCP qui utilise Cloud Scheduler vers Pub/Sub a un agent de service doté de `roles/cloudscheduler.serviceAgent`, de préférence déclaré en Terraform.
+  reperes: Déclaration Terraform du rôle de l’agent de service ; Eventarc ; Workflows avec planification
+- id: candidate-011
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: aws:bedrock:anthropic-output-token-burndown
+  name: Bedrock — taux de décompte des tokens de sortie publié sur les fiches des modèles Anthropic
+  canonical_url: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+  open_source: false
+  new_project: false
+  license: 
+  nature: service
+  novelty: Nouveau hors OSS
+  origin: AWS
+  subject: Chaque fiche de modèle Claude sur bedrock-runtime indique le facteur appliqué aux tokens de sortie dans le calcul des quotas (10x pour Claude Sonnet 5.5 et Haiku 5.5)
+  product_version: historique documentaire Bedrock du 11/12/2026
+  environment: exposition inconnue (usage de Bedrock et quotas TPM non inventoriés)
+  impact_architectural: 3
+  urgence: 2
+  pertinence_stack: 3
+  confiance: 4
+  scoring_note: 'Impact 3 : un token de sortie consomme dix fois plus de quota qu’un token d’entrée, ce qui change le dimensionnement des quotas et le risque de throttling des applications génératives. Urgence 2 : information documentaire sans échéance, mais utile avant toute montée en charge. Pertinence 3 : Bedrock est le service IA du cloud AWS suivi, usage non confirmé. Confiance 4 : historique documentaire AWS explicite.'
+  recency: 30d
+  coverage_lanes:
+  - AWS/availability_quotas_costs
+  - IA/availability_quotas_costs
+  fact: Depuis le 11/12/2026, chaque fiche de modèle Anthropic Claude dans la documentation Amazon Bedrock indique le taux de décompte (burndown) des tokens de sortie sur l’endpoint bedrock-runtime, soit 10x pour Claude Sonnet 5.5 et Claude Haiku 5.5, afin d’estimer la consommation de quota et d’éviter un throttling inattendu.
+  decision: monitor
+  owner: plateforme IA
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: aws-bedrock-history
+    url: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-11'
+    effective_at: '2026-12-11'
+    fact: 'Entrée du 11/12/2026 lue : burndown rate des tokens de sortie sur les fiches Anthropic, 10x pour Sonnet 5.5 et Haiku 5.5.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-012
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: signal faible
+  identity_key: oss:indent-com:terrafound
+  name: terrafound
+  canonical_url: https://github.com/indent-com/terrafound
+  open_source: true
+  new_project: true
+  license: Apache-2.0
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: terrafound
+  subject: Reconstruction d’un état Terraform ou OpenTofu perdu (ou bloqué dans HCP Terraform) à partir du code, des journaux CI et d’appels AWS en lecture seule
+  product_version: branche principale active le 15/12/2026
+  environment: exposition inconnue (backends d’état Terraform non inventoriés)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 4
+  confiance: 3
+  scoring_note: 'Impact 3 : fournit un chemin de reprise et de sortie de HCP Terraform vers un backend S3 quand l’état est inaccessible, scénario de PRA de l’IaC rarement outillé. Urgence 1 : découverte. Pertinence 4 : Terraform et l’écosystème HashiCorp sont des priorités déclarées, AWS est un cloud suivi. Confiance 3 : dépôt Apache-2.0 actif, algorithme documenté dans le README ; projet très jeune (38 étoiles), d’où le niveau signal faible. Flux : github-new-cloud.'
+  recency: discovery
+  coverage_lanes:
+  - AWS/releases_features
+  fact: Le dépôt indent-com/terrafound (Apache-2.0, créé le 10/12/2026) reconstruit un état Terraform ou OpenTofu à partir du code en planifiant contre un état vide, puis retrouve l’identifiant d’import de chaque adresse via une liste fournie, d’anciens journaux CI ou fichiers d’état, des règles pour environ 110 types de ressources et des appels AWS en lecture seule, et produit un rapport des écarts restants, afin notamment de déplacer un état d’HCP Terraform vers un bucket S3.
+  decision: monitor
+  owner: IaC
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: github-new-cloud
+    url: https://github.com/indent-com/terrafound
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-10'
+    effective_at: inconnue
+    fact: 'README lu : licence Apache-2.0, fonctionnement en deux étapes, sources d’identifiants, focalisation AWS, compatibilité OpenTofu.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 5
+  pitch_court: Outil Apache-2.0 qui reconstruit un état Terraform ou OpenTofu perdu à partir du code, des journaux CI et d’appels AWS en lecture seule.
+  analyse: 'Le projet traite l’état Terraform comme une donnée reconstructible plutôt que comme un point unique de défaillance. Inférence : il ouvre aussi une voie de sortie d’HCP Terraform vers un backend S3, sujet sensible depuis les changements de licence et d’offre de HashiCorp.'
+  utilite: 'Utile comme outil de PRA de l’IaC quand l’état est corrompu, supprimé ou inaccessible, et comme aide à une migration de backend. Le rapport des écarts restants permet de vérifier la reconstruction avant tout `apply`. Limites : projet de quelques jours d’un seul éditeur, couverture centrée sur AWS (environ 110 types de ressources dérivables), à n’utiliser que sur une copie et avec revue du plan. À qualifier : backends d’état utilisés, sauvegarde et versionnement des états existants.'
+  success_criterion: Au réexamen, la procédure de reprise d’un état Terraform perdu est documentée (versionnement du backend, sauvegardes, outil de reconstruction éventuel) pour les états inventoriés.
+  reperes: Versionnement S3 du backend d’état ; terraform import en blocs ; Terraformer
+- id: candidate-013
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: signal faible
+  identity_key: oss:paveldemyanenko:dlp-guardrail
+  name: dlp-guardrail
+  canonical_url: https://github.com/PavelDemyanenko/dlp-guardrail
+  open_source: true
+  new_project: true
+  license: MIT
+  nature: pattern
+  novelty: Nouveau projet OSS
+  origin: dlp-guardrail
+  subject: DLP L7 synchrone pour Kubernetes via Envoy Gateway ext_proc, un adaptateur Go et Presidio, qui bloque ou masque les données personnelles dans le trafic JSON avec repli local
+  product_version: version initiale du 08/12/2026 (Envoy Gateway 1.3.3, Presidio Analyzer 2.2.355)
+  environment: exposition inconnue (Gateway API et Envoy Gateway non inventoriés)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 2
+  scoring_note: 'Impact 3 : place le contrôle DLP dans le chemin de données de la Gateway API, avec une cascade de délais et un repli regex qui évitent que le contrôle devienne une cause d’erreur 504. Urgence 1 : découverte. Pertinence 3 : Kubernetes et Gateway API sont dans le périmètre ; le même pattern s’applique aux sorties de modèles IA. Confiance 2 : architecture de référence documentée mais dépôt d’un seul auteur, 73 étoiles, sans historique d’exploitation, d’où le niveau signal faible. Flux : github-new-cloud.'
+  recency: discovery
+  coverage_lanes:
+  - IA/security
+  fact: Le dépôt PavelDemyanenko/dlp-guardrail (MIT, créé le 08/12/2026) fournit une architecture de référence de DLP synchrone pour Kubernetes où chaque requête et réponse JSON passe par Envoy Gateway (`ext_proc`), un adaptateur Go et Presidio Analyzer, qui rejettent un numéro de carte en requête (HTTP 422) et masquent e-mails et noms, avec une cascade de délais de 38, 52 puis 65 ms, un repli regex local et une isolation réseau Cilium.
+  decision: monitor
+  owner: plateforme Kubernetes
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: github-new-cloud
+    url: https://github.com/PavelDemyanenko/dlp-guardrail
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-08'
+    effective_at: inconnue
+    fact: 'README lu : licence MIT, chaîne Envoy Gateway ext_proc → adaptateur Go → Presidio, actions BLOCK/MASK, délais, repli RE2.'
+  mandatory: false
+  selection_status: rejected
+  selection_reason: hors capacité après classement déterministe
+- id: candidate-014
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: oss:nvidia:noca
+  name: NVIDIA NOCA
+  canonical_url: https://github.com/NVIDIA/NOCA
+  open_source: true
+  new_project: true
+  license: Apache-2.0
+  nature: outil
+  novelty: Nouveau projet OSS
+  origin: NVIDIA
+  subject: Boîte à outils expérimentale pour étudier la sécurité des agents de computer use, exécutés dans un sandbox OpenShell séparé de la machine cible, avec approbations d’outils et actions enregistrées
+  product_version: branche principale active le 21/12/2026
+  environment: exposition inconnue (aucun agent de computer use déployé connu)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 3
+  scoring_note: 'Impact 3 : formalise une architecture de confinement des agents de computer use (sandbox de l’agent distinct de la machine cible, séparation des identifiants, approbations d’outils, journal d’actions). Urgence 1 : découverte. Pertinence 3 : sécurité et gouvernance des agents sont des thèmes IA déclarés, sans usage connu. Confiance 3 : dépôt Apache-2.0 actif (environ 5 600 étoiles, créé le 21/07/2026) avec documentation, article et politique de sécurité ; outil de recherche explicitement expérimental. Flux : trendshift.'
+  recency: discovery
+  coverage_lanes:
+  - IA/security
+  fact: Le dépôt NVIDIA/NOCA (Apache-2.0, créé le 21/07/2026) est une boîte à outils expérimentale qui exécute un agent de computer use et sa CLI dans un sandbox NVIDIA OpenShell, avec contrôles d’accès au système de fichiers et au réseau, contre une machine cible séparée, afin d’étudier l’effet des politiques de sandbox, de la séparation des identifiants et des approbations d’outils, en enregistrant les actions réalisées.
+  decision: monitor
+  owner: sécurité IA
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: trendshift
+    url: https://github.com/NVIDIA/NOCA
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-21'
+    effective_at: inconnue
+    fact: 'README lu : licence Apache-2.0, statut expérimental, sandbox OpenShell séparé de la machine cible, axes de recherche sur les contrôles de sécurité.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 7
+  pitch_court: 'Boîte à outils NVIDIA, Apache-2.0, pour étudier le confinement des agents de computer use : sandbox de l’agent séparé de la machine cible, approbations d’outils et actions enregistrées.'
+  analyse: 'NOCA décrit une architecture de référence plutôt qu’un produit : l’agent, son sandbox OpenShell et la machine pilotée sont trois zones de confiance distinctes. Inférence : ce découpage est un bon modèle pour évaluer les offres managées de computer use avant tout usage en production.'
+  utilite: 'Pour une équipe qui envisage des agents qui pilotent des postes ou des navigateurs, NOCA permet de mesurer de façon reproductible l’effet des politiques réseau et fichiers, de la séparation des identifiants et des approbations d’outils. Limites : outil explicitement expérimental destiné à la recherche, pas à l’exploitation. À qualifier : existence d’un cas d’usage de computer use et exigences de confinement associées.'
+  success_criterion: Au réexamen, une décision écrite indique si un cas d’usage de computer use existe et, le cas échéant, quels contrôles de NOCA (sandbox, identifiants, approbations) en sont des prérequis.
+  reperes: NVIDIA OpenShell ; Kubernetes agent-sandbox ; offres managées de computer use des fournisseurs de modèles
+- id: candidate-015
+  substantive_change: true
+  architectural_effect: true
+  primary_evidence: true
+  signal_level: normal
+  identity_key: oss:huizhi-ai:ai-iam
+  name: AI-IAM
+  canonical_url: https://github.com/huizhi-ai/AI-IAM
+  open_source: true
+  new_project: true
+  license: MIT
+  nature: plateforme
+  novelty: Nouveau projet OSS
+  origin: AI-IAM
+  subject: Centre d’authentification multi-locataire auto-hébergé pour humains et agents IA (OAuth 2.0 + PKCE, échange de jetons, RBAC) couplé à Apache APISIX et à une passerelle MCP auditable
+  product_version: branche principale active le 21/12/2026
+  environment: exposition inconnue (aucune passerelle MCP ni IAM d’agents déployé connu)
+  impact_architectural: 3
+  urgence: 1
+  pertinence_stack: 3
+  confiance: 3
+  scoring_note: 'Impact 3 : centralise l’identité, les scopes et l’audit des agents devant les outils MCP et les API, au lieu de clés réparties dans chaque agent. Urgence 1 : découverte. Pertinence 3 : identité et gouvernance des agents sont des thèmes IA déclarés ; pile Java/APISIX non présente dans la stack connue. Confiance 3 : dépôt MIT actif (environ 900 étoiles, créé le 16/12/2026), architecture documentée ; maturité et audits de sécurité non établis. Flux : github-new-ai.'
+  recency: discovery
+  coverage_lanes:
+  - IA/security
+  fact: Le dépôt huizhi-ai/AI-IAM (MIT, créé le 16/12/2026) fournit un centre d’authentification auto-hébergé et multi-locataire pour humains et agents IA, construit sur Java 17, Spring Boot, PostgreSQL et Vue, qui émet des jetons OAuth 2.0 (code d’autorisation + PKCE, échange de jetons, clés de service), gère RBAC et lots de permissions, et applique ces droits via Apache APISIX et une passerelle MCP auditable (Streamable HTTP et SSE).
+  decision: monitor
+  owner: sécurité IA
+  due_date: '2027-01-20'
+  evidence:
+  - source_id: github-new-ai
+    url: https://github.com/huizhi-ai/AI-IAM
+    primary: true
+    observed_at: '2026-12-21'
+    published_at: '2026-12-16'
+    effective_at: inconnue
+    fact: 'README lu : licence MIT, OAuth 2.0 + PKCE, multi-locataire, APISIX, passerelle MCP, pile technique.'
+  mandatory: false
+  selection_status: selected
+  selection_reason: rang déterministe
+  rank: 6
+  pitch_court: Centre d’authentification MIT pour humains et agents IA, qui émet des jetons OAuth 2.0 et applique RBAC et audit via Apache APISIX et une passerelle MCP.
+  analyse: 'AI-IAM traite chaque agent comme un client OAuth avec scopes et audiences, ce qui remplace les clés d’API statiques par des jetons délégués et révocables. Inférence : le même résultat peut être obtenu avec l’IdP existant et une passerelle MCP, la valeur du projet tenant surtout à son intégration prête à l’emploi.'
+  utilite: 'Pour une organisation qui multiplie les agents connectés à des outils internes, le projet montre une architecture complète : identité, lots de permissions, échange de jetons et point d’application unique devant MCP et les API. Limites : projet de quelques jours, sans audit de sécurité ni historique d’exploitation, sur une pile Java/APISIX absente de la stack connue. À qualifier : nombre d’agents et d’outils exposés, IdP en place et besoin d’une passerelle MCP.'
+  success_criterion: Au réexamen, le modèle d’identité des agents (IdP existant, passerelle MCP, jetons délégués) est décrit et comparé à AI-IAM et à agentgateway.
+  reperes: agentgateway ; Keycloak avec échange de jetons ; AWS IAM Agent Identity et GCP Agent Identity
+- id: candidate-016
+  identity_key: oss:anthropics:rattle
+  name: Rattle
+  canonical_url: https://github.com/anthropics/rattle
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau projet OSS
+  subject: Langage de type Rust à types dépendants avec compilateur vérifié (Apache-2.0)
+  rejection_note: Préversion de recherche non maintenue et non auditée ; aucune conséquence identifiable sur une architecture de plateforme ou son exploitation.
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-017
+  identity_key: oss:google-research:harness2
+  name: Harness²
+  canonical_url: https://github.com/google-research/harness2
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau projet OSS
+  subject: Cadre de recherche pour l’optimisation récursive des harnais d’agents (Apache-2.0)
+  rejection_note: Travail de recherche évalué sur benchmarks ; pas de composant déployable ni d’effet d’exploitation identifiable.
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-018
+  identity_key: oss:future-agi:omega
+  name: Omega
+  canonical_url: https://github.com/future-agi/omega
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau projet OSS
+  subject: Framework TypeScript d’équipes d’agents longue durée (Apache-2.0)
+  rejection_note: Framework applicatif dont les performances reposent sur des évaluations internes de l’éditeur ; pas de différenciation de plateforme vérifiable face aux frameworks d’agents déjà suivis.
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-019
+  identity_key: oss:openai:plugins
+  name: openai/plugins
+  canonical_url: https://github.com/openai/plugins
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: false
+  novelty: Nouveau projet OSS
+  subject: Catalogue de plugins OpenAI
+  rejection_note: 'Aucune licence déclarée par l’API GitHub : statut open source non vérifié ; catalogue sans description ni conséquence d’architecture établie.'
+  coverage_lanes:
+  - IA/releases_features
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-020
+  identity_key: aws:service-availability:2026-12-15-sunsets
+  name: AWS Service Availability Updates du 15/12/2026
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates/
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Mise en sunset de la destination Snowflake de Data Firehose, d’AWS Data Exchange, de CNAM Chime SDK et de la réplication sans agent d’AWS Transform MGN
+  rejection_note: Services périphériques à la stack déclarée, échéances en 2027-2028 ; aucune dépendance connue.
+  coverage_lanes:
+  - AWS/lifecycle_deprecations
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-021
+  identity_key: aws:bedrock:stability-ai-legacy
+  name: Bedrock — modèles Stability AI en Legacy
+  canonical_url: https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Les 16 modèles Stability AI de Bedrock sont Legacy depuis le 09/11/2026 et en fin de vie le 09/05/2027
+  rejection_note: Modèles de génération d’images hors des cas d’usage IA déclarés ; échéance lointaine.
+  coverage_lanes:
+  - AWS/lifecycle_deprecations
+  - IA/lifecycle_deprecations
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-022
+  identity_key: aws:waf-network-firewall:agentic-offensive-frameworks
+  name: AWS WAF et Network Firewall — détection des Agentic Offensive Frameworks
+  canonical_url: https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: true
+  novelty: Nouveau hors OSS
+  subject: Ajout d’indicateurs d’infrastructures d’attaque agentiques aux listes de réputation IP et règles de menace managées
+  rejection_note: Mise à jour de contenu de règles managées existantes, sans changement de contrat ni d’architecture ; bénéfice automatique pour les groupes déjà activés.
+  coverage_lanes:
+  - AWS/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+- id: candidate-023
+  identity_key: oss:bittersecurity:decepticon
+  name: Decepticon
+  canonical_url: https://github.com/BitterSecurity/Decepticon
+  substantive_change: true
+  architectural_effect: false
+  primary_evidence: false
+  novelty: Nouveau projet OSS
+  subject: Agent autonome de piratage pour red team
+  rejection_note: Outil offensif hors périmètre plateforme ; licence et page canonique non vérifiées.
+  coverage_lanes:
+  - IA/security
+  mandatory: false
+  selection_status: rejected
+  selection_reason: impact architectural non démontré
+selection:
+  selected_ids:
+  - candidate-001
+  - candidate-002
+  - candidate-010
+  - candidate-008
+  - candidate-012
+  - candidate-015
+  - candidate-014
+  eligible_count: 15
+  selected_count: 7
+  mandatory_count: 1
+  oss_required: 4
+  oss_selected: 3
+  oss_exception: 3 nouveau(x) projet(s) OSS éligible(s) pour 4 requis ; aucun candidat obligatoire, urgent ou de dépréciation n’a été évincé.
+  minimum_exception: 

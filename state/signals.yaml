@@ -2685,7 +2685,7 @@ signals:
   - 4
   - 3
   - medium
-  - new
+  - closed
   - monitor
   - architecture IA
   - 2026-12-07
@@ -2694,10 +2694,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : standardise la connaissance opératoire injectée aux agents de code (skills et serveurs MCP) pour GCP. Urgence 1 : découverte. Pertinence 4 : GCP, GKE et IA appliquée déclarés. Confiance 3 : dépôt de l’organisation google lu, sans release ni engagement de support explicite.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-07-006
   - oss:cloudflare:security-audit-skill
   - https://github.com/cloudflare/security-audit-skill
@@ -2711,7 +2712,7 @@ signals:
   - 3
   - 3
   - medium
-  - new
+  - closed
   - monitor
   - sécurité applicative
   - 2026-12-07
@@ -2720,10 +2721,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : pattern d’audit par agents (chasseurs isolés, vérificateur distinct, sorties schématisées) intégrable en CI. Urgence 1 : découverte. Pertinence 3 : DevSecOps et IA appliquée adjacents. Confiance 3 : dépôt primaire lu ; efficacité seulement auto-déclarée.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-07-007
   - oss:solongate:agent-security
   - https://github.com/solongate/agent-security
@@ -2737,7 +2739,7 @@ signals:
   - 3
   - 2
   - low
-  - new
+  - closed
   - monitor
   - sécurité applicative
   - 2026-12-07
@@ -2746,10 +2748,11 @@ signals:
   - local_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : contrôle préventif des actions d’agents de code (hooks, DLP, audit local). Urgence 1 : découverte. Pertinence 3 : gouvernance de l’IA appliquée adjacente. Confiance 2 : dépôt lu, traction faible (356 étoiles) et badges de conformité auto-déclarés non vérifiés.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-07 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-21-001
   - openjdk:cve-2026-114938:base64-avx512-rce
   - https://docs.cloud.google.com/support/bulletins#gcp-2026-082
@@ -2871,7 +2874,7 @@ signals:
   - 3
   - 4
   - high
-  - new
+  - closed
   - monitor
   - architecture IA
   - 2026-12-21
@@ -2880,10 +2883,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : modifie le patron de traitement asynchrone à coût réduit (Flex remplacé par des fenêtres de complétion) pour les pipelines IA non interactifs. Urgence 2 : Flex reste disponible sur les modèles supportés pendant la fin de bêta, sans date publiée. Pertinence 3 : IA appliquée déclarée, fournisseur non confirmé. Confiance 4 : changelog officiel daté.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-21-006
   - oss:tracer-cloud:opensre
   - https://github.com/Tracer-Cloud/opensre
@@ -2897,7 +2901,7 @@ signals:
   - 4
   - 3
   - medium
-  - new
+  - closed
   - monitor
   - outillage CI/CD
   - 2026-12-21
@@ -2906,10 +2910,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : introduit un agent ayant accès aux journaux CI, au code et à l’écriture sur les branches, donc un nouveau composant à privilèges dans la chaîne de livraison. Urgence 1 : découverte. Pertinence 4 : GitHub, GitLab, Kubernetes et ArgoCD figurent parmi les intégrations. Confiance 3 : dépôt et releases lus, statut alpha avec API instables. Signal faible : projet en alpha publique.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-21-007
   - oss:rustrak:rustrak
   - https://github.com/rustrak/rustrak
@@ -2923,7 +2928,7 @@ signals:
   - 3
   - 3
   - medium
-  - new
+  - closed
   - monitor
   - plateforme observabilité
   - 2026-12-21
@@ -2932,10 +2937,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
   - 'Impact 3 : remplace un backend Sentry auto-hébergé lourd par un conteneur unique SQLite/PostgreSQL sans changer les SDK. Urgence 1 : découverte. Pertinence 3 : observabilité applicative adjacente à ELK/APM, non déclarée. Confiance 3 : dépôt et releases lus, versions 0.x fréquentes avec avertissements de migration. Signal faible : maturité 0.x.'
-  -
-  -
+  - 2026-12-21
+  - 'Clôture automatique à l’échéance de réexamen du 2026-12-21 : aucune nouvelle observation consignée ; une Mise à jour substantielle rouvrira le signal.'
 - - SIG-2026-11-27-001
   - aws:ecs-mcp-server:cve-2026-135614
   - https://aws.amazon.com/security/security-bulletins/rss/2026-200-aws/
@@ -2949,7 +2955,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - sécurité plateforme et outillage IA
   - 2026-12-11
@@ -2958,10 +2964,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 3 : fuite de secrets d’exécution via un serveur MCP utilisant les identifiants de l’opérateur, qui illustre le risque de la combinaison agent + outils privilégiés + entrée non fiable. Urgence 4 : correctif disponible, exploitation par injection de prompt plausible, réglage par défaut affecté. Pertinence 4 : MCP et agents appliqués aux plateformes sont des priorités déclarées ; AWS dans la stack. Confiance 4 : bulletin AWS officiel avec versions précises.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-27-002
   - aws:opensearch:cve-2026-135414-snapshot-ssrf
   - https://aws.amazon.com/security/security-bulletins/rss/2026-201-aws/
@@ -2975,7 +2982,7 @@ signals:
   - 3
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme observabilité (ELK/OpenSearch)
   - 2026-12-11
@@ -2984,10 +2991,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 3 : SSRF depuis des nœuds opérés par AWS, qui contourne la segmentation réseau attendue d’un service managé ; nécessite des droits snapshot. Urgence 3 : correctif disponible mais appliqué uniquement par mise à jour du service software par le client. Pertinence 3 : moteur de recherche/logs adjacent à ELK, priorité déclarée. Confiance 4 : bulletin AWS officiel avec version corrective.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-27-003
   - aws:elb:envoy-ga
   - https://aws.amazon.com/about-aws/whats-new/2026/11/elastic-load-balancing-for-envoy-generally-available
@@ -3001,7 +3009,7 @@ signals:
   - 5
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes et réseau
   - 2026-12-11
@@ -3010,10 +3018,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : déplace le plan de données d’entrée Kubernetes (proxies Envoy) vers un service managé isolé sur Nitro tout en conservant les ressources Gateway API, ce qui change la répartition des responsabilités de patching et de capacité. Urgence 2 : aucune échéance, mais pertinent face aux CVE récentes des proxies auto-gérés. Pertinence 5 : Kubernetes et Gateway API sont des priorités déclarées. Confiance 4 : annonce GA officielle détaillée (régions, intégrations, provider Envoy Gateway), sans retour d’exploitation.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-27-004
   - aws:waf:ai-endpoint-discovery-protection
   - https://aws.amazon.com/about-aws/whats-new/2026/11/waf-ai-endpoint-discovery-protection/
@@ -3027,7 +3036,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - sécurité plateforme
   - 2026-12-11
@@ -3036,10 +3045,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : introduit un point de contrôle managé (inventaire des shadow APIs et filtrage protocolaire MCP/A2A) dans la chaîne d’exposition des agents, avec une dépendance à Bedrock Guardrails pour l’inspection de contenu. Urgence 2 : aucune échéance ; utile face aux serveurs MCP exposés. Pertinence 4 : IA appliquée et gouvernance des middlewares d’agents sont des priorités déclarées ; AWS dans la stack. Confiance 4 : deux annonces officielles concordantes, sans retour d’exploitation ; régions AI Security limitées (pas Francfort ni Irlande).'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-11 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-11-27-005
   - gcp:bigquery:storage-api-v1beta1-shutdown
   - https://docs.cloud.google.com/release-notes#November_25_2026
@@ -3131,7 +3141,7 @@ signals:
   - 5
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes et sécurité IAM
   - 2026-12-19
@@ -3140,10 +3150,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 5 : sépare l’identité d’un workload de son rôle IAM et fournit des SVID JWT et X.509 à renouvellement automatique, ce qui modifie le contrat d’identité de plateforme (mTLS entre workloads, accès aux API tierces sans secret stocké, audit par identité). Urgence 2 : Preview sans échéance. Pertinence 5 : EKS, Kubernetes et sécurité de plateforme sont des priorités déclarées. Confiance 4 : deux annonces officielles concordantes (IAM et EKS), sans retour d’exploitation.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-12-05-002
   - aws:lsp-codewhisperer:mcp-consent-cves-2026-12
   - https://aws.amazon.com/security/security-bulletins/rss/2026-206-aws/
@@ -3157,7 +3168,7 @@ signals:
   - 3
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - sécurité des postes développeurs et outillage IA
   - 2026-12-19
@@ -3166,10 +3177,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 3 : un contournement du consentement MCP permet à un assistant de code de lancer un serveur MCP ou une commande sans validation, sur un poste détenant des identifiants cloud. Urgence 4 : correctif disponible, aucun contournement, installations hors ligne ou épinglées non mises à jour automatiquement. Pertinence 3 : outillage IA des développeurs adjacent aux priorités, usage d’Amazon Q non déclaré. Confiance 4 : bulletin AWS officiel avec versions précises.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-12-05-003
   - anthropic:claude-sonnet-4-5:retirement
   - https://platform.claude.com/docs/en/release-notes/overview
@@ -3183,7 +3195,7 @@ signals:
   - inconnu
   - 5
   - high
-  - new
+  - deferred
   - qualify
   - architecture IA
   - 2026-12-19
@@ -3192,10 +3204,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 3 : toute intégration épinglée sur cet identifiant échoue, ce qui impose migration et requalification des prompts. Urgence 4 : retrait effectif depuis le 30/11/2026 sur la Claude API, dates distinctes sur Bedrock et Google Cloud. Pertinence inconnue : aucun inventaire des modèles utilisés. Confiance 5 : note de version officielle explicite et page de dépréciations.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-12-05-004
   - gcp:resource-manager-mcp:iam-policy-tools
   - https://docs.cloud.google.com/release-notes#December_02_2026
@@ -3209,7 +3222,7 @@ signals:
   - 4
   - 4
   - high
-  - new
+  - deferred
   - qualify
   - sécurité plateforme GCP
   - 2026-12-19
@@ -3218,10 +3231,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : un agent peut désormais modifier des politiques IAM jusqu’au niveau organisation par un endpoint MCP managé, ce qui fait de la permission resourcemanager.*.setIamPolicy du principal de l’agent un point critique de la sécurité de plateforme. Urgence 2 : Preview sans échéance. Pertinence 4 : IA appliquée aux plateformes et sécurité GCP sont des priorités déclarées. Confiance 4 : note de version officielle.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-19 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-12-05-005
   - aws:continuum:software-supply-chain-blocking
   - https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/
@@ -3313,7 +3327,7 @@ signals:
   - 3
   - 5
   - high
-  - new
+  - deferred
   - qualify
   - plateforme Kubernetes
   - 2026-12-20
@@ -3322,10 +3336,11 @@ signals:
   - pending_orchestrator_commit
   -
   -
-  -
+  - - date: 2026-12-21
+      change: 'Report automatique à l’échéance du 2026-12-20 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
   - 'Impact 4 : les failles annulent des garanties de maillage (mTLS STRICT, AuthorizationPolicy, interception sidecar) et permettent à toute identité du maillage de mettre istiod en crash loop. Urgence 3 : correctifs disponibles, CVSS jusqu’à 8,2, exploitation active non documentée. Pertinence 3 : service mesh et Kubernetes sont dans le périmètre, usage d’Istio non confirmé. Confiance 5 : avis Istio officiel corroboré par le bulletin de sécurité Google Cloud.'
-  -
-  -
+  - 2026-12-21
+  - 'Report automatique à l’échéance du 2026-12-20 : décision « qualify » non engagée ; reprise sur demande explicite de l''utilisateur.'
 - - SIG-2026-12-06-002
   - aws:bedrock:openai-private-safety-processing
   - https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html
@@ -3480,5 +3495,187 @@ signals:
   -
   -
   - 'Impact 3 : pattern d’isolation gVisor sans privilège ni cgroup délégué, piloté par une API de sandbox standard de fait (SDK Daytona), réutilisable pour l’exécution de code d’agents hors service hébergé. Urgence 1 : découverte. Pertinence 2 : cible Slurm et l’apprentissage par renforcement, adjacent à Kubernetes et aux sandboxes d’agents. Confiance 2 : projet d’une semaine (environ 290 étoiles), mesures publiées par l’auteur seul. Flux : github-new-ai.'
+  -
+  -
+- - SIG-2026-12-21-001
+  - kubernetes:cve-2026-124275:crd-race-apiserver-rce
+  - https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-094
+  - Une course de données déclenchable par un utilisateur autorisé à créer ou modifier des CustomResourceDefinitions peut mener à une exécution de code dans le kube-apiserver ou à un déni de service du plan de contrôle
+  - plans de contrôle GKE non corrigés (toutes versions mineures, y compris antérieures à 1.32) ; correctifs 1.32.13-gke.3169000, 1.33.13-gke.2480000 et suivants recommandés
+  - exposition inconnue (versions des plans de contrôle GKE/EKS et droits CRD non inventoriés)
+  - 2026-12-21
+  - 2026-12-21
+  - 5
+  - 4
+  - 4
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes
+  - 2027-01-04
+  - nouveau_hors_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 5 : exécution de code dans le processus kube-apiserver, donc compromission du plan de contrôle du cluster. Urgence 4 : sévérité Critical, correctifs disponibles et déjà appliqués par Google sur la plupart des clusters, mais les clusters sous fenêtre ou exclusion de maintenance restent exposés ; exploitation active non documentée. Pertinence 4 : Kubernetes est une priorité déclarée et GKE fait partie des clouds suivis. Confiance 4 : bulletin GKE officiel précis (versions, conditions d’exposition) ; l’avis amont Kubernetes n’a pas été lu séparément.'
+  -
+  -
+- - SIG-2026-12-21-002
+  - kubernetes:cve-2026-126533:gc-token-proxy-exfiltration
+  - https://docs.cloud.google.com/kubernetes-engine/security-bulletins#gcp-2026-095
+  - Un utilisateur limité à un namespace peut obtenir le jeton du compte de service generic-garbage-collector via un ownerReference visant une sous-ressource proxy, puis des droits sur tout le cluster
+  - kube-controller-manager et client-go (metadata client) ; correctifs GKE 1.32.13-gke.3483000, 1.33.13-gke.2754000, 1.34.13-gke.1358000, 1.35.11-gke.1181000, 1.36.7-gke.1045000, 1.37.3-gke.1354000 et suivants
+  - exposition inconnue (versions des plans de contrôle, egress du plan de contrôle et modèle multi-locataire non inventoriés)
+  - 2026-12-21
+  - 2026-12-21
+  - 4
+  - 4
+  - 4
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme Kubernetes
+  - 2027-01-04
+  - nouveau_hors_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 4 : passage d’un droit d’écriture dans un namespace à des droits cluster-wide sur Secrets et ClusterRoleBinding, et à root sur les nœuds Autopilot ; casse l’isolation multi-locataire par namespace. Urgence 4 : sévérité High, correctif et mitigation (ValidatingAdmissionPolicy) publiés, tous les clusters GKE supportés affectés. Pertinence 4 : Kubernetes priorité déclarée ; la faille est amont et concerne aussi les autres distributions. Confiance 4 : bulletin GKE détaillé citant l’issue amont #144790.'
+  -
+  -
+- - SIG-2026-12-21-003
+  - gcp:cloud-scheduler:pubsub-legacy-auth-deprecation
+  - https://docs.cloud.google.com/release-notes#December_15_2026
+  - À partir du 19/01/2027, Cloud Scheduler n’authentifiera les jobs ciblant Pub/Sub que par son agent de service, déploiement progressif par région
+  - Cloud Scheduler, jobs à cible Pub/Sub ; échéance 19/01/2027
+  - exposition inconnue (jobs Cloud Scheduler et rôles de l’agent de service non inventoriés)
+  - 2026-12-21
+  - 2026-12-21
+  - 3
+  - 3
+  - 3
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme GCP
+  - 2027-01-04
+  - nouveau_hors_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : des jobs planifiés peuvent cesser de publier si l’agent de service n’a pas le rôle requis, ce qui casse des intégrations événementielles. Urgence 3 : échéance à moins de 30 jours. Pertinence 3 : GCP est un cloud suivi, usage de Cloud Scheduler non confirmé. Confiance 4 : note de dépréciation Google explicite avec date et condition.'
+  -
+  -
+- - SIG-2026-12-21-004
+  - openai:fine-tuning:self-serve-api-shutdown
+  - https://developers.openai.com/api/docs/changelog
+  - Création de jobs et historique de fine-tuning indisponibles depuis le 15/12/2026 ; les modèles déjà affinés restent utilisables en inférence jusqu’à l’arrêt de leur modèle de base
+  - v1/fine_tuning, arrêt le 15/12/2026
+  - exposition inconnue (usage du fine-tuning OpenAI non inventorié)
+  - 2026-12-21
+  - 2026-12-21
+  - 3
+  - 3
+  - 2
+  - 4
+  - high
+  - new
+  - qualify
+  - plateforme IA
+  - 2027-01-04
+  - nouveau_hors_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : tout pipeline qui crée ou réentraîne un modèle affiné par l’API casse, et la durée de vie des modèles affinés devient liée à celle de leur modèle de base. Urgence 3 : arrêt effectif, avec une échéance d’inférence future qui dépend du modèle de base. Pertinence 2 : IA appliquée suivie, mais aucun usage du fine-tuning OpenAI déclaré. Confiance 4 : changelog OpenAI explicite.'
+  -
+  -
+- - SIG-2026-12-21-005
+  - oss:indent-com:terrafound
+  - https://github.com/indent-com/terrafound
+  - Reconstruction d’un état Terraform ou OpenTofu perdu (ou bloqué dans HCP Terraform) à partir du code, des journaux CI et d’appels AWS en lecture seule
+  - branche principale active le 15/12/2026
+  - exposition inconnue (backends d’état Terraform non inventoriés)
+  - 2026-12-21
+  - 2026-12-21
+  - 3
+  - 1
+  - 4
+  - 3
+  - medium
+  - new
+  - monitor
+  - IaC
+  - 2027-01-20
+  - nouveau_projet_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : fournit un chemin de reprise et de sortie de HCP Terraform vers un backend S3 quand l’état est inaccessible, scénario de PRA de l’IaC rarement outillé. Urgence 1 : découverte. Pertinence 4 : Terraform et l’écosystème HashiCorp sont des priorités déclarées, AWS est un cloud suivi. Confiance 3 : dépôt Apache-2.0 actif, algorithme documenté dans le README ; projet très jeune (38 étoiles), d’où le niveau signal faible. Flux : github-new-cloud.'
+  -
+  -
+- - SIG-2026-12-21-006
+  - oss:huizhi-ai:ai-iam
+  - https://github.com/huizhi-ai/AI-IAM
+  - Centre d’authentification multi-locataire auto-hébergé pour humains et agents IA (OAuth 2.0 + PKCE, échange de jetons, RBAC) couplé à Apache APISIX et à une passerelle MCP auditable
+  - branche principale active le 21/12/2026
+  - exposition inconnue (aucune passerelle MCP ni IAM d’agents déployé connu)
+  - 2026-12-21
+  - 2026-12-21
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - sécurité IA
+  - 2027-01-20
+  - nouveau_projet_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : centralise l’identité, les scopes et l’audit des agents devant les outils MCP et les API, au lieu de clés réparties dans chaque agent. Urgence 1 : découverte. Pertinence 3 : identité et gouvernance des agents sont des thèmes IA déclarés ; pile Java/APISIX non présente dans la stack connue. Confiance 3 : dépôt MIT actif (environ 900 étoiles, créé le 16/12/2026), architecture documentée ; maturité et audits de sécurité non établis. Flux : github-new-ai.'
+  -
+  -
+- - SIG-2026-12-21-007
+  - oss:nvidia:noca
+  - https://github.com/NVIDIA/NOCA
+  - Boîte à outils expérimentale pour étudier la sécurité des agents de computer use, exécutés dans un sandbox OpenShell séparé de la machine cible, avec approbations d’outils et actions enregistrées
+  - branche principale active le 21/12/2026
+  - exposition inconnue (aucun agent de computer use déployé connu)
+  - 2026-12-21
+  - 2026-12-21
+  - 3
+  - 1
+  - 3
+  - 3
+  - medium
+  - new
+  - monitor
+  - sécurité IA
+  - 2027-01-20
+  - nouveau_projet_oss
+  - - dist/2026-12-21/radar-architecture.md
+  - pending_orchestrator_commit
+  -
+  -
+  -
+  - 'Impact 3 : formalise une architecture de confinement des agents de computer use (sandbox de l’agent distinct de la machine cible, séparation des identifiants, approbations d’outils, journal d’actions). Urgence 1 : découverte. Pertinence 3 : sécurité et gouvernance des agents sont des thèmes IA déclarés, sans usage connu. Confiance 3 : dépôt Apache-2.0 actif (environ 5 600 étoiles, créé le 21/07/2026) avec documentation, article et politique de sécurité ; outil de recherche explicitement expérimental. Flux : trendshift.'
   -
   -
