@@ -280,6 +280,26 @@ class RadarSelectionTest < Minitest::Test
     assert_equal 4, WatchtowerRadarSelection.oss_required(7, "2026-12-06")
   end
 
+  def test_only_one_vulnerability_is_selected_from_december_21_2026
+    candidates = [
+      candidate("cve-critical", "vulnerability" => true, "impact_architectural" => 5, "urgence" => 4),
+      candidate("cve-high", "vulnerability" => true, "urgence" => 4),
+      candidate("cve-key", "identity_key" => "kubernetes:cve-2026-1:x", "urgence" => 3),
+      candidate("feature", "urgence" => 1)
+    ]
+    data = manifest(candidates).merge("date" => "2026-12-21")
+    data["coverage"].each { |entry| entry.merge!("checked_at" => "2026-12-21", "through" => "2026-12-21") }
+    WatchtowerRadarSelection.select!(data)
+
+    assert_equal %w[cve-critical feature], data.dig("selection", "selected_ids")
+    capped = data["candidates"].select { |item| item["selection_reason"].to_s.start_with?("plafond CVE") }
+    assert_equal %w[cve-high cve-key], capped.map { |item| item["id"] }
+
+    earlier = manifest(candidates.map(&:dup))
+    WatchtowerRadarSelection.select!(earlier)
+    assert_equal 4, earlier.dig("selection", "selected_count")
+  end
+
   def test_several_discovery_sources_are_accepted
     data = manifest([candidate("a")])
     data["sources"]["discovery"] = %w[github-trending trendshift github-new-ai github-new-cloud hn-show cncf-maturity]

@@ -111,6 +111,13 @@ module WatchtowerRadarRender
       links = capacity.map { |candidate| "[#{candidate['name']}](#{candidate['canonical_url']})" }.join(" ; ")
       out << "- Hors capacité après classement déterministe (#{manifest.dig('selection', 'selected_count')} sujets publiés) : #{links}.\n"
     end
+    capped, filtered = filtered.partition { |candidate| candidate["selection_reason"].to_s.start_with?("plafond CVE") }
+    unless capped.empty?
+      items = capped.map do |candidate|
+        "[#{candidate['name']}](#{candidate['canonical_url']}) (#{candidate['product_version'].to_s.strip} ; réexamen #{candidate['due_date']})"
+      end
+      out << "- Autres vulnérabilités (plafond d’une CVE en fiche complète par radar) : #{items.join(' ; ')}.\n"
+    end
     filtered.each do |candidate|
       note = candidate["rejection_note"].to_s.strip
       note = candidate["scoring_note"].to_s.strip if note.empty?

@@ -26,6 +26,10 @@ module WatchtowerRadarSelection
   OSS_RATIO_CHANGE = Date.new(2026, 12, 6)
   OSS_RATIO_BEFORE = 0.33
   OSS_RATIO = 0.5
+  # Une seule vulnérabilité reçoit une fiche complète à partir du radar du 21 décembre 2026.
+  VULNERABILITY_CAP_START = Date.new(2026, 12, 21)
+  VULNERABILITY_CAP = 1
+  VULNERABILITY_CAP_REASON = "plafond CVE : une seule vulnérabilité en fiche complète par radar"
 
   module_function
 
@@ -164,6 +168,11 @@ module WatchtowerRadarSelection
     end
 
     eligible = candidates.select { |candidate| candidate["selection_reason"].nil? }.sort_by { |candidate| sort_key(candidate) }
+    if vulnerability_cap?(data["date"])
+      capped = eligible.select { |candidate| vulnerability?(candidate) }.drop(VULNERABILITY_CAP)
+      capped.each { |candidate| candidate["selection_reason"] = VULNERABILITY_CAP_REASON }
+      eligible -= capped
+    end
     mandatory_count = eligible.count { |candidate| candidate["mandatory"] }
     target = if eligible.length <= 7
       eligible.length
@@ -246,6 +255,17 @@ module WatchtowerRadarSelection
     return true if candidate["urgence"].to_i >= PROTECTED_URGENCY
 
     Array(candidate["coverage_lanes"]).any? { |lane| lane.to_s.end_with?("/lifecycle_deprecations") }
+  end
+
+  def vulnerability_cap?(date)
+    date = Date.parse(date.to_s) unless date.is_a?(Date)
+    date >= VULNERABILITY_CAP_START
+  rescue ArgumentError
+    true
+  end
+
+  def vulnerability?(candidate)
+    candidate["vulnerability"] == true || candidate["identity_key"].to_s.match?(/(\A|:)cve-\d{4}-\d+/i)
   end
 
   def oss_ratio(date)

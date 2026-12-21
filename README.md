@@ -15,7 +15,6 @@ Veille locale en français pour l’architecture Cloud/DevOps, l’observabilit�
 
 - Radar hebdomadaire : `dist/YYYY-MM-DD/radar-architecture.md`
 - Classement mensuel : `dist/YYYY-MM-DD/classement-mensuel-AAAA-MM.md`
-- [Radar du 21 décembre 2026](dist/2026-12-21/radar-architecture.md)
 - [Radar du 6 décembre 2026](dist/2026-12-06/radar-architecture.md)
 - [Radar du 5 décembre 2026](dist/2026-12-05/radar-architecture.md)
 - [Radar du 27 novembre 2026](dist/2026-11-27/radar-architecture.md)
@@ -25,6 +24,7 @@ Veille locale en français pour l’architecture Cloud/DevOps, l’observabilit�
 - [Radar du 10 septembre 2026](dist/2026-09-10/radar-architecture.md)
 - [Radar du 9 septembre 2026](dist/2026-09-09/radar-architecture.md)
 - [Radar du 8 septembre 2026](dist/2026-09-08/radar-architecture.md)
+- [Radar du 7 septembre 2026](dist/2026-09-07/radar-architecture.md)
 - [Classement d’août 2026](dist/2026-09-05/classement-mensuel-2026-08.md)
 - Radar du 3 septembre 2026 : [`dist/2026-09-03/radar-architecture.md`](dist/2026-09-03/radar-architecture.md)
 - Radar du 2 septembre 2026 : [`dist/2026-09-02/radar-architecture.md`](dist/2026-09-02/radar-architecture.md)
